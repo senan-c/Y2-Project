@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+    Network Solutions - Cart
+{% endblock %}
+{% block content %}
+{% if not cart_items %}
+    <div>
+        <section class="text-center">
+            <br>
+            <h1 class="white-box">
+                Your shopping cart is empty
+            </h1>
+            <p>
+                Please click <a href="{% url 'shop:home' %}"><b>here</b></a> to return to our shop.
+            </p>
+    </section>
+    </div>
