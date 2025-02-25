@@ -82,20 +82,5 @@
 <div class="container promotion rounded">
   <h2>What's New?</h2>
 </div>
-
-<div class="container-fluid row col-12" style="text-align: center;">
-  {% for products in all_products_list %}
-      <div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
-          <img class="div-img rounded" src="{{products.img.url}}" class="card-img-top" alt="...">
-              <div class="card-body">
-              <div class="white-box rounded">
-                  <h5 class="card-title">{{products.name}}</h5>
-                  <p class="card-text">Product Price: €{{products.price}}</p>
-                  <a href="{{ products.get_absolute_url }}" class="btn btn-primary">Show</a>
-              </div>
-          </div>
-      </div>
-  {% endfor %}
-</div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
 {% endblock content %}

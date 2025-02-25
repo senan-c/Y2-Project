@@ -1,12 +1,7 @@
 from django import forms
-from .models import Product, Review
+from models import Booking
 
-class CologneForm(forms.ModelForm):
+class BookingForm(forms.ModelForm):
     class Meta:
-        model = Product
-        fields = ["size", "price", "stock", "available"]
-
-class ReviewForm(forms.ModelForm):
-    class Meta:
-        model = Review
-        fields = ["review"]
+        model = Booking
+        fields = ['name', 'booking_date', 'location', 'eircode', 'phone_number']

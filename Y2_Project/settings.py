@@ -37,10 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    #created during this:
+    #Added During Project:
     'accounts',
-    'products',
-    'cart',
     'shop',
     #3rd Party
     'crispy_forms',
