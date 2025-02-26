@@ -1,9 +1,10 @@
 from django.urls import path
-from .views import HomePageView, new_booking
+from . import views
 
 app_name = 'shop'
 
 urlpatterns = [
-    path('', HomePageView.as_view(), name='home'),
-    path('new_booking/', new_booking, name='new_booking'),
+    path('', views.HomePageView.as_view(), name='home'),
+    path('new_booking/', views.new_booking, name='new_booking'),
+    path('new_booking/booking_success/', views.BookingSuccessView.as_view(), name='booking_success'),
 ]

@@ -9,6 +9,9 @@ from django.shortcuts import redirect
 class HomePageView(TemplateView):
     template_name = 'home.html'
 
+class BookingSuccessView(TemplateView):
+    template_name = 'booking_success.html'
+
 class AllCableProducts(ListView):
     model = CableProduct
     template_name = "all_products.html"
@@ -23,4 +26,4 @@ def new_booking(request):
     else:
         form = BookingForm()
 
-    return render(request, 'shop:booking.html', {'form':form})
+    return render(request, 'products/booking.html', {'form':form})
