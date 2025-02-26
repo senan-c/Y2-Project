@@ -30,6 +30,14 @@ class Booking(models.Model):
         default=uuid.uuid4,
         editable=False
     )
+    
+    profile = models.ForeignKey(
+        "accounts.Profile",
+        on_delete=models.CASCADE,
+        related_name="bookings",
+        null=True,
+        blank=True
+    )
 
     name = models.CharField(max_length=100)
     booking_date = models.DateTimeField()
