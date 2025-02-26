@@ -1,8 +1,10 @@
 from django.views.generic import ListView
 from .models import CableProduct
+from .forms import BookingForm
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.views.generic import TemplateView
+from django.shortcuts import redirect
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
@@ -12,3 +14,13 @@ class AllCableProducts(ListView):
     template_name = "all_products.html"
     context_object_name = "all_products"
     
+def new_booking(request):
+    if request.method == 'POST':
+        form = BookingForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('shop:booking_success')
+    else:
+        form = BookingForm()
+
+    return render(request, 'shop:booking.html', {'form':form})

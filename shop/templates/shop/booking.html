@@ -1,0 +1,7 @@
+{% load crispy_forms_tags %}
+{% load static %}
+<form action="" method='POST'>
+    {% csrf_token %}
+    {{ form|crispy }}
+    <input type="submit" value="Submit">
+</form>
