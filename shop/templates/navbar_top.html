@@ -1,5 +1,92 @@
 {% load static %}
 <style>
+#basket-button {
+  position: relative;
+  margin: 0;
+  padding: 0.8em 1em;
+  outline: none;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  text-transform: uppercase;
+  background-color: lightblue;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 300;
+  font-size: 18px;
+  font-family: inherit;
+  z-index: 0;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.02, 0.01, 0.47, 1);
+}
+
+#basket-button:hover {
+  animation: sh0 0.5s ease-in-out both;
+}
+
+@keyframes sh0 {
+  0% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+
+  25% {
+    transform: rotate(7deg) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: rotate(-7deg) translate3d(0, 0, 0);
+  }
+
+  75% {
+    transform: rotate(1deg) translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+}
+
+#basket-button:hover span {
+  animation: storm 0.7s ease-in-out both;
+  animation-delay: 0.06s;
+}
+
+#basket-button::before,
+#basket-button::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transition: transform 0.15s cubic-bezier(0.02, 0.01, 0.47, 1), opacity 0.15s cubic-bezier(0.02, 0.01, 0.47, 1);
+  z-index: -1;
+  transform: translate(100%, -25%) translate3d(0, 0, 0);
+}
+
+#basket-button:hover::before,
+#basket-button:hover::after {
+  opacity: 0.15;
+  transition: transform 0.2s cubic-bezier(0.02, 0.01, 0.47, 1), opacity 0.2s cubic-bezier(0.02, 0.01, 0.47, 1);
+}
+
+#basket-button:hover::before {
+  transform: translate3d(50%, 0, 0) scale(0.9);
+}
+
+#basket-button:hover::after {
+  transform: translate(50%, 0) scale(1.1);
+}
+
+
+
+
 .button {
   display: flex;
   justify-content: center;
@@ -9,7 +96,7 @@
   height: 36px;
   width: 120px;
   border: none;
-  background: #5e41de33;
+  background: blue;
   border-radius: 20px;
   cursor: pointer;
 }
@@ -23,7 +110,7 @@
 }
 
 .button:hover {
-  background: #5e41de4d;
+  background: blue;
 }
 
 .button:hover .svg-icon {
@@ -43,9 +130,6 @@
 <nav class="container-fluid rounded" id="top-nav">
     <div class="container">
         <div class="row">
-            <div class="col-8">
-                <a href="{% url 'shop:home' %}"><img src="{% static 'images/logo.png'%}" class="logo-img rounded mx-auto d-block" alt="logo" id="logoImg" style="padding: 0%; margin: 0%;"></a>
-            </div>
             <div class="col-2">
               <div class="row">
                 <div class="col-10">
@@ -112,7 +196,6 @@
     </div>
 </nav>
 
-<button class="button float-end">
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 20 20" height="20" fill="none" class="svg-icon"><g stroke-width="1.5" stroke-linecap="round" stroke="#5d41de"><circle r="2.5" cy="10" cx="10"></circle><path fill-rule="evenodd" d="m8.39079 2.80235c.53842-1.51424 2.67991-1.51424 3.21831-.00001.3392.95358 1.4284 1.40477 2.3425.97027 1.4514-.68995 2.9657.82427 2.2758 2.27575-.4345.91407.0166 2.00334.9702 2.34248 1.5143.53842 1.5143 2.67996 0 3.21836-.9536.3391-1.4047 1.4284-.9702 2.3425.6899 1.4514-.8244 2.9656-2.2758 2.2757-.9141-.4345-2.0033.0167-2.3425.9703-.5384 1.5142-2.67989 1.5142-3.21831 0-.33914-.9536-1.4284-1.4048-2.34247-.9703-1.45148.6899-2.96571-.8243-2.27575-2.2757.43449-.9141-.01669-2.0034-.97028-2.3425-1.51422-.5384-1.51422-2.67994.00001-3.21836.95358-.33914 1.40476-1.42841.97027-2.34248-.68996-1.45148.82427-2.9657 2.27575-2.27575.91407.4345 2.00333-.01669 2.34247-.97026z" clip-rule="evenodd"></path></g></svg>
-    <span class="lable"></span>
+<button id="basket-button">
+    <span class="lable">Basket</span>
   </button>
