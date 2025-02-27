@@ -117,26 +117,12 @@
   animation: spin 2s linear infinite;
 }
 </style>
-<nav class="container-fluid rounded" id="top-nav">
-    <div class="container">
-        <div class="row">
-            <div class="col-2">
-              <div class="row">
-                <div class="col-10">
-                  <p style="color: white; padding-top: 1rem;">Welcome {{ user.username }}</p>
-                </div>
-                <div class="col-3 row" style="margin-top: 1rem;">
-                  <a href="" style="cursor: pointer;"><span class="material-symbols-outlined cart-icon">shopping_cart_checkout <span style="font-size: 1rem; margin: 0% !important; padding: 0% !important; font-family: 'Trebuchet MS', sans-serif !important;">({{item_count}})</span></span></a>
-                </div>
-              </div>
-            </div>
-    
-</div>
+
             
         </div>
         <br>
     </div>
-    <div class="container">
+    <div class="container float-center">
       <form class="search-bar col-8" style="text-align: center;" action="" method="get">
         <input type="text" class="search-input" placeholder="Explore Endless Technologies..." name="q">
         <button class="search-button btn"><img src="{% static 'images/search.png' %}" style="border-style: none; width: 2rem;" type="submit"></button>
