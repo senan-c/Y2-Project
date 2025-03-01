@@ -17,6 +17,9 @@ class Category(models.Model):
         verbose_name = 'category'
         verbose_name_plural = 'categories'
 
+    def __str__(self):
+        return self.name
+
 class CableProduct(models.Model):
     id = models.UUIDField(
         primary_key=True,
@@ -42,7 +45,7 @@ class CableProduct(models.Model):
         return self.name
     
     def get_absolute_url(self):
-        return reverse('shop:cable_detail', args=[self.category.id, self.id])
+        return reverse('shop:cable_detail', args=[self.id])
 
 class Booking(models.Model):
     id = models.UUIDField(
