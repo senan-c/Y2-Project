@@ -1,7 +1,14 @@
+{% extends "base.html" %}
 {% load crispy_forms_tags %}
 {% load static %}
-<form action="" method='POST'>
-    {% csrf_token %}
-    {{ form|crispy }}
-    <input type="submit" value="Submit">
-</form>
+{% block content %}
+<h1>Booking Form</h1>
+
+<div class="rounded" style="background-color: white; width: 50%;">
+    <form action="" method='POST'>
+        {% csrf_token %}
+        {{ form|crispy }}
+        <input type="submit" value="Submit">
+    </form>
+</div>
+{% endblock content %}
