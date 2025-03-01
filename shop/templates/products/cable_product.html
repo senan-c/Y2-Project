@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h1>{{cable.name}}</h1>
+<p>{{cable.price}}</p>
+<p>{{cable.category}}</p>
+<p>{{cable.max_speed}}</p>
+<p>{{cable.max_bandwidth}}</p>
+<p>{{cable.shielding}}</p>
+<p>{{cable.official_standard}}</p>
+<img src="{{cable.image.url}}" alt="cable image">
+
+{% endblock content %}

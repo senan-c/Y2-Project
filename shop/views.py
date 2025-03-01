@@ -16,6 +16,10 @@ class AllCableProducts(ListView):
     model = CableProduct
     template_name = "all_products.html"
     context_object_name = "all_products"
+
+def cable_detail(request, category_id, cable_id):
+    cable = get_object_or_404(CableProduct, category_id=category_id, id=cable_id)
+    return render(request, 'shop/cable_product.html', {'cable':cable})
     
 def new_booking(request):
     if request.method == 'POST':

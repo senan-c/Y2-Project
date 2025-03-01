@@ -1,5 +1,21 @@
 from django.db import models
+from django.urls import reverse
 import uuid
+
+class Category(models.Model):
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False
+    )
+    name = models.CharField(max_length=200, unique=True)
+    description = models.TextField(blank= True)
+    img = models.ImageField(upload_to = 'category', blank=True)
+
+    class Meta:
+        ordering = ('name',)
+        verbose_name = 'category'
+        verbose_name_plural = 'categories'
 
 class CableProduct(models.Model):
     id = models.UUIDField(
@@ -10,7 +26,7 @@ class CableProduct(models.Model):
 
     name = models.CharField(max_length=100)
     price = models.DecimalField(max_digits=6, decimal_places=2, default=0)
-    category = models.CharField(max_length=10)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, null=True)
     max_speed = models.IntegerField()
     max_bandwidth = models.IntegerField()
     shielding = models.CharField(max_length=50)
@@ -24,6 +40,9 @@ class CableProduct(models.Model):
 
     def __str__(self):
         return self.name
+    
+    def get_absolute_url(self):
+        return reverse('shop:cable_detail', args=[self.category.id, self.id])
 
 class Booking(models.Model):
     id = models.UUIDField(
