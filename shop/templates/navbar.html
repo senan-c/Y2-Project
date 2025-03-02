@@ -4,14 +4,25 @@
 </head>
 <header>
     <style>
-        
+        nav {
+        background-image: url("{% static 'images/Bluebg.jpg'%}");
+        font-family:'Montserrat';
+        }
     </style>
 </header>
 <nav class="container-fluid rounded" style="height: 3rem;">
     <div class="container-fluid">
         <div class="row text-center col-12">
             <div class="col-4" style="padding-top: 8px;">
-                <a href=""><b>Products and Services</b></a>
+                <a href="{% url '' %}"><b>All Products</b></a>
+            </div>
+
+            <div class="col-4" style="padding-top: 8px;">
+                <a href="{% url '' %}"><b>About us</b></a>
+            </div>
+            
+            <div class="col-4" style="padding-top: 8px;">
+                <a href="{% url '' %}"><b>Product Categories</b></a>
             </div>
         </div>
     </div>
