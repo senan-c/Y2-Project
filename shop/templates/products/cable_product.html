@@ -2,11 +2,13 @@
 {% load static %}
 {% block content %}
 <h1>{{cable.name}}</h1>
-<p>{{cable.price}}</p>
-<p>{{cable.category}}</p>
-<p>{{cable.max_speed}}</p>
-<p>{{cable.max_bandwidth}}</p>
-<p>{{cable.shielding}}</p>
-<p>{{cable.official_standard}}</p>
-<img src="{{cable.img.url}}" alt="cable image">
+<div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+    <p>Price: €{{cable.price}}</p>
+    <p>Category: {{cable.category}}</p>
+    <p>Maximum Speed: {{cable.max_speed}}</p>
+    <p>Maxiumum Bandwidth: {{cable.max_bandwidth}}</p>
+    <p>Shielding: {{cable.shielding}}</p>
+    <p>Official Standard: {{cable.official_standard}}</p>
+    <img src="{{cable.img.url}}" alt="cable image">
+</div>
 {% endblock content %}
