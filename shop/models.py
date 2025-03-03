@@ -75,3 +75,24 @@ class Booking(models.Model):
 
     def __str__(self):
         return self.name
+    
+class Routers(models.Model):
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False
+    )
+    
+    cable_recommendation = models.ForeignKey(CableProduct, on_delete=True)
+       
+    name = models.CharField(max_length=255)
+    connectivity_type = models.CharField(max_length=50)
+    num_of_ports = models.IntegerField()
+    transfer_rate = models.CharField(max_length=255)
+    frequency_band = models.CharField(max_length=255)
+    lan_port_bandwidth = models.IntegerField()
+    max_upstream_rate = models.CharField(max_length=255)
+    security_protocol = models.CharField(max_length=255)
+    frequency = models.IntegerField()
+    operate_system = models.CharField(max_length=255)
+    antenna_type = models.CharField(max_length=255)
