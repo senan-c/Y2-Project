@@ -8,7 +8,11 @@
     <p>Maximum Speed: {{cable.max_speed}}</p>
     <p>Maxiumum Bandwidth: {{cable.max_bandwidth}}</p>
     <p>Shielding: {{cable.shielding}}</p>
-    <p>Official Standard: {{cable.official_standard}}</p>
+    {% if cable.official_standard %}
+    <p>Official Standard: Yes</p>
+    {% else %}
+    <p>Official Standard: No</p>
+    {% endif %}
     <img src="{{cable.img.url}}" alt="cable image">
 </div>
 {% endblock content %}

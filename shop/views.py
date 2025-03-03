@@ -28,6 +28,10 @@ class AllProducts(ListView):
 def cable_detail(request, cable_id):
     cable = get_object_or_404(CableProduct, id=cable_id)
     return render(request, 'products/cable_product.html', {'cable':cable})
+
+def router_detail(request, router_id):
+    router = get_object_or_404(RouterProduct, id=router_id)
+    return render(request, 'products/router_product.html', {'router':router})
     
 def new_booking(request):
     if request.method == 'POST':

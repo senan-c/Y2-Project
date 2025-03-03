@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h1>{{router.name}}</h1>
+<div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+    <p>Price: €{{router.price}}</p>
+    <p>Connectivity Type: {{router.connectivity_type}}</p>
+    <p>Number of Ports: {{router.num_of_ports}}</p>
+    <p>Transfer Rate: {{router.transfer_rate}}</p>
+    <p>Frequency Band: {{router.frequency_band}}</p>
+    <p>LAN Port Bandwidth: {{router.lan_port_bandwidth}}</p>
+    <p>Max Upstream Rate: {{router.max_upstream_rate}}</p>
+    <p>Security Protocol: {{router.security_protocol}}</p>
+    <p>Frequency: {{router.frequency}}</p>
+    <p>Operating System: {{router.operate_system}}</p>
+    <p>Antenna Type: {{router.antenna_type}}</p>
+    <img src="{{router.img.url}}" alt="router image">
+</div>
+<br>
+<div>
+    <h3>Recommended Products</h3>
+    <p>{{router.cable.name}}</p>
+</div>
+{% endblock content %}
