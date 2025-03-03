@@ -76,14 +76,12 @@ class Booking(models.Model):
     def __str__(self):
         return self.name
     
-class Routers(models.Model):
+class RouterProduct(models.Model):
     id = models.UUIDField(
         primary_key=True,
         default=uuid.uuid4,
         editable=False
     )
-    
-    cable_recommendation = models.ForeignKey(CableProduct, on_delete=True)
        
     name = models.CharField(max_length=255)
     connectivity_type = models.CharField(max_length=50)
@@ -96,3 +94,12 @@ class Routers(models.Model):
     frequency = models.IntegerField()
     operate_system = models.CharField(max_length=255)
     antenna_type = models.CharField(max_length=255)
+    cable_recommendation = models.ForeignKey(CableProduct, on_delete=models.CASCADE, null=True)
+
+    class Meta:
+        ordering = ('name',)
+        verbose_name = 'router'
+        verbose_name_plural = 'routers'
+
+    def __str__(self):
+        return self.name
