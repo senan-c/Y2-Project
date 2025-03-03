@@ -1,6 +1,7 @@
 from django.views.generic import ListView
-from .models import CableProduct
+from .models import CableProduct, RouterProduct
 from .forms import BookingForm
+from itertools import chain
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.views.generic import TemplateView
@@ -13,9 +14,16 @@ class BookingSuccessView(TemplateView):
     template_name = 'booking_success.html'
 
 class AllProducts(ListView):
-    model = CableProduct
     template_name = "all_products.html"
     context_object_name = "all_products"
+    
+    def get_queryset(self):
+        cable_products = CableProduct.objects.all()
+        router_products = RouterProduct.objects.all()
+        
+        all_products = list(chain(cable_products, router_products))
+        
+        return all_products
 
 def cable_detail(request, cable_id):
     cable = get_object_or_404(CableProduct, id=cable_id)

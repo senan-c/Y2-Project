@@ -84,6 +84,7 @@ class RouterProduct(models.Model):
     )
        
     name = models.CharField(max_length=255)
+    price = models.DecimalField(max_digits=6, decimal_places=2, default=0)
     connectivity_type = models.CharField(max_length=50)
     num_of_ports = models.IntegerField()
     transfer_rate = models.CharField(max_length=255)
@@ -95,6 +96,7 @@ class RouterProduct(models.Model):
     operate_system = models.CharField(max_length=255)
     antenna_type = models.CharField(max_length=255)
     cable_recommendation = models.ForeignKey(CableProduct, on_delete=models.CASCADE, null=True)
+    img = models.ImageField(upload_to = 'media/routers', blank=True)
 
     class Meta:
         ordering = ('name',)
