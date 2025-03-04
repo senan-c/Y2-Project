@@ -77,7 +77,8 @@ def cable_detail(request, cable_id):
 
 def router_detail(request, router_id):
     router = get_object_or_404(RouterProduct, id=router_id)
-    return render(request, 'products/router_product.html', {'router':router})
+    cable = CableProduct.objects.filter(name = router.cable_recommendation)
+    return render(request, 'products/router_product.html', {'router':router, 'cable':cable})
     
 def new_booking(request):
     if request.method == 'POST':

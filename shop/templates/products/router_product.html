@@ -17,8 +17,15 @@
     <img src="{{router.img.url}}" alt="router image">
 </div>
 <br>
-<div>
-    <h3>Recommended Products</h3>
-    <p>{{router.cable.name}}</p>
+<h2 style="text-align: center;">Recommended Cable</h2>
+<div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
+    <img class="div-img rounded" src="{{router.cable_recommendation.img.url}}" class="card-img-top" alt="...">
+        <div class="card-body">
+        <div class="white-box rounded">
+            <h5 class="card-title">{{router.cable_recommendation.name}}</h5>
+            <p class="card-text">Product Price: €{{router.cable_recommendation.price}}</p>
+            <a href="{{ router.cable_recommendation.get_absolute_url }}" class="btn btn-dark">Show Product</a>
+        </div>
+    </div>
 </div>
 {% endblock content %}
