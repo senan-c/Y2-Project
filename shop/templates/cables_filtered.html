@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    All Products
+{% endblock title %}
+{% block content %}
+<header>
+    <style>
+        .card {
+        background-image: url("{% static 'images/'%}");
+        border: white;
+        border-style: solid;
+        margin-right:3.5% !important;
+        margin-left: 3.5% !important;
+        }
+        .white-box {
+            background-color: white;
+            border: black;
+            border-style: solid;
+        }
+        img {
+            border: black;
+            border-style: solid;
+        }
+        .filters{
+            background-color: white;;
+            margin-right:1rem!important;
+            border: white;
+            border-style: solid;
+        }
+        label{
+            margin-left: 1rem;
+        }
+        .submit-filter{
+            margin-left: 1rem;
+        }
+        .page-button{
+            margin: 0%;
+            padding: 1rem;
+            margin-left: 1rem;
+            margin-right: 1rem;
+            color: black !important;
+            background-image: url("{% static 'images/'%}");
+            border: black;
+            border-style: solid;
+        }
+        
+        .pagination{
+            text-align: center !important;
+        }
+    </style>
+</header>     
+
+<div>
+    <ul class="breadcrumb">
+        <li><a href="{% url 'shop:home' %}">Home</a></li>
+    </ul>
+</div>
+
+<div class="row col-12">
+    <h2>Make Booking</h2>
+    <a href="{% url 'shop:new_booking' %}">Click here</a>
+</div>
+
+<body onload="disableFilter()">
+    <section class="container text-center row col-12" onload="disableFilter()">
+        <div class="filters col-2 rounded" style="text-align: left;">
+            <div>
+                <p style="text-align: center;">Filter</p>
+                <div>
+                    <h4><b>Cables:</b></h4>
+                    <div id="cables">
+                        <form action="{% url 'shop:cable_filter' %}" method="get" onchange="enableFilter()">
+                            <p>Categories:</p>
+
+                            {% for category in categories %}
+                            <label for="category">{{category.name}}</label>
+                            <input type="checkbox" id="category_{{category.id}}" value="{{category.id}}" name="q">
+                            <br>
+                            {% endfor %}
+                            <br>
+                            <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row col-10">
+        {% for cable in cables %}
+            <div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
+                <img class="div-img rounded" src="{{cable.img.url}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                    <div class="white-box rounded">
+                        <h5 class="card-title">{{cable.name}}</h5>
+                        <p class="card-text">Product Price: €{{cable.price}}</p>
+                        <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Product</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    </section>
+    {% if is_paginated %}
+        <br>
+        <div class="container row">
+            <div class="col-5" style="margin-right: 0.75%;"></div>
+            <ul class="pagination col-6" style="text-align: center;">
+                {% for i in paginator.page_range %}
+                    <li><a class="page-button btn btn-primary" href="?page={{ i }}">{{ i }}<a></li>
+                {% endfor %}
+                {% if page_obj.has_next %}
+                    <li><a class="page-button btn btn-primary col-1" href="?page={{ page_obj.next_page_number }}">></a></li>
+                {% else %}
+                    <li><a class="page-button btn btn-primary col-1" href="?page={{ page_obj.previous_page_number }}"><</a></li>
+                {% endif %}
+            </ul>
+        </div>
+{% endif %}
+</body>
+{% endblock content %}

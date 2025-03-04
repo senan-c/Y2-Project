@@ -68,11 +68,16 @@
             <div>
                 <p style="text-align: center;">Filter</p>
                 <div>
-                    <p>Products:</p>
-                    <div id="notes">
-                        <form action="" method="get" onchange="enableFilter()">
-                            <label for="amber">STP Cabeling</label>
-                            <input type="checkbox" id="STP" value="STP" name="q">
+                    <h4><b>Cables:</b></h4>
+                    <div id="cables">
+                        <form action="{% url 'shop:cable_filter' %}" method="get" onchange="enableFilter()">
+                            <p>Categories:</p>
+
+                            {% for category in categories %}
+                            <label for="category">{{category.name}}</label>
+                            <input type="checkbox" id="category_{{category.id}}" value="{{category.id}}" name="q">
+                            <br>
+                            {% endfor %}
                             <br>
                             <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
                         </form>

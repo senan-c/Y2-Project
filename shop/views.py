@@ -1,17 +1,23 @@
 from django.views.generic import ListView
-from .models import CableProduct, RouterProduct
+from .models import CableProduct, RouterProduct, Category
 from .forms import BookingForm
 from itertools import chain
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.views.generic import TemplateView
 from django.shortcuts import redirect
+from django.db.models import Q
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
 
 class BookingSuccessView(TemplateView):
     template_name = 'booking_success.html'
+
+class CategoryListView(ListView):
+    model = Category
+    template_name = 'all_products.html'
+    context_object_name = 'all_categories'
 
 class AllProducts(ListView):
     template_name = "all_products.html"
@@ -22,8 +28,30 @@ class AllProducts(ListView):
         router_products = RouterProduct.objects.all()
         
         all_products = list(chain(cable_products, router_products))
-        
+
         return all_products
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['categories'] = Category.objects.all()
+        return context
+    
+class FilterCableListView(ListView):
+    model = CableProduct
+    context_object_name = 'cables'
+    template_name = 'cables_filtered.html'
+
+    def get_queryset(self):
+        query = self.request.GET.get('q')
+        return CableProduct.objects.filter(Q(category = query))
+
+    def get_context_data(self, **kwargs):
+        context = super(FilterCableListView, self).get_context_data(**kwargs)
+        context['query'] = self.request.GET.get('q')
+
+        context = super().get_context_data(**kwargs)
+        context['categories'] = Category.objects.all()
+        return context
 
 def cable_detail(request, cable_id):
     cable = get_object_or_404(CableProduct, id=cable_id)
