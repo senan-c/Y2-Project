@@ -75,7 +75,7 @@
 
                             {% for category in categories %}
                             <label for="category">{{category.name}}</label>
-                            <input type="checkbox" id="category_{{category.id}}" value="{{category.id}}" name="q">
+                            <input type="radio" id="category_{{category.id}}" value="{{category.id}}" name="q">
                             <br>
                             {% endfor %}
                             <br>
@@ -88,7 +88,7 @@
                         <form action="{% url 'shop:router_filter' %}" method="get" onchange="enableFilter()">
                             <p>Connectivity Type:</p>
                             <label for="c_type">Wi-Fi</label>
-                            <input type="checkbox" id="c_type" value="Wi-Fi" name="q">
+                            <input type="radio" id="c_type" value="Wi-Fi" name="q">
                             <br>
                             <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
                         </form>

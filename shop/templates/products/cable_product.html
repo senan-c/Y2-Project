@@ -14,6 +14,11 @@
         {% else %}
         <p>Official Standard: No</p>
         {% endif %}
+        <br>
+        {% if is_manager %}
+            <br>
+            <a class="btn btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
+        {% endif %}
     </div>
     <div class="cable-image">
         <img src="{{cable.img.url}}" alt="cable image" class="productImg">

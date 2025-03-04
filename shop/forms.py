@@ -1,6 +1,7 @@
 from django import forms
 from .models import Booking
 from datetime import date
+from .models import Booking, CableProduct, RouterProduct
 
 class BookingForm(forms.ModelForm):
     class Meta:
@@ -10,3 +11,10 @@ class BookingForm(forms.ModelForm):
             'booking_date': forms.DateInput(attrs={'type': 'date', 'class': 'form-control', 'min': date.today().isoformat()}),
         }
         
+
+class CableProductForm(forms.ModelForm):
+    class Meta:
+        model = CableProduct
+        fields = ['name', 'price', 'category', 'max_speed', 'max_bandwidth', 'shielding', 'official_standard', 'img']
+
+
