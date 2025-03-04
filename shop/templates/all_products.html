@@ -121,9 +121,9 @@
                     <li><a class="page-button btn btn-primary" href="?page={{ i }}">{{ i }}<a></li>
                 {% endfor %}
                 {% if page_obj.has_next %}
-                    <li><a class="page-button btn btn-primary col-1" href="?page={{ page_obj.next_page_number }}">></a></li>
+                    <li><a class="page-button btn btn-primary col-1" href="?page={{ page_obj.next_page_number }}"></a></li>
                 {% else %}
-                    <li><a class="page-button btn btn-primary col-1" href="?page={{ page_obj.previous_page_number }}"><</a></li>
+                    <li><a class="page-button btn btn-primary col-1" href="?page={{ page_obj.previous_page_number }}"></a></li>
                 {% endif %}
             </ul>
         </div>
