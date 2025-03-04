@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 p, h1, h2, h3, h4, h5, h6 {
     font-family: sans-serif;
 }
@@ -29,3 +31,49 @@ p, h1, h2, h3, h4, h5, h6 {
     margin: 2rem;
     padding-right: 20rem;
 }
+
+article{
+  border: 2px solid blue;
+  border-radius: 1rem;
+  background-color: lightgrey;
+  text-align: left;
+  height: 80%;
+  width: 80%;
+  margin-top: 1%;
+  margin-left: 10%;
+  margin-bottom: 5%;
+  padding-top: 1%;
+  padding-bottom: 1%;
+  margin-right: 10%;
+  color: rgb(0, 0, 0);
+}
+
+.ad-img{
+  border: blue;
+  border-style: solid;
+}
+
+.logo-img{
+  margin-right: 7% !important;
+}
+
+.card {
+      background-color: lightgrey;
+      border: blue;
+      border-style: solid;
+}
+
+.white-box {
+    background-color: white;
+    border: blue;
+    border-style: solid;
+    text-align: center;
+}
+
+.promotion{
+  background-image: url("{% static 'images/'%}");
+  text-align: center;
+  color: black;
+  border: 2px solid blue;
+}
+
