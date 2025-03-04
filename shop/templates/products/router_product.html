@@ -15,6 +15,11 @@
     <p>Operating System: {{router.operate_system}}</p>
     <p>Antenna Type: {{router.antenna_type}}</p>
     <img src="{{router.img.url}}" alt="router image" class="productImg">
+    <br>
+    {% if is_manager %}
+        <br>
+        <a class="btn btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
+    {% endif %}
 </div>
 <br>
 <h2 style="text-align: center;">Recommended Cable</h2>

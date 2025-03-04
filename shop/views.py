@@ -1,6 +1,6 @@
 from django.views.generic import ListView
 from .models import CableProduct, RouterProduct, Category
-from .forms import BookingForm, CableProductForm
+from .forms import BookingForm, CableProductForm, RouterProductForm
 from itertools import chain
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
@@ -104,3 +104,17 @@ def edit_cable(request, cable_id):
         form = CableProductForm(instance=cable)
 
     return render(request, 'products/edit_cable.html', {'form':form})
+
+def edit_router(request, router_id):
+    router = RouterProduct.objects.get(id=router_id)
+
+    if request.method == 'POST':
+        form = RouterProductForm(request.POST, instance=router)
+        if form.is_valid():
+            form.save()
+            return redirect('shop:all_products')
+        
+    else:
+        form = RouterProductForm(instance=router)
+
+    return render(request, 'products/edit_router.html', {'form':form})

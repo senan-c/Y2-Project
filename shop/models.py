@@ -35,6 +35,7 @@ class CableProduct(models.Model):
     shielding = models.CharField(max_length=50)
     official_standard = models.BooleanField()
     img = models.ImageField(upload_to = 'media/cables', blank=True)
+    stock = models.IntegerField(default=0)
 
     class Meta:
         ordering = ('name',)
@@ -97,6 +98,7 @@ class RouterProduct(models.Model):
     antenna_type = models.CharField(max_length=255)
     cable_recommendation = models.ForeignKey(CableProduct, on_delete=models.CASCADE, null=True)
     img = models.ImageField(upload_to = 'media/routers', blank=True)
+    stock = models.IntegerField(default=0)
 
     class Meta:
         ordering = ('name',)
