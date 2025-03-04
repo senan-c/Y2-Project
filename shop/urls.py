@@ -11,4 +11,5 @@ urlpatterns = [
     path('routers/<uuid:router_id>/', views.router_detail, name = 'router_detail'),
     path('all_products/', views.AllProducts.as_view(), name='all_products'),
     path('all_products/filter/cables',views.FilterCableListView.as_view(), name="cable_filter"),
+    path('all_products/filter/routers',views.FilterRouterListView.as_view(), name="router_filter"),
 ]

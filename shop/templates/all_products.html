@@ -57,7 +57,7 @@
     </ul>
 </div>
 
-<div class="row col-12">
+<div class="rounded row col-12" style="background-color: white; border: solid black; margin: 1rem; width: 70%;">
     <h2>Make Booking</h2>
     <a href="{% url 'shop:new_booking' %}">Click here</a>
 </div>
@@ -78,6 +78,17 @@
                             <input type="checkbox" id="category_{{category.id}}" value="{{category.id}}" name="q">
                             <br>
                             {% endfor %}
+                            <br>
+                            <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
+                        </form>
+                    </div>
+                    <br>
+                    <h4><b>Routers:</b></h4>
+                    <div id="routers">
+                        <form action="{% url 'shop:router_filter' %}" method="get" onchange="enableFilter()">
+                            <p>Connectivity Type:</p>
+                            <label for="c_type">Wi-Fi</label>
+                            <input type="checkbox" id="c_type" value="Wi-Fi" name="q">
                             <br>
                             <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
                         </form>

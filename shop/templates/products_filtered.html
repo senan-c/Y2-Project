@@ -57,7 +57,7 @@
     </ul>
 </div>
 
-<div class="row col-12">
+<div class="rounded row col-12" style="background-color: white; border: solid black; margin: 1rem; width: 70%;">
     <h2>Make Booking</h2>
     <a href="{% url 'shop:new_booking' %}">Click here</a>
 </div>
@@ -82,19 +82,30 @@
                             <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
                         </form>
                     </div>
+                    <br>
+                    <h4><b>Routers:</b></h4>
+                    <div id="routers">
+                        <form action="{% url 'shop:router_filter' %}" method="get" onchange="enableFilter()">
+                            <p>Connectivity Type:</p>
+                            <label for="c_type">Wi-Fi</label>
+                            <input type="checkbox" id="c_type" value="Wi-Fi" name="q">
+                            <br>
+                            <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="row col-10">
-        {% for cable in cables %}
+        {% for product in all_products %}
             <div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
-                <img class="div-img rounded" src="{{cable.img.url}}" class="card-img-top" alt="...">
+                <img class="div-img rounded" src="{{product.img.url}}" class="card-img-top" alt="...">
                     <div class="card-body">
                     <div class="white-box rounded">
-                        <h5 class="card-title">{{cable.name}}</h5>
-                        <p class="card-text">Product Price: €{{cable.price}}</p>
-                        <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Product</a>
+                        <h5 class="card-title">{{product.name}}</h5>
+                        <p class="card-text">Product Price: €{{product.price}}</p>
+                        <a href="{{ product.get_absolute_url }}" class="btn btn-dark">Show Product</a>
                     </div>
                 </div>
             </div>

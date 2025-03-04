@@ -1,9 +1,9 @@
 function disableFilter() {
-    document.getElementById("submit-filter").disabled = true;
+    document.getElementByClass("submit-filter").disabled = true;
 }
 
 function enableFilter() {
-    document.getElementById("submit-filter").disabled = false;
+    document.getElementByClass("submit-filter").disabled = false;
 }
 
 function imageHover(){

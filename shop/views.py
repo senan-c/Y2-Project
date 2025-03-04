@@ -38,8 +38,8 @@ class AllProducts(ListView):
     
 class FilterCableListView(ListView):
     model = CableProduct
-    context_object_name = 'cables'
-    template_name = 'cables_filtered.html'
+    context_object_name = 'all_products'
+    template_name = 'products_filtered.html'
 
     def get_queryset(self):
         query = self.request.GET.get('q')
@@ -47,6 +47,24 @@ class FilterCableListView(ListView):
 
     def get_context_data(self, **kwargs):
         context = super(FilterCableListView, self).get_context_data(**kwargs)
+        context['query'] = self.request.GET.get('q')
+
+        context = super().get_context_data(**kwargs)
+        context['categories'] = Category.objects.all()
+        return context
+    
+class FilterRouterListView(ListView):
+    model = RouterProduct
+
+    context_object_name = 'all_products'
+    template_name = 'products_filtered.html'
+
+    def get_queryset(self):
+        query = self.request.GET.get('q')
+        return RouterProduct.objects.filter(Q(connectivity_type = query))
+
+    def get_context_data(self, **kwargs):
+        context = super(FilterRouterListView, self).get_context_data(**kwargs)
         context['query'] = self.request.GET.get('q')
 
         context = super().get_context_data(**kwargs)
