@@ -2,17 +2,21 @@
 {% load static %}
 {% block content %}
 <h1>{{cable.name}}</h1>
-<div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
-    <p>Price: €{{cable.price}}</p>
-    <p>Category: {{cable.category}}</p>
-    <p>Maximum Speed: {{cable.max_speed}}</p>
-    <p>Maxiumum Bandwidth: {{cable.max_bandwidth}}</p>
-    <p>Shielding: {{cable.shielding}}</p>
-    {% if cable.official_standard %}
-    <p>Official Standard: Yes</p>
-    {% else %}
-    <p>Official Standard: No</p>
-    {% endif %}
-    <img src="{{cable.img.url}}" alt="cable image" class="productImg">
+<div class="cable-container" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+    <div class="cable-details">
+        <p><b>Price</b>: €{{cable.price}}</p>
+        <p><b>Category</b>: {{cable.category}}</p>
+        <p><b>Maximum Speed</b>: {{cable.max_speed}}</p>
+        <p><b>Maxiumum Bandwidth</b>: {{cable.max_bandwidth}}</p>
+        <p><b>Shielding</b>: {{cable.shielding}}</p>
+        {% if cable.official_standard %}
+        <p>Official Standard: Yes</p>
+        {% else %}
+        <p>Official Standard: No</p>
+        {% endif %}
+    </div>
+    <div class="cable-image">
+        <img src="{{cable.img.url}}" alt="cable image" class="productImg">
+    </div>
 </div>
 {% endblock content %}

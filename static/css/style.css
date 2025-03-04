@@ -1,4 +1,31 @@
+p, h1, h2, h3, h4, h5, h6 {
+    font-family: sans-serif;
+}
+
 .productImg {
-    height: 600px !important;
-    width: 600px !important;
+    height: 300px !important;
+    width: 300px !important;
+}
+
+.cable-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid black;
+    margin: 2rem;
+    background-color: white;
+    padding: 1rem;
+}
+
+.cable-details {
+    flex: 1;
+    text-align: left;
+}
+
+.cable-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    margin: 2rem;
+    padding-right: 20rem;
 }
