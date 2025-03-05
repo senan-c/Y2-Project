@@ -1,160 +1,233 @@
 {% load static %}
 <style>
-  nav{
+  nav {
     background-color: rgb(40, 0, 201);
-  }
-#basket-button {
-  position: relative;
-  margin: 0;
-  padding: 0.8em 1em;
-  outline: none;
-  text-decoration: none;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  border: none;
-  text-transform: uppercase;
-  background-color: lightblue;
-  border-radius: 10px;
-  color: #fff;
-  font-weight: 300;
-  font-size: 18px;
-  font-family: inherit;
-  z-index: 0;
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.02, 0.01, 0.47, 1);
-}
-
-#basket-button:hover {
-  animation: sh0 0.5s ease-in-out both;
-}
-
-@keyframes sh0 {
-  0% {
-    transform: rotate(0deg) translate3d(0, 0, 0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
   }
 
-  25% {
-    transform: rotate(7deg) translate3d(0, 0, 0);
+  .nav-center {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
   }
 
-  50% {
-    transform: rotate(-7deg) translate3d(0, 0, 0);
+  .nav-right {
+    display: flex;
+    align-items: center;
   }
 
-  75% {
-    transform: rotate(1deg) translate3d(0, 0, 0);
+  .dropdown {
+    position: relative;
+    margin-right: 20px;
   }
 
-  100% {
-    transform: rotate(0deg) translate3d(0, 0, 0);
+  .btn {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 5px;
   }
-}
 
-#basket-button:hover span {
-  animation: storm 0.7s ease-in-out both;
-  animation-delay: 0.06s;
-}
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 150px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 5px;
+    overflow: hidden;
+  }
 
-#basket-button::before,
-#basket-button::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: #fff;
-  opacity: 0;
-  transition: transform 0.15s cubic-bezier(0.02, 0.01, 0.47, 1), opacity 0.15s cubic-bezier(0.02, 0.01, 0.47, 1);
-  z-index: -1;
-  transform: translate(100%, -25%) translate3d(0, 0, 0);
-}
+  .dropdown-content.show {
+    display: block;
+  }
 
-#basket-button:hover::before,
-#basket-button:hover::after {
-  opacity: 0.15;
-  transition: transform 0.2s cubic-bezier(0.02, 0.01, 0.47, 1), opacity 0.2s cubic-bezier(0.02, 0.01, 0.47, 1);
-}
+  .dropdown-content a {
+    color: black;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+  }
 
-#basket-button:hover::before {
-  transform: translate3d(50%, 0, 0) scale(0.9);
-}
+  .InputContainer {
+    width: 300px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, rgb(33, 75, 172), rgb(20, 119, 199));
+    border-radius: 30px;
+    overflow: hidden;
+    cursor: pointer;
+  }
 
-#basket-button:hover::after {
-  transform: translate(50%, 0) scale(1.1);
-}
+  .search-input {
+    width: 280px;
+    height: 36px;
+    border: none;
+    outline: none;
+    background-color: white;
+    border-radius: 30px;
+    padding-left: 15px;
+    font-size: 14px;
+  }
 
-.button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 6px 12px;
-  gap: 8px;
-  height: 36px;
-  width: 120px;
-  border: none;
-  background: blue;
-  border-radius: 20px;
-  cursor: pointer;
-}
+  #basket-button {
+    position: relative;
+    margin: 0;
+    padding: 0.8em 1em;
+    outline: none;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+    background-color: lightblue;
+    border-radius: 10px;
+    color: cornflowerblue;
+    font-weight: 300;
+    font-size: 18px;
+    font-family: inherit;
+    z-index: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.02, 0.01, 0.47, 1);
 
-.lable {
-  line-height: 20px;
-  font-size: 17px;
-  color: blue;
-  font-family: sans-serif;
-  letter-spacing: 1px;
-}
+  }
 
-.button:hover {
-  background: blue;
-}
+  #basket-button:hover {
+    animation: shake 0.5s ease-in-out both;
+  }
 
-.button:hover .svg-icon {
-  animation: spin 2s linear infinite;
-}
-.InputContainer {
-  width: 210px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(to bottom,rgb(33, 75, 172),rgb(20, 119, 199));
-  border-radius: 30px;
-  overflow: hidden;
-  cursor: pointer;
-  box-shadow: 2px 2px 10px rgba(27, 172, 182, 0.075);
-}
+  @keyframes shake {
 
-.input {
-  width: 200px;
-  height: 40px;
-  border: none;
-  outline: none;
-  caret-color: rgb(255, 81, 0);
-  background-color: rgb(255, 255, 255);
-  border-radius: 30px;
-  padding-left: 15px;
-  letter-spacing: 0.8px;
-  color: rgb(19, 19, 19);
-  font-size: 13.4px;
-}
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+
+    25% {
+      transform: rotate(7deg);
+    }
+
+    50% {
+      transform: rotate(-7deg);
+    }
+
+    75% {
+      transform: rotate(1deg);
+    }
+  }
+
+  #basket-button:hover span {
+    animation: storm 0.7s ease-in-out both;
+    animation-delay: 0.06s;
+  }
+
+  #basket-button::before,
+  #basket-button::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    transition: transform 0.15s cubic-bezier(0.02, 0.01, 0.47, 1), opacity 0.15s cubic-bezier(0.02, 0.01, 0.47, 1);
+    z-index: -1;
+    transform: translate(100%, -25%) translate3d(0, 0, 0);
+  }
+
+  #basket-button:hover::before,
+  #basket-button:hover::after {
+    opacity: 0.15;
+    transition: transform 0.2s cubic-bezier(0.02, 0.01, 0.47, 1), opacity 0.2s cubic-bezier(0.02, 0.01, 0.47, 1);
+  }
+
+  #basket-button:hover::before {
+    transform: translate3d(50%, 0, 0) scale(0.9);
+  }
+
+  #basket-button:hover::after {
+    transform: translate(50%, 0) scale(1.1);
+  }
+
+  .button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 12px;
+    gap: 8px;
+    height: 36px;
+    width: 120px;
+    border: none;
+    background: blue;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  .lable {
+    line-height: 20px;
+    font-size: 17px;
+    color: blue;
+    font-family: sans-serif;
+    letter-spacing: 1px;
+  }
+
+  .button:hover {
+    background: blue;
+  }
 
 </style>
 <nav>
+  <div class="nav-center">
     <div class="InputContainer">
-      <input placeholder="Explore Endless Technologies.." id="input" class="search-input" name="text" type="text">
+      <input placeholder="Explore Endless Technologies.." class="search-input" type="text">
     </div>
-    <br>
-    <div>
+  </div>
+
+  <div class="nav-right">
+    <div class="dropdown">
+      <button class="btn" onclick="toggleDropdown()">
+        <span class="text"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+            fill="#000000">
+            <path
+              d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm70-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z" />
+          </svg>
+        </span>
+      </button>
+      <div class="dropdown-content" id="dropdownMenu">
+        <a href="{% url 'shop:home' %}">Home</a>
+        <a href="{% url 'shop:new_booking' %}">Book an Appointment</a>
+        <a href="{% url 'accounts:signup' %}">Sign Up</a>
+        <a href="{% url 'login' %}">Sign In</a>
+      </div>
+    </div>
     <button id="basket-button">
-        <span class="lable">Basket</span>
+      <a href=""><span class="label"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#0000F5"><path d="M280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z"/></svg></span></a>
     </button>
-    
-    <a href="{% url 'accounts:signup' %}">Sign Up</a>
-    <a href="{% url 'login' %}">Log In</a>
-</div>
+  </div>
 </nav>
+
+<script>
+  function toggleDropdown() {
+    document.getElementById("dropdownMenu").classList.toggle("show");
+  }
+
+  window.onclick = function (event) {
+    if (!event.target.closest('.dropdown')) {
+      document.getElementById("dropdownMenu").classList.remove("show");
+    }
+  };
+</script>

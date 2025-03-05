@@ -32,16 +32,26 @@ p, h1, h2, h3, h4, h5, h6 {
     padding-right: 20rem;
 }
 
+section{
+  border-radius: 1rem;
+  background-color: white;
+  text-align: left;
+  height: 80%;
+  width: 80%;
+  margin-bottom: 5%;
+  padding-top: 1%;
+  padding-bottom: 1%;
+  margin-right: 10%;
+  color: rgb(0, 0, 0);
+  box-shadow: 10px 5px 12px rgb(106, 125, 131);
+}
 article{
-  border: 2px solid blue;
   border-radius: 1rem;
   background-color: lightgrey;
   text-align: left;
   height: 80%;
   width: 80%;
   margin-top: 1%;
-  margin-left: 10%;
-  margin-bottom: 5%;
   padding-top: 1%;
   padding-bottom: 1%;
   margin-right: 10%;
