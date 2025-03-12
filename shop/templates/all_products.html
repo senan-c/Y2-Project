@@ -48,23 +48,29 @@
         .pagination{
             text-align: center !important;
         }
+        .filters{
+            background-image: url("{% static 'images/background.jpg' %}");
+        }
+        .container{
+            background-image: url("{% static 'images/nav.jpg' %}");
+        }
     </style>
 </header>     
 
-<div>
+<div class="white-box" style="border-radius: 15px; margin-right: 90%; background-color: lightgray;">
     <ul class="breadcrumb">
         <li><a href="{% url 'shop:home' %}">Home</a></li>
     </ul>
 </div>
 
-<div class="rounded row col-12, float-center" style="background-color: white; border: solid black; margin: 1rem; width: 70%;">
+<div class="rounded row col-12, float-center" style="border-radius: 15px; margin-right: 90%; background-color: lightgray;">
     <h2>Make Booking</h2>
     <a href="{% url 'shop:new_booking' %}">Click here</a>
 </div>
 
 <body onload="disableFilter()">
     <section class="container text-center row col-12" onload="disableFilter()">
-        <div class="filters col-2 rounded" style="text-align: left;">
+        <div class="filters col-2 rounded" style="text-align: left;" id="filter">
             <div>
                 <p style="text-align: center;">Filter</p>
                 <div>
@@ -114,7 +120,7 @@
     </section>
     {% if is_paginated %}
         <br>
-        <div class="container row">
+        <div class="container-row">
             <div class="col-5" style="margin-right: 0.75%;"></div>
             <ul class="pagination col-6" style="text-align: center;">
                 {% for i in paginator.page_range %}
