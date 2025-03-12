@@ -13,6 +13,11 @@
         margin-right:3.5% !important;
         margin-left: 3.5% !important;
         }
+
+        .button-margin {
+            margin-top: 10px;
+        }
+
         .white-box {
             background-color: white;
             border: black;
@@ -106,6 +111,7 @@
                         <h5 class="card-title">{{products.name}}</h5>
                         <p class="card-text">Product Price: €{{products.price}}</p>
                         <a href="{{ products.get_absolute_url }}" class="btn btn-dark">Show Product</a>
+                        <a href="{% url 'cart:add_cart' products.id %}" class="btn btn-dark button-margin">Add to Cart</a>
                     </div>
                 </div>
             </div>
