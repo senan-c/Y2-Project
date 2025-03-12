@@ -1,4 +1,4 @@
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 from shop.models import CableProduct
 from .models import Cart, CartItem
 from django.core.exceptions import ObjectDoesNotExist
@@ -40,3 +40,21 @@ def cart_detail(request, total=0, counter=0, cart_items = None):
                     'total':total, 
                     'counter':counter
                     })
+
+def cart_remove(request, product_id):
+    cart= Cart.objects.get(cart_id=_cart_id(request))
+    product = get_object_or_404(CableProduct, id=product_id)
+    cart_item = CartItem.objects.get(product=product, cart=cart)
+    if cart_item.quantity > 1:
+        cart_item.quantity -= 1
+        cart_item.save()
+    else:
+        cart_item.delete()
+    return redirect('cart:cart_detail')
+
+def full_remove(request, product_id):
+    cart = Cart.objects.get(cart_id=_cart_id(request))
+    product = get_object_or_404(CableProduct, id=product_id)
+    cart_item = CartItem.objects.get(product=product, cart=cart)
+    cart_item.delete()
+    return redirect('cart:cart_detail')
