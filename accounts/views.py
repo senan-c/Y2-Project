@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.views.generic import TemplateView, CreateView
 from .models import Profile
 from django.contrib.auth import login
@@ -6,9 +6,9 @@ from django.contrib.auth.models import Group
 from .forms import CustomUserCreationForm
 from django.urls import reverse_lazy
 
-class ProfileView(TemplateView):
-    model = Profile
-    template_name = 'registration/profile.html'
+def profile_detail(request, profile_id):
+    profile = get_object_or_404(Profile, id=profile_id)
+    return render(request, 'templates/registration/profile.html', {'profile':profile})
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm
@@ -24,3 +24,4 @@ class SignUpView(CreateView):
 
         login(self.request, self.object)
         return response
+    
