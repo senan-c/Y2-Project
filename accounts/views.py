@@ -6,9 +6,9 @@ from django.contrib.auth.models import Group
 from .forms import CustomUserCreationForm
 from django.urls import reverse_lazy
 
-def profile_detail(request, profile_id):
-    profile = get_object_or_404(Profile, id=profile_id)
-    return render(request, 'templates/registration/profile.html', {'profile':profile})
+def profile_detail(request, pk):
+    profile = get_object_or_404(Profile, id=pk)
+    return render(request, 'registration/profile.html', {'profile':profile})
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm
