@@ -31,7 +31,7 @@ class AllProducts(TemplateView):
     
 class FilterCableListView(ListView):
     model = CableProduct
-    context_object_name = 'all_products'
+    context_object_name = 'cables'
     template_name = 'products_filtered.html'
 
     def get_queryset(self):
@@ -49,7 +49,7 @@ class FilterCableListView(ListView):
 class FilterRouterListView(ListView):
     model = RouterProduct
 
-    context_object_name = 'all_products'
+    context_object_name = 'routers'
     template_name = 'products_filtered.html'
 
     def get_queryset(self):
