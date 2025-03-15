@@ -10,5 +10,5 @@ urlpatterns = [
     path('remove/cable/<uuid:product_id>/', views.cable_cart_remove, name='cable_cart_remove'),
     path('remove/router/<uuid:product_id>/', views.router_cart_remove, name='router_cart_remove'),
     path('full_remove/cable/<uuid:product_id>/', views.cable_full_remove, name='cable_full_remove'),
-    path('full_remove/router/<uuid:product_id>/', views.router_full_remove, name='router_full_remove')
+    path('full_remove/router/<uuid:product_id>/', views.router_full_remove, name='router_full_remove'),
 ]

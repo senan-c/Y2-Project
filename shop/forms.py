@@ -1,7 +1,7 @@
 from django import forms
 from .models import Booking
 from datetime import date
-from .models import Booking, CableProduct, RouterProduct
+from .models import Booking, CableProduct, RouterProduct, CableReview
 
 class BookingForm(forms.ModelForm):
     class Meta:
@@ -22,3 +22,9 @@ class RouterProductForm(forms.ModelForm):
     class Meta:
         model = RouterProduct
         fields = ['name', 'price', 'connectivity_type', 'num_of_ports', 'transfer_rate', 'frequency_band', 'lan_port_bandwidth', 'max_upstream_rate', 'security_protocol', 'frequency', 'operate_system', 'antenna_type', 'cable_recommendation', 'img', 'stock']
+
+
+class ReviewForm(forms.ModelForm):
+    class Meta:
+        model = CableReview
+        fields = ["review"]

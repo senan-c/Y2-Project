@@ -90,10 +90,14 @@
                             <label for="c_type">Wi-Fi</label>
                             <input type="radio" id="c_type" value="Wi-Fi" name="q">
                             <br>
+                            <label for="c_type">4G LTE</label>
+                            <input type="radio" id="c_type" value="4G LTE" name="q">
+                            <br>
                             <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
                         </form>
                     </div>
                 </div>
+                <a href="{% url 'shop:all_products' %}">Reset Filter</a>
             </div>
         </div>
 
