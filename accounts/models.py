@@ -16,7 +16,6 @@ class Profile(models.Model):
     )
 
     current_booking = models.ForeignKey(Booking, on_delete=models.SET_NULL, null=True, related_name='profiles', blank=True)
-    cable_wishlist = models.ManyToManyField(CableProduct, null=True, blank=True)
 
     def __str__ (self):
         return str(self.user)

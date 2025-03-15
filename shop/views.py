@@ -19,21 +19,14 @@ class CategoryListView(ListView):
     template_name = 'all_products.html'
     context_object_name = 'all_categories'
 
-class AllProducts(ListView):
+class AllProducts(TemplateView):
     template_name = "all_products.html"
-    context_object_name = "all_products"
-    
-    def get_queryset(self):
-        cable_products = CableProduct.objects.all()
-        router_products = RouterProduct.objects.all()
-        
-        all_products = list(chain(cable_products, router_products))
-
-        return all_products
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['categories'] = Category.objects.all()
+        context['cables'] = CableProduct.objects.all()
+        context['routers'] = RouterProduct.objects.all()
         return context
     
 class FilterCableListView(ListView):

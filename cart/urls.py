@@ -4,8 +4,11 @@ from . import views
 app_name='cart'
 
 urlpatterns = [
-    path('add/<uuid:product_id>/', views.add_cart, name='add_cart'),
+    path('add_cable/<uuid:product_id>/', views.add_cart_cable, name='add_cart_cable'),
+    path('add_router/<uuid:product_id>/', views.add_cart_router, name='add_cart_router'),
     path('', views.cart_detail, name='cart_detail'),
-    path('remove/<uuid:product_id>/', views.cart_remove, name='cart_remove'),
-    path('full_remove/<uuid:product_id>/', views.full_remove, name='full_remove')
+    path('remove/cable/<uuid:product_id>/', views.cable_cart_remove, name='cable_cart_remove'),
+    path('remove/router/<uuid:product_id>/', views.router_cart_remove, name='router_cart_remove'),
+    path('full_remove/cable/<uuid:product_id>/', views.cable_full_remove, name='cable_full_remove'),
+    path('full_remove/router/<uuid:product_id>/', views.router_full_remove, name='router_full_remove')
 ]
