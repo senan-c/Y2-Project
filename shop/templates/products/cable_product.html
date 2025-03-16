@@ -29,7 +29,7 @@
                 {{ review }} &middot;
                 {{ review.user }}&middot;
                 {% if review.user == user %}
-            <a style="color: black !important;" href="">Delete My Review</a>
+            <a style="color: black !important;" href="{% url 'shop:delete_cable_review' review.pk %}">Delete My Review</a>
             {% endif %}
             </p>
             <br>

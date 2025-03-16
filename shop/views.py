@@ -1,4 +1,4 @@
-from django.views.generic import ListView
+from django.views.generic import ListView, DeleteView
 from .models import CableProduct, RouterProduct, Category, CableReview, RouterReview
 from .forms import BookingForm, CableProductForm, RouterProductForm, CableReviewForm, RouterReviewForm
 from itertools import chain
@@ -7,6 +7,7 @@ from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.views.generic import TemplateView
 from django.shortcuts import redirect
 from django.db.models import Q
+from django.urls import reverse_lazy
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
@@ -154,3 +155,15 @@ def add_router_review(request, router_id):
         'form': form
     }
     return render(request, "products/add_router_review.html", context)
+
+
+class CableReviewDeleteView(DeleteView):
+    model = CableReview
+    template_name = 'delete_cable_review.html'
+    success_url = reverse_lazy('shop:all_products')
+
+
+class RouterReviewDeleteView(DeleteView):
+    model = RouterReview
+    template_name = 'delete_router_review.html'
+    success_url = reverse_lazy('shop:all_products')
