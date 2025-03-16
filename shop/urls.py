@@ -13,5 +13,9 @@ urlpatterns = [
     path('all_products/filter/cables',views.FilterCableListView.as_view(), name="cable_filter"),
     path('all_products/filter/routers',views.FilterRouterListView.as_view(), name="router_filter"),
     path('edit/cable/<uuid:cable_id>/', views.edit_cable, name="edit_cable"),
-    path('edit/router/<uuid:router_id>/', views.edit_router, name="edit_router")
+    path('edit/router/<uuid:router_id>/', views.edit_router, name="edit_router"),
+    path('cable_review/<uuid:cable_id>', views.add_cable_review, name='add_cable_review'),
+    path('router_review/<uuid:router_id>', views.add_router_review, name='add_router_review'),
+    path('cable_review/<int:pk>/delete', views.CableReviewDeleteView.as_view(), name='delete_cable_review'),
+    path('router_review/<int:pk>/delete', views.RouterReviewDeleteView.as_view(), name='delete_router_review')
 ]

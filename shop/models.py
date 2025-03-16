@@ -1,6 +1,7 @@
 from django.db import models
 from django.urls import reverse
 import uuid
+from django.conf import settings
 
 class Category(models.Model):
     id = models.UUIDField(
@@ -110,3 +111,27 @@ class RouterProduct(models.Model):
     
     def get_absolute_url(self):
         return reverse('shop:router_detail', args=[self.id])
+    
+
+class CableReview(models.Model):
+    cable = models.ForeignKey(CableProduct, on_delete=models.CASCADE)
+    review = models.CharField(max_length=200)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+    )
+
+    def __str__(self):
+        return self.review
+    
+
+class RouterReview(models.Model):
+    router = models.ForeignKey(RouterProduct, on_delete=models.CASCADE)
+    review = models.CharField(max_length=200)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+    )
+
+    def __str__(self):
+        return self.review

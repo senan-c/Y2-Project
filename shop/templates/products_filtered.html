@@ -90,22 +90,40 @@
                             <label for="c_type">Wi-Fi</label>
                             <input type="radio" id="c_type" value="Wi-Fi" name="q">
                             <br>
+                            <label for="c_type">4G LTE</label>
+                            <input type="radio" id="c_type" value="4G LTE" name="q">
+                            <br>
                             <button type="submit" class="submit-filter btn btn-primary" id="submit-filter">Search</button>
                         </form>
                     </div>
                 </div>
+                <a href="{% url 'shop:all_products' %}">Reset Filter</a>
             </div>
         </div>
 
         <div class="row col-10">
-        {% for product in all_products %}
+        {% for cable in cables %}
             <div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
-                <img class="div-img rounded" src="{{product.img.url}}" class="card-img-top" alt="...">
+                <img class="div-img rounded" src="{{cable.img.url}}" class="card-img-top" alt="...">
                     <div class="card-body">
                     <div class="white-box rounded">
-                        <h5 class="card-title">{{product.name}}</h5>
-                        <p class="card-text">Product Price: €{{product.price}}</p>
-                        <a href="{{ product.get_absolute_url }}" class="btn btn-dark">Show Product</a>
+                        <h5 class="card-title">{{cable.name}}</h5>
+                        <p class="card-text">Cable Price: €{{cable.price}}</p>
+                        <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Cable</a>
+                        <a href="{% url 'cart:add_cart_cable' cable.id %}" class="btn btn-dark button-margin">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        {% for router in routers %}
+            <div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
+                <img class="div-img rounded" src="{{router.img.url}}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                    <div class="white-box rounded">
+                        <h5 class="card-title">{{router.name}}</h5>
+                        <p class="card-text">Router Price: €{{router.price}}</p>
+                        <a href="{{ router.get_absolute_url }}" class="btn btn-dark">Show Router</a>
+                        <a href="{% url 'cart:add_cart_router' router.id %}" class="btn btn-dark button-margin">Add to Cart</a>
                     </div>
                 </div>
             </div>

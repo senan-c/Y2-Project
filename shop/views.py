@@ -1,12 +1,13 @@
-from django.views.generic import ListView
-from .models import CableProduct, RouterProduct, Category
-from .forms import BookingForm, CableProductForm, RouterProductForm
+from django.views.generic import ListView, DeleteView
+from .models import CableProduct, RouterProduct, Category, CableReview, RouterReview
+from .forms import BookingForm, CableProductForm, RouterProductForm, CableReviewForm, RouterReviewForm
 from itertools import chain
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
 from django.views.generic import TemplateView
 from django.shortcuts import redirect
 from django.db.models import Q
+from django.urls import reverse_lazy
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
@@ -19,26 +20,19 @@ class CategoryListView(ListView):
     template_name = 'all_products.html'
     context_object_name = 'all_categories'
 
-class AllProducts(ListView):
+class AllProducts(TemplateView):
     template_name = "all_products.html"
-    context_object_name = "all_products"
-    
-    def get_queryset(self):
-        cable_products = CableProduct.objects.all()
-        router_products = RouterProduct.objects.all()
-        
-        all_products = list(chain(cable_products, router_products))
-
-        return all_products
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['categories'] = Category.objects.all()
+        context['cables'] = CableProduct.objects.all()
+        context['routers'] = RouterProduct.objects.all()
         return context
     
 class FilterCableListView(ListView):
     model = CableProduct
-    context_object_name = 'all_products'
+    context_object_name = 'cables'
     template_name = 'products_filtered.html'
 
     def get_queryset(self):
@@ -56,7 +50,7 @@ class FilterCableListView(ListView):
 class FilterRouterListView(ListView):
     model = RouterProduct
 
-    context_object_name = 'all_products'
+    context_object_name = 'routers'
     template_name = 'products_filtered.html'
 
     def get_queryset(self):
@@ -118,3 +112,58 @@ def edit_router(request, router_id):
         form = RouterProductForm(instance=router)
 
     return render(request, 'products/edit_router.html', {'form':form})
+
+def add_cable_review(request, cable_id):
+    cable = CableProduct.objects.get(id=cable_id)
+
+    if request.method == 'POST':
+        form = CableReviewForm(request.POST)
+        if form.is_valid():
+            user = request.user
+            review = form.cleaned_data['review']
+            reviewObject = CableReview(cable=cable, review=review, user=user)
+            reviewObject.save()
+            return redirect('shop:all_products')
+        
+    else:
+        form = CableReviewForm()
+
+    context = {
+        'cable': cable,
+        'form': form
+    }
+    return render(request, "products/add_cable_review.html", context)
+
+
+def add_router_review(request, router_id):
+    router = RouterProduct.objects.get(id=router_id)
+
+    if request.method == 'POST':
+        form = RouterReviewForm(request.POST)
+        if form.is_valid():
+            user = request.user
+            review = form.cleaned_data['review']
+            reviewObject = RouterReview(router=router, review=review, user=user)
+            reviewObject.save()
+            return redirect('shop:all_products')
+        
+    else:
+        form = RouterReviewForm()
+
+    context = {
+        'router': router,
+        'form': form
+    }
+    return render(request, "products/add_router_review.html", context)
+
+
+class CableReviewDeleteView(DeleteView):
+    model = CableReview
+    template_name = 'delete_cable_review.html'
+    success_url = reverse_lazy('shop:all_products')
+
+
+class RouterReviewDeleteView(DeleteView):
+    model = RouterReview
+    template_name = 'delete_router_review.html'
+    success_url = reverse_lazy('shop:all_products')

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+    <h1>{{router.name}}</h1>
+    <p>Price: €{{router.price}}</p>
+    <p>Connectivity Type: {{router.connectivity_type}}</p>
+    <p>Number of Ports: {{router.num_of_ports}}</p>
+    <p>Transfer Rate: {{router.transfer_rate}}</p>
+    <p>Frequency Band: {{router.frequency_band}}</p>
+    <p>LAN Port Bandwidth: {{router.lan_port_bandwidth}}</p>
+    <p>Max Upstream Rate: {{router.max_upstream_rate}}</p>
+    <p>Security Protocol: {{router.security_protocol}}</p>
+    <p>Frequency: {{router.frequency}}</p>
+    <p>Operating System: {{router.operate_system}}</p>
+    <p>Antenna Type: {{router.antenna_type}}</p>
+    <img src="{{router.img.url}}" alt="router image" class="productImg">
+    <br>
+    {% if is_manager %}
+        <br>
+        <a class="btn btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
+    {% endif %}
+
+    <div class="review">
+        <p><b>Reviews:</b></p>
+        {% for review in router.routerreview_set.all %}
+        <p>
+            {{ review }} &middot;
+            {{ review.user }}
+        </p>
+        {% endfor %}
+        {% if not router.routerreview_set.all %}
+            <p>No Reviews Yet</p>
+        {% endif %}
+        <br>
+        <p><b>Add Review:</b></p>
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button class="btn btn-dark" type="submit">Add</button>
+        </form>
+    </div>
+</div>
+<br>
+<h2 style="text-align: center;">Recommended Cable</h2>
+<div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
+    <img class="div-img rounded" src="{{router.cable_recommendation.img.url}}" class="card-img-top" alt="...">
+        <div class="card-body">
+        <div class="white-box rounded">
+            <h5 class="card-title">{{router.cable_recommendation.name}}</h5>
+            <p class="card-text">Product Price: €{{router.cable_recommendation.price}}</p>
+            <a href="{{ router.cable_recommendation.get_absolute_url }}" class="btn btn-dark">Show Product</a>
+        </div>
+    </div>
+</div>
+{% endblock content %}

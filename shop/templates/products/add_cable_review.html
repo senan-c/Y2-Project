@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="cable-container" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+    <div class="cable-details">
+        <h1>{{cable.name}}</h1>
+        <p><b>Price</b>: €{{cable.price}}</p>
+        <p><b>Category</b>: {{cable.category}}</p>
+        <p><b>Maximum Speed</b>: {{cable.max_speed}}</p>
+        <p><b>Maxiumum Bandwidth</b>: {{cable.max_bandwidth}}</p>
+        <p><b>Shielding</b>: {{cable.shielding}}</p>
+        {% if cable.official_standard %}
+        <b><p>Official Standard</b>: Yes</p>
+        {% else %}
+        <b><p>Official Standard</b>: No</p>
+        {% endif %}
+        <br>
+        {% if is_manager %}
+            <br>
+            <a class="btn btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
+        {% endif %}
+
+        <br>
+        <a href="{% url 'cart:add_cart_cable' cable.id %}" class="btn btn-dark button-margin">Add to Cart</a>
+
+        <div class="review">
+            <p><b>Reviews:</b></p>
+            {% for review in cable.cablereview_set.all %}
+            <p>
+                {{ review }} &middot;
+                {{ review.user }}
+            </p>
+            {% endfor %}
+
+            {% if not cable.cablereview_set.all %}
+                <p>No Reviews Yet</p>
+            {% endif %}
+            <br>
+            <p><b>Add Review:</b></p>
+            <form action="" method="post">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button class="btn btn-dark" type="submit">Add</button>
+            </form>
+        </div>
+    </div>
+    <div class="cable-image">
+        <img src="{{cable.img.url}}" alt="cable image" class="productImg">
+    </div>
+</div>
+</div>
+{% endblock content %}
