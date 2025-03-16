@@ -1,6 +1,6 @@
 from django.views.generic import ListView
-from .models import CableProduct, RouterProduct, Category, CableReview
-from .forms import BookingForm, CableProductForm, RouterProductForm, ReviewForm
+from .models import CableProduct, RouterProduct, Category, CableReview, RouterReview
+from .forms import BookingForm, CableProductForm, RouterProductForm, CableReviewForm, RouterReviewForm
 from itertools import chain
 from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, InvalidPage
@@ -116,7 +116,7 @@ def add_cable_review(request, cable_id):
     cable = CableProduct.objects.get(id=cable_id)
 
     if request.method == 'POST':
-        form = ReviewForm(request.POST)
+        form = CableReviewForm(request.POST)
         if form.is_valid():
             user = request.user
             review = form.cleaned_data['review']
@@ -125,10 +125,32 @@ def add_cable_review(request, cable_id):
             return redirect('shop:all_products')
         
     else:
-        form = ReviewForm()
+        form = CableReviewForm()
 
     context = {
         'cable': cable,
         'form': form
     }
     return render(request, "products/add_cable_review.html", context)
+
+
+def add_router_review(request, router_id):
+    router = RouterProduct.objects.get(id=router_id)
+
+    if request.method == 'POST':
+        form = RouterReviewForm(request.POST)
+        if form.is_valid():
+            user = request.user
+            review = form.cleaned_data['review']
+            reviewObject = RouterReview(router=router, review=review, user=user)
+            reviewObject.save()
+            return redirect('shop:all_products')
+        
+    else:
+        form = RouterReviewForm()
+
+    context = {
+        'router': router,
+        'form': form
+    }
+    return render(request, "products/add_router_review.html", context)

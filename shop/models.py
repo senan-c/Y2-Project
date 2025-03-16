@@ -123,3 +123,15 @@ class CableReview(models.Model):
 
     def __str__(self):
         return self.review
+    
+
+class RouterReview(models.Model):
+    router = models.ForeignKey(RouterProduct, on_delete=models.CASCADE)
+    review = models.CharField(max_length=200)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+    )
+
+    def __str__(self):
+        return self.review

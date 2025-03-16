@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
-<h1>{{router.name}}</h1>
 <div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+    <h1>{{router.name}}</h1>
     <p>Price: €{{router.price}}</p>
     <p>Connectivity Type: {{router.connectivity_type}}</p>
     <p>Number of Ports: {{router.num_of_ports}}</p>
@@ -20,6 +20,30 @@
         <br>
         <a class="btn btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
     {% endif %}
+    <br>
+    <a href="{% url 'cart:add_cart_router' router.id %}" class="btn btn-dark button-margin">Add to Cart</a>
+
+        <div class="review">
+            <p><b>Reviews:</b></p>
+            {% for review in router.routerreview_set.all %}
+            <p>
+                {{ review }} &middot;
+                {{ review.user }}&middot;
+                {% if review.user == user %}
+                <a style="color: black !important;" href="">Delete My Review</a>
+                {% endif %}
+            </p>
+            <br>
+            {% endfor %}
+            {% if not router.routerreview_set.all %}
+            <p>No Reviews Yet</p>
+            {% endif %}
+            <br>
+            {% if user.is_authenticated %}
+            <a class="btn btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
+            {% endif %}
+        </div>
+    
 </div>
 <br>
 <h2 style="text-align: center;">Recommended Cable</h2>
