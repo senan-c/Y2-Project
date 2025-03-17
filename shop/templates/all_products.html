@@ -10,7 +10,6 @@
             margin-left: auto;
         }
         .card {
-        background-image: url("{% static 'images/'%}");
         border: white;
         border-style: solid;
         margin-right:3.5% !important;
@@ -63,14 +62,7 @@
             background-image: url("{% static 'images/nav.jpg' %}");
         }
     </style>
-</header>     
-
-<div class="white-box" style="border-radius: 15px; margin-right: 90%; background-color: lightgray;">
-    <ul class="breadcrumb">
-        <li><a href="{% url 'shop:home' %}">Home</a></li>
-    </ul>
-</div>
-
+</header>   
 <div class="rounded row col-12, float-center" style="border-radius: 15px; margin-right: 90%; background-color: lightgray;">
     <h2>Make Booking</h2>
     <a href="{% url 'shop:new_booking' %}">Click here</a>
@@ -124,7 +116,6 @@
                             <h5 class="card-title">{{cable.name}}</h5>
                             <p class="card-text">Cable Price: €{{cable.price}}</p>
                             <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Cable</a>
-                            <a href="{% url 'cart:add_cart_cable' cable.id %}" class="btn btn-dark button-margin">Add to Cart</a>
                         </div>
                     </div>
                 </div>
@@ -137,7 +128,6 @@
                             <h5 class="card-title">{{router.name}}</h5>
                             <p class="card-text">Router Price: €{{router.price}}</p>
                             <a href="{{ router.get_absolute_url }}" class="btn btn-dark">Show Router</a>
-                            <a href="{% url 'cart:add_cart_router' router.id %}" class="btn btn-dark button-margin">Add to Cart</a>
                         </div>
                     </div>
                 </div>

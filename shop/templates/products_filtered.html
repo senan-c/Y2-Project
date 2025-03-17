@@ -6,6 +6,9 @@
 {% block content %}
 <header>
     <style>
+        .container{
+            margin-left: 12%;
+        }
         .card {
         background-image: url("{% static 'images/'%}");
         border: white;
@@ -13,8 +16,13 @@
         margin-right:3.5% !important;
         margin-left: 3.5% !important;
         }
+
+        .button-margin {
+            margin-top: 10px;
+        }
+
         .white-box {
-            background-color: white;
+            background-color: rgb(255, 255, 255);
             border: black;
             border-style: solid;
         }
@@ -48,16 +56,16 @@
         .pagination{
             text-align: center !important;
         }
+        .filters{
+            background-image: url("{% static 'images/background.jpg' %}");
+        }
+        .container{
+            background-image: url("{% static 'images/nav.jpg' %}");
+        }
     </style>
 </header>     
 
-<div>
-    <ul class="breadcrumb">
-        <li><a href="{% url 'shop:home' %}">Home</a></li>
-    </ul>
-</div>
-
-<div class="rounded row col-12" style="background-color: white; border: solid black; margin: 1rem; width: 70%;">
+<div class="rounded row col-12, float-center" style="border-radius: 15px; margin-right: 90%; background-color: lightgray;">
     <h2>Make Booking</h2>
     <a href="{% url 'shop:new_booking' %}">Click here</a>
 </div>
@@ -110,7 +118,6 @@
                         <h5 class="card-title">{{cable.name}}</h5>
                         <p class="card-text">Cable Price: €{{cable.price}}</p>
                         <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Cable</a>
-                        <a href="{% url 'cart:add_cart_cable' cable.id %}" class="btn btn-dark button-margin">Add to Cart</a>
                     </div>
                 </div>
             </div>
@@ -123,7 +130,6 @@
                         <h5 class="card-title">{{router.name}}</h5>
                         <p class="card-text">Router Price: €{{router.price}}</p>
                         <a href="{{ router.get_absolute_url }}" class="btn btn-dark">Show Router</a>
-                        <a href="{% url 'cart:add_cart_router' router.id %}" class="btn btn-dark button-margin">Add to Cart</a>
                     </div>
                 </div>
             </div>

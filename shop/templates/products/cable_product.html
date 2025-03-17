@@ -1,51 +1,98 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
-<div class="cable-container" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
-    <div class="cable-details">
-        <h1>{{cable.name}}</h1>
-        <p><b>Price</b>: €{{cable.price}}</p>
-        <p><b>Category</b>: {{cable.category}}</p>
-        <p><b>Maximum Speed</b>: {{cable.max_speed}}</p>
-        <p><b>Maxiumum Bandwidth</b>: {{cable.max_bandwidth}}</p>
-        <p><b>Shielding</b>: {{cable.shielding}}</p>
-        {% if cable.official_standard %}
-        <b><p>Official Standard</b>: Yes</p>
-        {% else %}
-        <b><p>Official Standard</b>: No</p>
-        {% endif %}
-        <br>
-        {% if is_manager %}
-            <br>
-            <a class="btn btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
-        {% endif %}
-        <br>
-        <a href="{% url 'cart:add_cart_cable' cable.id %}" class="btn btn-dark button-margin">Add to Cart</a>
+<style>
+    .cable-container {
+        border-radius: 2rem;
+        border: 1px solid black;
+        background-image: url("{% static 'images/Bluebg.jpg'%}");
+    }
 
-        <div class="review">
-            <p><b>Reviews:</b></p>
-            {% for review in cable.cablereview_set.all %}
-            <p>
-                {{ review }} &middot;
-                {{ review.user }}&middot;
-                {% if review.user == user %}
-            <a style="color: black !important;" href="{% url 'shop:delete_cable_review' review.pk %}">Delete My Review</a>
-            {% endif %}
-            </p>
-            <br>
-            {% endfor %}
+    .product-name {
+        text-align: center;
+        background-color: #f8f9fa;
+        padding: 1rem;
+        font-size: 1.8rem;
+        font-weight: bold;
+        border-radius: 1rem;
+        margin-bottom: 1.5rem;
+    }
 
-            {% if not cable.cablereview_set.all %}
-                <p>No Reviews Yet</p>
+    .cable-content {
+        border: 1px solid black;
+        background-color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .cable-details {
+        flex: 1;
+        padding-right: 1.5rem;
+    }
+
+    .cable-details p {
+        font-size: 1.1rem;
+    }
+
+    .cable-image img {
+        border-radius: 1rem;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 1rem;
+    }
+
+    .review {
+        margin-top: 1rem;
+    }
+</style>
+<div class="product-name" style="border-radius: 2rem; margin-left: auto; margin-right: auto; border: 1px solid black;">
+        {{ cable.name }}
+    </div>
+<div class="cable-container">
+    
+    <div class="cable-image">
+                <img src="{{ cable.img.url }}" alt="Cable image">
+            </div>
+    <div class="cable-content">
+        <div class="cable-details">
+            <h3><b>Price:</b> €{{ cable.price }}</h3>
+            <h3><b>Category:</b> {{ cable.category }}</h3>
+            <h3><b>Maximum Speed:</b> {{ cable.max_speed }}</h3>
+            <h3><b>Maximum Bandwidth:</b> {{ cable.max_bandwidth }}</h3>
+            <h3><b>Shielding:</b> {{ cable.shielding }}</h3>
+            <h3><b>Official Standard:</b> {{ cable.official_standard|yesno:"Yes,No" }}</h3>
+
+            {% if is_manager %}
+                <a class="btn btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
             {% endif %}
-            <br>
-            {% if user.is_authenticated %}
-            <a class="btn btn-dark" href="{% url 'shop:add_cable_review' cable.id %}">Add Review</a>
-            {% endif %}
+            <a href="{% url 'cart:add_cart_cable' cable.id %}" class="btn btn-dark">Add to Cart</a>
+
+            <div class="review">
+                <p><b>Reviews:</b></p>
+                {% for review in cable.cablereview_set.all %}
+                    <p>
+                        {{ review }} &middot; {{ review.user }}
+                        {% if review.user == user %}
+                            <a href="{% url 'shop:delete_cable_review' review.pk %}" style="color: black !important;">Delete My Review</a>
+                        {% endif %}
+                    </p>
+                {% endfor %}
+
+                {% if not cable.cablereview_set.all %}
+                    <p>No Reviews Yet</p>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    <a class="btn btn-dark" href="{% url 'shop:add_cable_review' cable.id %}">Add Review</a>
+                {% endif %}
+            </div>
         </div>
     </div>
-    <div class="cable-image">
-        <img src="{{cable.img.url}}" alt="cable image" class="productImg">
-    </div>
 </div>
+
+    
+
 {% endblock content %}

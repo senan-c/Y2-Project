@@ -1,27 +1,80 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
-<div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+<style>
+    .cable-container {
+        border-radius: 2rem;
+        border: 1px solid black;
+        background-image: url("{% static 'images/Bluebg.jpg'%}");
+    }
+
+    .product-name {
+        text-align: center;
+        background-color: #f8f9fa;
+        padding: 1rem;
+        font-size: 1.8rem;
+        font-weight: bold;
+        border-radius: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cable-content {
+        border: 1px solid black;
+        background-color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .cable-details {
+        flex: 1;
+        padding-right: 1.5rem;
+    }
+
+    .cable-details p {
+        font-size: 1.1rem;
+    }
+
+    .cable-image img {
+        border-radius: 1rem;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 1rem;
+    }
+
+    .review {
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="product-name" style="border-radius: 2rem; margin-left: auto; margin-right: auto; border: 1px solid black;">
     <h1>{{router.name}}</h1>
-    <p>Price: €{{router.price}}</p>
-    <p>Connectivity Type: {{router.connectivity_type}}</p>
-    <p>Number of Ports: {{router.num_of_ports}}</p>
-    <p>Transfer Rate: {{router.transfer_rate}}</p>
-    <p>Frequency Band: {{router.frequency_band}}</p>
-    <p>LAN Port Bandwidth: {{router.lan_port_bandwidth}}</p>
-    <p>Max Upstream Rate: {{router.max_upstream_rate}}</p>
-    <p>Security Protocol: {{router.security_protocol}}</p>
-    <p>Frequency: {{router.frequency}}</p>
-    <p>Operating System: {{router.operate_system}}</p>
-    <p>Antenna Type: {{router.antenna_type}}</p>
-    <img src="{{router.img.url}}" alt="router image" class="productImg">
-    <br>
-    {% if is_manager %}
+</div>
+<div class="cable-image">
+    <img src="{{router.img.url}}" alt="router image" class="productImg" style="margin-right: 23%;">
+</div>
+<div class="cable-container">
+    <div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+        <p>Price: €{{router.price}}</p>
+        <p>Connectivity Type: {{router.connectivity_type}}</p>
+        <p>Number of Ports: {{router.num_of_ports}}</p>
+        <p>Transfer Rate: {{router.transfer_rate}}</p>
+        <p>Frequency Band: {{router.frequency_band}}</p>
+        <p>LAN Port Bandwidth: {{router.lan_port_bandwidth}}</p>
+        <p>Max Upstream Rate: {{router.max_upstream_rate}}</p>
+        <p>Security Protocol: {{router.security_protocol}}</p>
+        <p>Frequency: {{router.frequency}}</p>
+        <p>Operating System: {{router.operate_system}}</p>
+        <p>Antenna Type: {{router.antenna_type}}</p>
+        <br>
+        {% if is_manager %}
         <br>
         <a class="btn btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
-    {% endif %}
-    <br>
-    <a href="{% url 'cart:add_cart_router' router.id %}" class="btn btn-dark button-margin">Add to Cart</a>
+        {% endif %}
+        <br>
+        <a href="{% url 'cart:add_cart_router' router.id %}" class="btn btn-dark button-margin">Add to Cart</a>
 
         <div class="review">
             <p><b>Reviews:</b></p>
@@ -30,7 +83,8 @@
                 {{ review }} &middot;
                 {{ review.user }}&middot;
                 {% if review.user == user %}
-                <a style="color: black !important;" href="{% url 'shop:delete_router_review' review.pk %}">Delete My Review</a>
+                <a style="color: black !important;" href="{% url 'shop:delete_router_review' review.pk %}">Delete My
+                    Review</a>
                 {% endif %}
             </p>
             <br>
@@ -43,18 +97,22 @@
             <a class="btn btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
             {% endif %}
         </div>
+
+    </div>
+    <br>
     
 </div>
-<br>
-<h2 style="text-align: center;">Recommended Cable</h2>
-<div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
-    <img class="div-img rounded" src="{{router.cable_recommendation.img.url}}" class="card-img-top" alt="...">
-        <div class="card-body">
-        <div class="white-box rounded">
-            <h5 class="card-title">{{router.cable_recommendation.name}}</h5>
-            <p class="card-text">Product Price: €{{router.cable_recommendation.price}}</p>
-            <a href="{{ router.cable_recommendation.get_absolute_url }}" class="btn btn-dark">Show Product</a>
+<div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
+        <h2 style="text-align: center;">Recommended Cable</h2>
+        <div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
+            <img class="div-img rounded" src="{{router.cable_recommendation.img.url}}" class="card-img-top" alt="...">
+            <div class="card-body">
+                <div class="white-box rounded">
+                    <h5 class="card-title">{{router.cable_recommendation.name}}</h5>
+                    <p class="card-text">Product Price: €{{router.cable_recommendation.price}}</p>
+                    <a href="{{ router.cable_recommendation.get_absolute_url }}" class="btn btn-dark">Show Product</a>
+                </div>
+            </div>
         </div>
     </div>
-</div>
 {% endblock content %}

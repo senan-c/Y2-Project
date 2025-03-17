@@ -7,6 +7,90 @@
     Cart - Network Solutions
 {% endblock %}
 {% block content %}
+<style>
+    .checkout {
+  border-radius: 9px 9px 19px 19px;
+  background-color: #ffffff;
+}
+
+.checkout .details {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  padding: 10px;
+  gap: 5px;
+  background-color: white;
+}
+
+.checkout .details span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.checkout .details span:nth-child(odd) {
+  font-size: 11px;
+  font-weight: 700;
+  color: #707175;
+  margin: auto auto auto 0;
+}
+
+.checkout .details span:nth-child(even) {
+  font-size: 13px;
+  font-weight: 600;
+  color: #47484b;
+  margin: auto 0 auto auto;
+}
+
+.checkout .checkout--footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 10px 10px 20px;
+  background-color: #efeff3;
+}
+
+.price {
+  position: relative;
+  font-size: 22px;
+  color: #2B2B2F;
+  font-weight: 900;
+}
+
+.price sup {
+  font-size: 13px;
+}
+
+.price sub {
+  width: fit-content;
+  position: absolute;
+  font-size: 11px;
+  color: #ffffff;
+  bottom: 5px;
+  display: inline-block;
+}
+.my_custom_button{
+    position: relative;
+    margin: 0;
+    padding: 0.8em 1em;
+    outline: none;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+    background-color: lightblue;
+    border-radius: 10px;
+    color: cornflowerblue;
+    font-weight: 300;
+    font-size: 18px;
+    font-family: inherit;
+    z-index: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.02, 0.01, 0.47, 1);
+}
+
+</style>
     {% if not cable_cart_items and not router_cart_items %}
         <div>
             <div class="text-center">
@@ -30,7 +114,7 @@
                 <br>
             </div>
         </div>
-        <div class="row mx-auto">
+        <div class="row mx-auto" style="border-radius: 2rem;background-color: rgb(132, 159, 182); color: black; border: solid; padding: 1rem; margin-right: 50rem;">
             <div class="col-12 col-sm-12 col-md-12 col-lg-6 text-center">
                 <table class="table my_custom_table">
                     <thead class="my_custom_thead">
@@ -119,36 +203,34 @@
                 <table class="table my_custom_table">
                     <thead class="my_custom_thead">
                         <tr>
-                            <th>
-                                Checkout
-                            </th>
+                            <div class="card checkout">
+                                <label class="title">Checkout</label>
+                                <p>Please review your shopping cart items before proceeding with the order payment.</p>
+                                <div class="details">
+                                  <span>Your cart subtotal:</span>
+                                  <span>{{ total }}</span>
+                                </div>
+                                <div class="checkout--footer">
+                                  <label class="price"><strong>€{{ total }}</strong></label>
+                                  <form action="{% url 'cart:cart_detail' %}" method="POST">
+                                    {% csrf_token %}
+                                    <button class="btn btn-dark btn-block my_custom_button" type="submit">Pay with card</button>
+                                </form>
+                                {% if error %}
+                                <p style="color: red;">Error: {{ error }}</p>
+                                {% endif %}
+                              </div>
+                            </div>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                Please review your shopping cart items before proceeding with the order payment.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-left">
-                                Your total is: <strong>€{{ total }}</strong>
-                            </td>
-                        </tr>
-                    </tbody>
+                    <br>
+                    <div class="float-center" style="margin-left: auto;">              
+                    <div class="mx-auto">
+                        <h2 style="background-color: #ffffff; border-color: black; border-radius: 2rem; border-width: 1rem;">Not finished?</h2>
+                        <button class="btn btn-dark btn-block my_custom_button" type="submit" style="text-decoration: none;"><a href="{% url 'shop:all_products' %}"><b>Continue Shopping</b></a></button>
+                    </div>
                 </table>
-                <form action="{% url 'cart:cart_detail' %}" method="POST">
-                    {% csrf_token %}
-                    <button class="btn btn-secondary btn-block my_custom_button" type="submit">Pay with card</button>
-                </form>
-                {% if error %}
-                  <p style="color: red;">Error: {{ error }}</p>
-                {% endif %}                
-                <div class="mx-auto">
-                    <a href="{% url 'shop:all_products' %}" class="btn btn-secondary btn-block 
-                     my_custom_button">Continue 
-                    Shopping</a>
-                </div>
+                
             </div>
         </div>
         <br>
