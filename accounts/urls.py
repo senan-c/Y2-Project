@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path 
 from .views import profile_detail, SignUpView
 
 app_name = 'accounts'
