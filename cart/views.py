@@ -49,7 +49,6 @@ def add_cart_router(request, product_id):
 def cart_detail(request, total=0, counter=0, cable_cart_items = None, router_cart_items = None):
     cart = request.session.get('cart', {})  
     cart_items = cart.values()
-    return render(request, 'cart/cart_detail.html', {'cart_items': cart_items})
     try:
         cart = Cart.objects.get(cart_id=_cart_id(request))
         cable_cart_items = CableCartItem.objects.filter(cart=cart, active=True)
@@ -93,14 +92,16 @@ def cart_detail(request, total=0, counter=0, cable_cart_items = None, router_car
             return redirect(checkout_session.url, code=303)
         except Exception as e:
             return render(request, 'cart.html', {
-                'cart_items': cart_items,
+                'cable_cart_items':cable_cart_items,
+                'router_cart_items':router_cart_items,
                 'total': total,
                 'counter': counter,
                 'error': str(e),
             })
 
     return render(request, 'cart.html', {
-        'cart_items': cart_items,
+        'cable_cart_items':cable_cart_items,
+        'router_cart_items':router_cart_items,
         'total': total,
         'counter': counter,
     })
