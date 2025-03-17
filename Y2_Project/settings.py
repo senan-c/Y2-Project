@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     #Added During Project:
     'cart',
     'accounts',
+    'network_speed',
     'shop',
     #3rd Party
     'crispy_forms',

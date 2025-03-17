@@ -25,4 +25,5 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('', include('shop.urls')),
     path('cart/', include('cart.urls')),
+    path("network-speed/", include("network_speed.urls", namespace="network_speed")),
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

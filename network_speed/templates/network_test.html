@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { text-align: center; font-family: Arial, sans-serif; }
+        .gauge-container { width: 300px; margin: auto; }
+    </style>
+</head>
+<body>
+
+    <h1>Internet Speed Test</h1>
+    <button onclick="startSpeedTest()">Start Test</button>
+
+    <canvas id="gaugeChart"></canvas>
+    <p id="speedInfo"></p>
+
+    <script>
+        let ctx = document.getElementById("gaugeChart").getContext("2d");
+        let gaugeChart = new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: ["Speed", "Remaining"],
+                datasets: [{
+                    data: [0, 100],
+                    backgroundColor: ["#4CAF50", "#ddd"],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                circumference: 180,
+                rotation: 270,
+                cutout: "80%",
+                plugins: {
+                    tooltip: { enabled: false }
+                }
+            }
+        });
+
+        function startSpeedTest() {
+            document.getElementById("speedInfo").innerText = "Testing...";
+            fetch("/network-speed/run/")
+                .then(response => response.json())
+                .then(data => {
+                    let speed = data.download;
+                    gaugeChart.data.datasets[0].data = [speed, 100 - speed];
+                    gaugeChart.update();
+                    document.getElementById("speedInfo").innerText = 
+                        `Download: ${data.download} Mbps | Upload: ${data.upload} Mbps | Ping: ${data.ping} ms`;
+                });
+        }
+    </script>
+
+</body>
+</html>
