@@ -2,6 +2,9 @@
 {% load static %}
 
 {% block content %}
-    <h1>Booking Successful</h1>
-    <p>Thank you for booking with us. Your booking is in the cart and awaiting payment</p>
+    <div class="container rounded" style="background-color: white;">
+        <h1>Good news {{booking.name}}, your booking has been placed!</h1>
+        <p>Your booking is on {{booking.booking_date}}</p>
+        <a href="{% url 'cart:add_cart_booking' booking.id %}" class="btn btn-dark">Add to Cart</a>
+    </div>
 {% endblock content %}

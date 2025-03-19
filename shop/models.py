@@ -65,10 +65,11 @@ class Booking(models.Model):
     )
 
     name = models.CharField(max_length=100)
-    booking_date = models.DateTimeField()
+    booking_date = models.DateTimeField(null=True, blank=True)
     location = models.CharField(max_length=100)
     eircode = models.CharField(max_length=10)
     phone_number = models.CharField(max_length=15)
+    price = models.DecimalField(default=100.00, max_digits=6, decimal_places=2)
 
     class Meta:
         ordering = ('booking_date',)

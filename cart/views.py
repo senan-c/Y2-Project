@@ -1,6 +1,6 @@
 from django.shortcuts import redirect, render, get_object_or_404
-from shop.models import CableProduct, RouterProduct
-from .models import Cart, CableCartItem, RouterCartItem
+from shop.models import CableProduct, RouterProduct, Booking
+from .models import Cart, CableCartItem, RouterCartItem, BookingCartItem
 from django.core.exceptions import ObjectDoesNotExist
 import stripe
 from django.conf import settings
@@ -43,6 +43,23 @@ def add_cart_router(request, product_id):
         cart_item.save()
     except RouterCartItem.DoesNotExist:
         cart_item = RouterCartItem.objects.create(product=router, quantity=1,cart=cart)
+    return redirect('cart:cart_detail')
+
+
+def add_cart_booking(request, product_id):
+    booking = Booking.objects.get(id=product_id)
+    try:
+        cart = Cart.objects.get(cart_id=_cart_id(request))
+    except Cart.DoesNotExist: 
+        cart = Cart.objects.create(cart_id=_cart_id(request))
+        cart.save()
+    try:
+        cart_item = BookingCartItem.objects.get(product=booking, cart=cart)
+        if (cart_item.quantity < cart_item.product.stock):
+            cart_item.quantity +=1
+        cart_item.save()
+    except BookingCartItem.DoesNotExist:
+        cart_item = BookingCartItem.objects.create(product=booking, quantity=1,cart=cart)
     return redirect('cart:cart_detail') 
 
 
@@ -53,12 +70,17 @@ def cart_detail(request, total=0, counter=0, cable_cart_items = None, router_car
         cart = Cart.objects.get(cart_id=_cart_id(request))
         cable_cart_items = CableCartItem.objects.filter(cart=cart, active=True)
         router_cart_items = RouterCartItem.objects.filter(cart=cart, active=True)
+        booking_cart_items = BookingCartItem.objects.filter(cart=cart, active=True)
 
         for cart_item in cable_cart_items:
             total += (cart_item.product.price * cart_item.quantity)
             counter += cart_item.quantity
 
         for cart_item in router_cart_items:
+            total += (cart_item.product.price * cart_item.quantity)
+            counter += cart_item.quantity
+
+        for cart_item in booking_cart_items:
             total += (cart_item.product.price * cart_item.quantity)
             counter += cart_item.quantity
     except ObjectDoesNotExist:
@@ -94,6 +116,7 @@ def cart_detail(request, total=0, counter=0, cable_cart_items = None, router_car
             return render(request, 'cart.html', {
                 'cable_cart_items':cable_cart_items,
                 'router_cart_items':router_cart_items,
+                'booking_cart_items':booking_cart_items,
                 'total': total,
                 'counter': counter,
                 'error': str(e),
@@ -101,7 +124,8 @@ def cart_detail(request, total=0, counter=0, cable_cart_items = None, router_car
 
     return render(request, 'cart.html', {
         'cable_cart_items':cable_cart_items,
-        'router_cart_items':router_cart_items,
+        'booking_cart_items':router_cart_items,
+        'booking_cart_items':booking_cart_items,
         'total': total,
         'counter': counter,
     })
@@ -140,5 +164,12 @@ def router_full_remove(request, product_id):
     cart = Cart.objects.get(cart_id=_cart_id(request))
     product = get_object_or_404(RouterProduct, id=product_id)
     cart_item = RouterCartItem.objects.get(product=product, cart=cart)
+    cart_item.delete()
+    return redirect('cart:cart_detail')
+
+def booking_full_remove(request, product_id):
+    cart = Cart.objects.get(cart_id=_cart_id(request))
+    product = get_object_or_404(Booking, id=product_id)
+    cart_item = BookingCartItem.objects.get(product=product, cart=cart)
     cart_item.delete()
     return redirect('cart:cart_detail')
