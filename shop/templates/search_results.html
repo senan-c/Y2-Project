@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Search Results</h2>
+<form method="GET" action="{% url 'shop:search_results' %}">
+    <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if results %}
+    <ul>
+        {% for product in results %}
+            <li>
+                <a href="{% if product.get_model_name == 'cableproduct' %}
+                            {% url 'shop:cable_detail' product.id %}
+                        {% else %}
+                            {% url 'shop:router_detail' product.id %}
+                        {% endif %}">
+                    <img src="{{ product.img.url }}" alt="{{ product.name }}" style="width: 100px; height: auto;">
+                    {{ product.name }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No results found.</p>
+{% endif %}
+
+{% endblock %}

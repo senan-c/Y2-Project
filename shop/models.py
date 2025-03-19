@@ -42,7 +42,10 @@ class CableProduct(models.Model):
         ordering = ('name',)
         verbose_name = 'cable'
         verbose_name_plural = 'cables'
-
+        
+    def get_model_name(self):
+        return self.__class__.__name__.lower()
+    
     def __str__(self):
         return self.name
     
@@ -105,7 +108,10 @@ class RouterProduct(models.Model):
         ordering = ('name',)
         verbose_name = 'router'
         verbose_name_plural = 'routers'
-
+        
+    def get_model_name(self):
+        return self.__class__.__name__.lower()
+    
     def __str__(self):
         return self.name
     

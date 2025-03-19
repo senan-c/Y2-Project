@@ -167,3 +167,25 @@ class RouterReviewDeleteView(DeleteView):
     model = RouterReview
     template_name = 'delete_router_review.html'
     success_url = reverse_lazy('shop:all_products')
+
+
+class SearchResultsListView(ListView):
+    template_name = 'search_results.html'
+    context_object_name = 'results'
+    paginate_by = 10
+    
+    def get_queryset(self):
+        query = self.request.GET.get('q')
+        if query:
+            cable_results = CableProduct.objects.filter(
+                Q(name__icontains=query) | 
+                Q(official_standard__icontains=query) | 
+                Q(shielding__icontains=query)
+            )
+            router_results = RouterProduct.objects.filter(
+                Q(name__icontains=query) | 
+                Q(connectivity_type__icontains=query) | 
+                Q(security_protocol__icontains=query)
+            )
+            return list(chain(cable_results, router_results))
+        return []

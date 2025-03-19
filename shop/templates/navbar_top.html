@@ -200,7 +200,11 @@
   </div>
   <div class="nav-center">
     <div class="InputContainer">
-      <input placeholder="Explore Endless Technologies.." class="search-input" type="text">
+      <form method="GET" action="{% url 'shop:search_results' %}" style="display: flex; gap: 10px;">
+        <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}" required>
+        <button type="submit">Search</button>
+    </form>
+    
     </div>
   </div>
 
