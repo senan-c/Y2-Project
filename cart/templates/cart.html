@@ -91,7 +91,7 @@
 }
 
 </style>
-    {% if not cable_cart_items and not router_cart_items %}
+    {% if not cable_cart_items and not router_cart_items and not booking_cart_items%}
         <div>
             <div class="text-center">
                 <br>
@@ -193,6 +193,31 @@
                                     </td>
                                     <td></td>
                                 {% endif %}
+                            </tr>
+                        {% endfor %}
+
+                        {% for cart_item in booking_cart_items %}
+                            <tr>
+                                <td>
+                                    <a href="{{cart_item.product.get_absolute_url}}"><img src="{% static 'images/booking.png' %}" 
+                                     alt="" class="float-left rounded custom_image"></a>
+                                </td>
+                                <td class="text-left">
+                                    Name: {{cart_item.product.name}}
+                                    <br>
+                                    Location: {{cart_item.product.location}}
+                                    <br>
+                                    Booking Price: €{{cart_item.product.price}}
+                                    <br>
+                                    Date and Time: {{cart_item.product.booking_date}}
+                                </td>
+                                <td>
+                                    €{{cart_item.sub_total}}
+                                </td>
+                                    <td>
+                                        &nbsp;<a href="{% url 'cart:booking_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                    </td>
+                                    <td></td>
                             </tr>
                         {% endfor %}
                     </tbody>

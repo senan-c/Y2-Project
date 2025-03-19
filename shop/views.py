@@ -1,5 +1,5 @@
 from django.views.generic import ListView, DeleteView
-from .models import CableProduct, RouterProduct, Category, CableReview, RouterReview
+from .models import CableProduct, RouterProduct, Category, CableReview, RouterReview, Booking
 from .forms import BookingForm, CableProductForm, RouterProductForm, CableReviewForm, RouterReviewForm
 from itertools import chain
 from django.shortcuts import render, get_object_or_404
@@ -11,9 +11,6 @@ from django.urls import reverse_lazy
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
-
-class BookingSuccessView(TemplateView):
-    template_name = 'booking_success.html'
 
 class CategoryListView(ListView):
     model = Category
@@ -78,8 +75,10 @@ def new_booking(request):
     if request.method == 'POST':
         form = BookingForm(request.POST)
         if form.is_valid():
-            form.save()
-            return redirect('shop:booking_success')
+            data = form.save()
+            booking = Booking.objects.get(name = data.name)
+            
+            return render(request, 'booking_success.html', {'booking':booking})
     else:
         form = BookingForm()
 
