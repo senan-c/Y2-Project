@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'accounts',
     'network_speed',
     'shop',
+    'vouchers',
     #3rd Party
     'crispy_forms',
     'crispy_bootstrap5',

@@ -232,8 +232,47 @@
                                 <label class="title">Checkout</label>
                                 <p>Please review your shopping cart items before proceeding with the order payment.</p>
                                 <div class="details">
-                                  <span>Your cart subtotal:</span>
-                                  <span>{{ total }}</span>
+                                    {% if voucher %}
+                                    <tr class="subtotal">
+                                    <td>Total</td>
+                                    <td colspan="4"></td>
+                                    <td class="num">€{{ total|floatformat:"2" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                        "{{ voucher.code }}" voucher
+                                        ({{ voucher.discount }}% off)
+                                        </td>
+                                        <td colspan="4"></td>
+                                        <td class="num neg">
+                                        - €{{ discount|floatformat:"2" }}
+                                        </td>
+                                    </tr>
+                                    <tr class="total">
+                                        <td>Total</td>
+                                        <td colspan="4"></td>
+                                        <td class="num">
+                                                €{{ new_total|floatformat:"2" }}
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                            <tr class="total">
+                                                <td>Total</td>
+                                                <td colspan="4"></td>
+                                                <td class="num">
+                                                    €{{ total|floatformat:"2" }}
+                                                </td>
+                                            </tr>
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                                <p>Apply a voucher:</p>
+                                <form method="POST" action="{% url 'vouchers:apply' %}">
+                                    {% csrf_token %}
+                                    <input type="text" name="voucher_code" placeholder="Enter voucher code" required>
+                                    <button type="submit">Apply Voucher</button>
+                                </form>
+            
                                 </div>
                                 <div class="checkout--footer">
                                   <label class="price"><strong>€{{ total }}</strong></label>

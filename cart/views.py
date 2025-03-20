@@ -5,6 +5,10 @@ from django.core.exceptions import ObjectDoesNotExist
 import stripe
 from django.conf import settings
 from django.urls import reverse
+from vouchers.models import Voucher
+from vouchers.forms import VoucherApplyForm
+from decimal import Decimal
+
 
 def _cart_id(request):
     cart = request.session.session_key
@@ -63,9 +67,15 @@ def add_cart_booking(request, product_id):
     return redirect('cart:cart_detail') 
 
 
-def cart_detail(request, total=0, counter=0, cable_cart_items = None, router_cart_items = None):
-    cart = request.session.get('cart', {})  
-    cart_items = cart.values()
+def cart_detail(request, total=0, counter=0, cable_cart_items=None, router_cart_items=None, booking_cart_items=None):
+    discount = 0
+    new_total = 0
+    voucher = None
+
+    cart = request.session.get('cart', {})
+    cart_total = request.GET.get('cart_total')
+    voucher_id = request.GET.get('voucher_id')
+
     try:
         cart = Cart.objects.get(cart_id=_cart_id(request))
         cable_cart_items = CableCartItem.objects.filter(cart=cart, active=True)
@@ -85,10 +95,22 @@ def cart_detail(request, total=0, counter=0, cable_cart_items = None, router_car
             counter += cart_item.quantity
     except ObjectDoesNotExist:
         pass
+
+    if voucher_id:
+        try:
+            voucher = get_object_or_404(Voucher, id=voucher_id)
+            if voucher:
+                discount = (total * (voucher.discount / Decimal('100')))
+                new_total = total - discount
+        except ObjectDoesNotExist:
+            voucher = None
+            discount = 0
+            new_total = total
+
     stripe.api_key = settings.STRIPE_SECRET_KEY
-    stripe_total = int(total * 100) 
+    stripe_total = int((new_total if voucher else total) * 100)
     description = 'Online Shop - New Order'
-    
+    voucher_apply_form = VoucherApplyForm()
 
     if request.method == 'POST':
         try:
@@ -105,29 +127,34 @@ def cart_detail(request, total=0, counter=0, cable_cart_items = None, router_car
                     'quantity': 1,
                 }],
                 mode='payment',
- 		   billing_address_collection='required', 
+                billing_address_collection='required',
                 shipping_address_collection={},
                 payment_intent_data={'description': description},
-                success_url=request.build_absolute_uri(reverse('shop:all_products')), 
-                cancel_url=request.build_absolute_uri(reverse('cart:cart_detail')),    
+                success_url=request.build_absolute_uri(reverse('shop:all_products')) + 
+                            f"?session_id={{CHECKOUT_SESSION_ID}}&voucher_id={voucher_id}&cart_total={total}",
+                cancel_url=request.build_absolute_uri(reverse('cart:cart_detail')),
             )
             return redirect(checkout_session.url, code=303)
         except Exception as e:
             return render(request, 'cart.html', {
-                'cable_cart_items':cable_cart_items,
-                'router_cart_items':router_cart_items,
-                'booking_cart_items':booking_cart_items,
+                'cable_cart_items': cable_cart_items,
+                'router_cart_items': router_cart_items,
+                'booking_cart_items': booking_cart_items,
                 'total': total,
                 'counter': counter,
                 'error': str(e),
             })
 
     return render(request, 'cart.html', {
-        'cable_cart_items':cable_cart_items,
-        'booking_cart_items':router_cart_items,
-        'booking_cart_items':booking_cart_items,
+        'cable_cart_items': cable_cart_items,
+        'router_cart_items': router_cart_items,
+        'booking_cart_items': booking_cart_items,
         'total': total,
         'counter': counter,
+        'voucher_apply_form': voucher_apply_form,
+        'new_total': new_total if voucher else total,
+        'voucher': voucher,
+        'discount': discount
     })
 
 
