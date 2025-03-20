@@ -44,6 +44,49 @@ class FilterCableListView(ListView):
         context['categories'] = Category.objects.all()
         return context
     
+def filter_cable_price(request):
+    context_object_name = 'cables'
+    qs = CableProduct.objects.all()
+    categories = Category.objects.all()
+
+    min_price = request.GET.get("min_price")
+    max_price = request.GET.get("max_price")
+
+    if max_price != '' and max_price is not None:
+        qs = qs.filter(price__gte=min_price)
+
+    if min_price != '' and min_price is not None:
+        qs = qs.filter(price__lt=max_price)
+
+    context = {
+        'cables':qs,
+        'categories': categories
+    }
+
+    return render(request, 'products_filtered.html', context)
+
+
+def filter_router_price(request):
+    context_object_name = 'routers'
+    qs = RouterProduct.objects.all()
+    categories = Category.objects.all()
+
+    min_price = request.GET.get("min_price")
+    max_price = request.GET.get("max_price")
+
+    if max_price != '' and max_price is not None:
+        qs = qs.filter(price__gte=min_price)
+
+    if min_price != '' and min_price is not None:
+        qs = qs.filter(price__lt=max_price)
+
+    context = {
+        'routers':qs,
+        'categories': categories
+    }
+
+    return render(request, 'products_filtered.html', context)
+    
 class FilterRouterListView(ListView):
     model = RouterProduct
 
