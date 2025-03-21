@@ -59,7 +59,6 @@ article{
 }
 
 .ad-img{
-  border: blue;
   border-style: solid;
 }
 
@@ -69,7 +68,6 @@ article{
 
 .card {
       background-color: lightgrey;
-      border: blue;
       border-style: solid;
 }
 
