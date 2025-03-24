@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'cart',
     'accounts',
     'network_speed',
+    'order',
     'shop',
     'vouchers',
     #3rd Party

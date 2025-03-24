@@ -268,9 +268,9 @@
                                 </table>
                                 <p>Apply a voucher:</p>
                                 <form method="POST" action="{% url 'vouchers:apply' %}">
+                                    {{ voucher_apply_form }}
+                                    <input type="submit" value="Apply">
                                     {% csrf_token %}
-                                    <input type="text" name="voucher_code" placeholder="Enter voucher code" required>
-                                    <button type="submit">Apply Voucher</button>
                                 </form>
             
                                 </div>

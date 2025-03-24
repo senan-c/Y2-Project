@@ -13,4 +13,5 @@ urlpatterns = [
     path('full_remove/cable/<uuid:product_id>/', views.cable_full_remove, name='cable_full_remove'),
     path('full_remove/router/<uuid:product_id>/', views.router_full_remove, name='router_full_remove'),
     path('full_remove/booking/<uuid:product_id>/', views.booking_full_remove, name='booking_full_remove'),
+    path('new_order/', views.create_order, name='new_order'),
 ]
