@@ -199,7 +199,7 @@
     <div class="InputContainer">
       <form method="GET" action="{% url 'shop:search_results' %}" style="display: flex; gap: 10px;">
         <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}" required>
-        <button class="search-button btn"><img src="{% static 'images/search.png' %}" style="border-style: none; width: 2rem;" type="submit"></button>
+        <button type="submit">Search</button>
     </form>
     
     </div>
