@@ -295,9 +295,9 @@
                         {% endif %}
                 </div>
                 <form method="POST" action="{% url 'vouchers:apply' %}">
+                    {{ voucher_apply_form }}
+                    <input type="submit" value="Apply">
                     {% csrf_token %}
-                    <input type="text" name="voucher_code" placeholder="Enter voucher code" required>
-                    <button type="submit" class="my_custom_button">Apply Voucher</button>
                 </form>
                 <div class="checkout--footer">
                     <label class="price"><strong>€{{ total }}</strong></label>
