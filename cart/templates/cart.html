@@ -300,11 +300,19 @@
                     {% csrf_token %}
                 </form>
                 <div class="checkout--footer">
-                    <label class="price"><strong>€{{ total }}</strong></label>
-                    <form action="{% url 'cart:cart_detail' %}" method="POST">
-                        {% csrf_token %}
-                        <button class="btn btn-dark btn-block my_custom_button" type="submit">Pay with card</button>
-                    </form>
+                    {% if voucher %}
+                        <label class="price"><strong>€{{ new_total|floatformat:"2" }}</strong></label>
+                        <form action="{% url 'cart:cart_detail' %}" method="POST">
+                            {% csrf_token %}
+                            <button class="btn btn-dark btn-block my_custom_button" type="submit">Pay with card</button>
+                        </form>
+                    {% else %}
+                        <label class="price"><strong>€{{ total|floatformat:"2" }}</strong></label>
+                        <form action="{% url 'cart:cart_detail' %}" method="POST">
+                            {% csrf_token %}
+                            <button class="btn btn-dark btn-block my_custom_button" type="submit">Pay with card</button>
+                        </form>
+                    {% endif %}
                     {% if error %}
                     <p style="color: red;">Error: {{ error }}</p>
                     {% endif %}
