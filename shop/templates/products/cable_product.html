@@ -2,97 +2,144 @@
 {% load static %}
 {% block content %}
 <style>
-    .cable-container {
-        border-radius: 2rem;
-        border: 1px solid black;
-        background-image: url("{% static 'images/Bluebg.jpg'%}");
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
     }
 
-    .product-name {
-        text-align: center;
-        background-color: #f8f9fa;
-        padding: 1rem;
-        font-size: 1.8rem;
-        font-weight: bold;
-        border-radius: 1rem;
-        margin-bottom: 1.5rem;
+    body {
+        background-color: #f4f7fc;
     }
 
-    .cable-content {
-        border: 1px solid black;
-        background-color: white;
+    .main-wrap {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 2rem 0;
     }
 
-    .cable-details {
+    .product {
+        display: flex;
+        gap: 2rem;
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        border: none; 
+    }
+
+    .images img {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 10px;
+        box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-details {
         flex: 1;
-        padding-right: 1.5rem;
     }
 
-    .cable-details p {
+    .product-details h2 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: #333;
+    }
+
+    .product-details p {
         font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 0.3rem;
     }
 
-    .cable-image img {
-        border-radius: 1rem;
-    }
-
-    .btn {
+    .btn-dark {
         display: inline-block;
-        margin-top: 1rem;
+        background: #1d4ed8;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 600;
+    }
+
+    .btn-dark:hover {
+        background: #1e40af;
     }
 
     .review {
-        margin-top: 1rem;
+        margin-top: 1.5rem;
     }
-</style>
-<div class="product-name" style="border-radius: 2rem; margin-left: auto; margin-right: auto; border: 1px solid black;">
-        {{ cable.name }}
-    </div>
-<div class="cable-container">
-    
-    <div class="cable-image">
-                <img src="{{ cable.img.url }}" alt="Cable image">
-            </div>
-    <div class="cable-content">
-        <div class="cable-details">
-            <h3><b>Price:</b> €{{ cable.price }}</h3>
-            <h3><b>Category:</b> {{ cable.category }}</h3>
-            <h3><b>Maximum Speed:</b> {{ cable.max_speed }}</h3>
-            <h3><b>Maximum Bandwidth:</b> {{ cable.max_bandwidth }}</h3>
-            <h3><b>Shielding:</b> {{ cable.shielding }}</h3>
-            <h3><b>Official Standard:</b> {{ cable.official_standard|yesno:"Yes,No" }}</h3>
 
+    .review p {
+        font-size: 1rem;
+        color: #666;
+    }
+
+    .recommendation {
+        text-align: center;
+        margin: 2rem auto;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        margin-left: 30%;        
+        margin-right: 30%;
+    }
+
+    .recommendation img {
+        width: 100%;
+        max-width: 200px;
+        border-radius: 10px;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #333;
+    }
+
+</style>
+
+<section class="main-wrap">
+    <div class="product">
+        <div class="images">
+            <img src="{{ cable.img.url }}" alt="cable Image">
+        </div>
+        <div class="product-details">
+            <h2>{{ cable.name }}</h2>
+            <h3>€{{ cable.price }}</h3>
+            <p><strong>Category:</strong> {{ cable.category }}</p>
+            <p><strong>Maximum Speed:</strong> {{ cable.num_of_ports }}</p>
+            <p><strong>Maximum Bandwidth:</strong> {{ cable.max_bandwidth }}</p>
+            <p><strong>Shielding:</strong> {{ cable.shielding }}</p>
+            <p><strong>Official Standard:</strong> {{ cable.official_standard|yesno:"Yes,No" }}</p>
             {% if is_manager %}
-                <a class="btn btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
+            <a class="btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
             {% endif %}
-            <a href="{% url 'cart:add_cart_cable' cable.id %}" class="btn btn-dark">Add to Cart</a>
+            <a class="btn-dark" href="{% url 'cart:add_cart_cable' cable.id %}">Add to Cart</a>
 
             <div class="review">
-                <p><b>Reviews:</b></p>
-                {% for review in cable.cablereview_set.all %}
-                    <p>
-                        {{ review }} &middot; {{ review.user }}
-                        {% if review.user == user %}
-                            <a href="{% url 'shop:delete_cable_review' review.pk %}" style="color: black !important;">Delete My Review</a>
-                        {% endif %}
-                    </p>
+                <h3>Reviews:</h3>
+                {% for review in cable.routerreview_set.all %}
+                    <p> {{ review }} - <em>{{ review.user }}</em></p>
+                    {% if review.user == user %}
+                    <a href="{% url 'shop:delete_cable_review' review.pk %}" class="btn-dark btn-dark-danger">Delete Review</a>
+                    {% endif %}
+                {% empty %}
+                    <p>No Reviews Yet</p>
                 {% endfor %}
 
-                {% if not cable.cablereview_set.all %}
-                    <p>No Reviews Yet</p>
-                {% endif %}
-
                 {% if user.is_authenticated %}
-                    <a class="btn btn-dark" href="{% url 'shop:add_cable_review' cable.id %}">Add Review</a>
+                <a class="btn-dark" href="{% url 'shop:add_cable_review' cable.id %}">Add Review</a>
                 {% endif %}
             </div>
         </div>
     </div>
-</div>
-
-    
-
+</section>
 {% endblock content %}

@@ -10,15 +10,25 @@ Home Page
     integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
 </head>
 <style>
+  body {
+    background: linear-gradient(to bottom, #1a237e, #ffffff);
+    font-family: 'Arial', sans-serif;
+    color: #333;
+  }
   .container {
     display: flex;
     justify-content: flex-start;
     align-items: center;
   }
 
+
+  .content-box h2 {
+    color: #1a237e;
+  }
+
   section {
     margin-right: 20%;
-    background-image: url("{% static 'images/background.jpg' %}");
+    background: linear-gradient(to bottom, #ffffff, #1a237e);
   }
 
   .float-right {

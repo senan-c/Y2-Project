@@ -9,225 +9,188 @@
 {% block content %}
 <style>
     .checkout {
-  border-radius: 9px 9px 19px 19px;
-  background-color: #ffffff;
-}
+        border-radius: 9px 9px 19px 19px;
+        background-color: #ffffff;
+        border: 1px solid #d1d1d1;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
 
-.checkout .details {
-  display: grid;
-  grid-template-columns: 3fr 1fr;
-  padding: 10px;
-  gap: 5px;
-  background-color: white;
-}
+    .checkout .details {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        padding: 15px;
+        gap: 10px;
+        background-color: #f9f9f9;
+    }
 
-.checkout .details span {
-  font-size: 13px;
-  font-weight: 600;
-}
+    .checkout .details span {
+        font-size: 14px;
+        font-weight: 600;
+    }
 
-.checkout .details span:nth-child(odd) {
-  font-size: 11px;
-  font-weight: 700;
-  color: #707175;
-  margin: auto auto auto 0;
-}
+    .checkout .details span:nth-child(odd) {
+        font-size: 13px;
+        font-weight: 700;
+        color: #707175;
+    }
 
-.checkout .details span:nth-child(even) {
-  font-size: 13px;
-  font-weight: 600;
-  color: #47484b;
-  margin: auto 0 auto auto;
-}
+    .checkout .details span:nth-child(even) {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2c3e50;
+    }
 
-.checkout .checkout--footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 10px 10px 20px;
-  background-color: #efeff3;
-}
+    .checkout .checkout--footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        background-color: #eaf0f6;
+        border-top: 1px solid #d1d1d1;
+    }
 
-.price {
-  position: relative;
-  font-size: 22px;
-  color: #2B2B2F;
-  font-weight: 900;
-}
+    .price {
+        font-size: 22px;
+        color: #2B2B2F;
+        font-weight: 900;
+    }
 
-.price sup {
-  font-size: 13px;
-}
+    .price sup {
+        font-size: 13px;
+    }
 
-.price sub {
-  width: fit-content;
-  position: absolute;
-  font-size: 11px;
-  color: #ffffff;
-  bottom: 5px;
-  display: inline-block;
-}
-.my_custom_button{
-    position: relative;
-    margin: 0;
-    padding: 0.8em 1em;
-    outline: none;
-    text-decoration: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    border: none;
-    text-transform: uppercase;
-    background-color: lightblue;
-    border-radius: 10px;
-    color: cornflowerblue;
-    font-weight: 300;
-    font-size: 18px;
-    font-family: inherit;
-    z-index: 0;
-    overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.02, 0.01, 0.47, 1);
-}
+    .price sub {
+        width: fit-content;
+        position: absolute;
+        font-size: 11px;
+        color: #ffffff;
+        bottom: 5px;
+    }
+
+    .my_custom_button {
+        margin: 0;
+        padding: 0.8em 1.5em;
+        text-decoration: none;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        border: none;
+        background-color: #1e90ff;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: background-color 0.3s ease;
+    }
+
+    .my_custom_button:hover {
+        background-color: #0056b3;
+    }
+
+    .my_custom_table th {
+        background-color: #f1f1f1;
+        color: #2c3e50;
+        text-align: left;
+    }
+
+    .my_custom_table td {
+        padding: 15px;
+        border-top: 1px solid #e1e1e1;
+    }
+
+    .my_custom_table tr:hover {
+        background-color: #f9f9f9;
+    }
+
+    .custom_icon {
+        font-size: 18px;
+        color: #1e90ff;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .custom_icon:hover {
+        color: #0056b3;
+    }
+
+    .custom_image {
+        max-width: 60px;
+        max-height: 60px;
+        object-fit: cover;
+    }
+
+    .custom_a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .my_title {
+        font-size: 2rem;
+        color: #2c3e50;
+        font-weight: bold;
+    }
+
+    .checkout .card {
+        padding: 15px;
+        border-radius: 10px;
+        background-color: #ffffff;
+    }
+
+    .checkout .title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    .checkout p {
+        font-size: 14px;
+        color: #707175;
+    }
+
+    .checkout--footer {
+        background-color: #f1f1f1;
+    }
 
 </style>
-    {% if not cable_cart_items and not router_cart_items and not booking_cart_items%}
-        <div>
-            <div class="text-center">
-                <br>
-                <h1 class="text-center my_title">
-                    Your shopping cart is empty
-                </h1>
-                <br>
-                <p class="text-center">
-                    Please click <a href="{% url 'shop:all_products' %}">here</a> to continue shopping.
-                </p>
-            </div>
-        </div>
-    {% else %}
-        <div>
-            <div class="text-center">
-                <br>
-                <h1 class="text-center my_title">
-                    Your shopping cart
-                </h1>
-                <br>
-            </div>
-        </div>
-        <div class="row mx-auto" style="border-radius: 2rem;background-color: rgb(132, 159, 182); color: black; border: solid; padding: 1rem; margin-right: 50rem;">
-            <div class="col-12 col-sm-12 col-md-12 col-lg-6 text-center">
-                <table class="table my_custom_table">
-                    <thead class="my_custom_thead">
-                        <tr>
-                            <th colspan="5">
-                                Your items
-                            </th>
-                        </tr>
-                        
-                    </thead>
-                    <tbody>
-                        {% for cart_item in cable_cart_items %}
-                            <tr>
-                                <td>
-                                    <a href="{{cart_item.product.get_absolute_url}}"><img src="{{cart_item.product.img.url}}" 
-                                     alt="" class="float-left rounded custom_image"></a>
-                                </td>
-                                <td class="text-left">
-                                    {{cart_item.product.name}}
-                                    <br>
-                                    Unit Price: €{{cart_item.product.price}}
-                                    <br>
-                                    Qty: {{cart_item.quantity}} x €{{cart_item.product.price}}
-                                </td>
-                                <td>
-                                    €{{cart_item.sub_total}}
-                                </td>
-                                {% if cart_item.quantity < cart_item.product.stock %}
-                                    <td>
-                                        <a href="{% url 'cart:add_cart_cable' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle  
-                                           custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:cable_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle 
-                                           custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:cable_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                    </td>
-                                {% else %}
-                                    <td>
-                                        &nbsp;<a href="{% url 'cart:cable_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle 
-                                        custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:cable_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                    </td>
-                                    <td></td>
-                                {% endif %}
-                            </tr>
-                        {% endfor %}
 
-                        {% for cart_item in router_cart_items %}
-                            <tr>
-                                <td>
-                                    <a href="{{cart_item.product.get_absolute_url}}"><img src="{{cart_item.product.img.url}}" 
-                                     alt="" class="float-left rounded custom_image"></a>
-                                </td>
-                                <td class="text-left">
-                                    {{cart_item.product.name}}
-                                    <br>
-                                    Unit Price: €{{cart_item.product.price}}
-                                    <br>
-                                    Qty: {{cart_item.quantity}} x €{{cart_item.product.price}}
-                                </td>
-                                <td>
-                                    €{{cart_item.sub_total}}
-                                </td>
-                                {% if cart_item.quantity < cart_item.product.stock %}
-                                    <td>
-                                        <a href="{% url 'cart:add_cart_router' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle  
-                                           custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle 
-                                           custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                    </td>
-                                {% else %}
-                                    <td>
-                                        &nbsp;<a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle 
-                                        custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                    </td>
-                                    <td></td>
-                                {% endif %}
-                            </tr>
-                        {% endfor %}
-
-                        {% for cart_item in booking_cart_items %}
-                            <tr>
-                                <td>
-                                    <a href="{{cart_item.product.get_absolute_url}}"><img src="{% static 'images/booking.png' %}" 
-                                     alt="" class="float-left rounded custom_image"></a>
-                                </td>
-                                <td class="text-left">
-                                    Name: {{cart_item.product.name}}
-                                    <br>
-                                    Location: {{cart_item.product.location}}
-                                    <br>
-                                    Booking Price: €{{cart_item.product.price}}
-                                    <br>
-                                    Date and Time: {{cart_item.product.booking_date}}
-                                </td>
-                                <td>
-                                    €{{cart_item.sub_total}}
-                                </td>
-                                    <td>
-                                        &nbsp;<a href="{% url 'cart:booking_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                    </td>
-                                    <td></td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-                
-            </div>
-            <div class="col-12 col-sm-12 col-md-12 col-lg-6 text-center">
-                <table class="table my_custom_table">
-                    <thead class="my_custom_thead">
+{% if not cable_cart_items and not router_cart_items and not booking_cart_items %}
+    <div>
+        <div class="text-center">
+            <br>
+            <h1 class="text-center my_title">
+                Your shopping cart is empty
+            </h1>
+            <br>
+            <p class="text-center">
+                Please click <a href="{% url 'shop:all_products' %}">here</a> to continue shopping.
+            </p>
+        </div>
+    </div>
+{% else %}
+    <div>
+        <div class="text-center">
+            <br>
+            <h1 class="text-center my_title">
+                Your shopping cart
+            </h1>
+            <br>
+        </div>
+    </div>
+    <div class="row mx-auto" style=" background: white; color: black; border: solid; padding: 1rem;">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 text-center">
+            <table class="table my_custom_table">
+                <thead class="my_custom_thead">
+                    <tr>
+                        <th colspan="5">
+                            Your items
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cart_item in cable_cart_items %}
                         <tr>
+<<<<<<< Updated upstream
                             <div class="card checkout">
                                 <label class="title">Checkout</label>
                                 <p>Please review your shopping cart items before proceeding with the order payment.</p>
@@ -285,18 +248,129 @@
                                 {% endif %}
                               </div>
                             </div>
+=======
+                            <td>
+                                <a href="{{ cart_item.product.get_absolute_url }}">
+                                    <img src="{{ cart_item.product.img.url }}" alt="" class="float-left rounded custom_image">
+                                </a>
+                            </td>
+                            <td class="text-left">
+                                {{ cart_item.product.name }}
+                                <br>
+                                Unit Price: €{{ cart_item.product.price }}
+                                <br>
+                                Qty: {{ cart_item.quantity }} x €{{ cart_item.product.price }}
+                            </td>
+                            <td>
+                                €{{ cart_item.sub_total }}
+                            </td>
+                            {% if cart_item.quantity < cart_item.product.stock %}
+                                <td>
+                                    <a href="{% url 'cart:add_cart_cable' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle custom_icon"></i></a>&nbsp;
+                                    <a href="{% url 'cart:cable_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
+                                    <a href="{% url 'cart:cable_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                </td>
+                            {% else %}
+                                <td>
+                                    &nbsp;<a href="{% url 'cart:cable_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
+                                    <a href="{% url 'cart:cable_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                </td>
+                                <td></td>
+                            {% endif %}
+>>>>>>> Stashed changes
                         </tr>
-                    </thead>
-                    <br>
-                    <div class="float-center" style="margin-left: auto;">              
-                    <div class="mx-auto">
-                        <h2 style="background-color: #ffffff; border-color: black; border-radius: 2rem; border-width: 1rem;">Not finished?</h2>
-                        <button class="btn btn-dark btn-block my_custom_button" type="submit" style="text-decoration: none;"><a href="{% url 'shop:all_products' %}"><b>Continue Shopping</b></a></button>
-                    </div>
-                </table>
-                
+                    {% endfor %}
+
+                    {% for cart_item in router_cart_items %}
+                        <tr>
+                            <td>
+                                <a href="{{ cart_item.product.get_absolute_url }}">
+                                    <img src="{{ cart_item.product.img.url }}" alt="" class="float-left rounded custom_image">
+                                </a>
+                            </td>
+                            <td class="text-left">
+                                {{ cart_item.product.name }}
+                                <br>
+                                Unit Price: €{{ cart_item.product.price }}
+                                <br>
+                                Qty: {{ cart_item.quantity }} x €{{ cart_item.product.price }}
+                            </td>
+                            <td>
+                                €{{ cart_item.sub_total }}
+                            </td>
+                            {% if cart_item.quantity < cart_item.product.stock %}
+                                <td>
+                                    <a href="{% url 'cart:add_cart_router' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle custom_icon"></i></a>&nbsp;
+                                    <a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
+                                    <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                </td>
+                            {% else %}
+                                <td>
+                                    &nbsp;<a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
+                                    <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                </td>
+                                <td></td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 text-center">
+            <div class="card checkout">
+                <label class="title">Checkout</label>
+                <p>Please review your shopping cart items before proceeding with the order payment.</p>
+                <div class="details">
+                    {% if voucher %}
+                    <tr class="subtotal">
+                        <td>Total</td>
+                        <td colspan="4"></td>
+                        <td class="num">€{{ total|floatformat:"2" }}</td>
+                    </tr>
+                    <tr>
+                        <td>
+                        "{{ voucher.code }}" voucher
+                        ({{ voucher.discount }}% off)
+                        </td>
+                        <td colspan="4"></td>
+                        <td class="num neg">
+                        - €{{ discount|floatformat:"2" }}
+                        </td>
+                    </tr>
+                    <tr class="total">
+                        <td>Total</td>
+                        <td colspan="4"></td>
+                        <td class="num">
+                                €{{ new_total|floatformat:"2" }}
+                        </td>
+                    </tr>
+                    {% else %}
+                            <tr class="total">
+                                <td>Total</td>
+                                <td colspan="4"></td>
+                                <td class="num">
+                                    €{{ total|floatformat:"2" }}
+                                </td>
+                            </tr>
+                        {% endif %}
+                </div>
+                <form method="POST" action="{% url 'vouchers:apply' %}">
+                    {% csrf_token %}
+                    <input type="text" name="voucher_code" placeholder="Enter voucher code" required>
+                    <button type="submit" class="my_custom_button">Apply Voucher</button>
+                </form>
+                <div class="checkout--footer">
+                    <label class="price"><strong>€{{ total }}</strong></label>
+                    <form action="{% url 'cart:cart_detail' %}" method="POST">
+                        {% csrf_token %}
+                        <button class="btn btn-dark btn-block my_custom_button" type="submit">Pay with card</button>
+                    </form>
+                    {% if error %}
+                    <p style="color: red;">Error: {{ error }}</p>
+                    {% endif %}
+                </div>
             </div>
         </div>
-        <br>
-    {% endif %}
+    </div>
+{% endif %}
 {% endblock %}

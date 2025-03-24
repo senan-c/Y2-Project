@@ -2,117 +2,158 @@
 {% load static %}
 {% block content %}
 <style>
-    .cable-container {
-        border-radius: 2rem;
-        border: 1px solid black;
-        background-image: url("{% static 'images/Bluebg.jpg'%}");
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
     }
 
-    .product-name {
-        text-align: center;
-        background-color: #f8f9fa;
-        padding: 1rem;
-        font-size: 1.8rem;
-        font-weight: bold;
-        border-radius: 1rem;
-        margin-bottom: 1.5rem;
+    body {
+        background-color: #f4f7fc;
     }
 
-    .cable-content {
-        border: 1px solid black;
-        background-color: white;
+    .main-wrap {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
         display: flex;
-        align-items: center;
-        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding: 2rem 0;
     }
 
-    .cable-details {
+    .product {
+        display: flex;
+        gap: 2rem;
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        border: none; 
+    }
+
+    .images img {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 10px;
+        box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-details {
         flex: 1;
-        padding-right: 1.5rem;
     }
 
-    .cable-details p {
+    .product-details h2 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: #333;
+    }
+
+    .product-details p {
         font-size: 1.1rem;
+        color: #555;
+        margin-bottom: 0.3rem;
     }
 
-    .cable-image img {
-        border-radius: 1rem;
-    }
-
-    .btn {
+    .btn-dark {
         display: inline-block;
-        margin-top: 1rem;
+        background: #1d4ed8;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+        font-weight: 600;
+    }
+
+    .btn-dark:hover {
+        background: #1e40af;
     }
 
     .review {
-        margin-top: 1rem;
+        margin-top: 1.5rem;
     }
+
+    .review p {
+        font-size: 1rem;
+        color: #666;
+    }
+
+    .recommendation {
+        text-align: center;
+        margin: 2rem auto;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        margin-left: 30%;        
+        margin-right: 30%;
+    }
+
+    .recommendation img {
+        width: 100%;
+        max-width: 200px;
+        border-radius: 10px;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #333;
+    }
+
 </style>
 
-<div class="product-name" style="border-radius: 2rem; margin-left: auto; margin-right: auto; border: 1px solid black;">
-    <h1>{{router.name}}</h1>
-</div>
-<div class="cable-image">
-    <img src="{{router.img.url}}" alt="router image" class="productImg" style="margin-right: 23%;">
-</div>
-<div class="cable-container">
-    <div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
-        <p>Price: €{{router.price}}</p>
-        <p>Connectivity Type: {{router.connectivity_type}}</p>
-        <p>Number of Ports: {{router.num_of_ports}}</p>
-        <p>Transfer Rate: {{router.transfer_rate}}</p>
-        <p>Frequency Band: {{router.frequency_band}}</p>
-        <p>LAN Port Bandwidth: {{router.lan_port_bandwidth}}</p>
-        <p>Max Upstream Rate: {{router.max_upstream_rate}}</p>
-        <p>Security Protocol: {{router.security_protocol}}</p>
-        <p>Frequency: {{router.frequency}}</p>
-        <p>Operating System: {{router.operate_system}}</p>
-        <p>Antenna Type: {{router.antenna_type}}</p>
-        <br>
-        {% if is_manager %}
-        <br>
-        <a class="btn btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
-        {% endif %}
-        <br>
-        <a href="{% url 'cart:add_cart_router' router.id %}" class="btn btn-dark button-margin">Add to Cart</a>
-
-        <div class="review">
-            <p><b>Reviews:</b></p>
-            {% for review in router.routerreview_set.all %}
-            <p>
-                {{ review }} &middot;
-                {{ review.user }}&middot;
-                {% if review.user == user %}
-                <a style="color: black !important;" href="{% url 'shop:delete_router_review' review.pk %}">Delete My
-                    Review</a>
-                {% endif %}
-            </p>
-            <br>
-            {% endfor %}
-            {% if not router.routerreview_set.all %}
-            <p>No Reviews Yet</p>
-            {% endif %}
-            <br>
-            {% if user.is_authenticated %}
-            <a class="btn btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
-            {% endif %}
+<section class="main-wrap">
+    <div class="product">
+        <div class="images">
+            <img src="{{ router.img.url }}" alt="Router Image">
         </div>
+        <div class="product-details">
+            <h2>{{ router.name }}</h2>
+            <h3>€{{ router.price }}</h3>
+            <p><strong>Connectivity Type:</strong> {{ router.connectivity_type }}</p>
+            <p><strong>Number of Ports:</strong> {{ router.num_of_ports }}</p>
+            <p><strong>Speed:</strong> {{ router.transfer_rate }}</p>
+            <p><strong>Security:</strong> {{ router.security_protocol }}</p>
+            <p><strong>Frequency Band:</strong> {{router.frequency_band}}</p>
+            <p><strong>LAN Port Bandwidth:</strong> {{router.lan_port_bandwidth}}</p>
+            <p><strong>Max Upstream Rate:</strong> {{router.max_upstream_rate}}</p>
+            <p><strong>Frequency:</strong> {{router.frequency}}</p>
+            <p><strong>Operating System:</strong> {{router.operate_system}}</p>
+            <p><strong>Antenna Type:</strong> {{router.antenna_type}}</p>
+            {% if is_manager %}
+            <a class="btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
+            {% endif %}
+            <a class="btn-dark" href="{% url 'cart:add_cart_router' router.id %}">Add to Cart</a>
 
-    </div>
-    <br>
-    
-</div>
-<div class="rounded" style="border: black; margin: 2rem; background-color: white; padding: 1rem;">
-        <h2 style="text-align: center;">Recommended Cable</h2>
-        <div class="card col-3 g-3 mx-auto" style="padding: 1rem;">
-            <img class="div-img rounded" src="{{router.cable_recommendation.img.url}}" class="card-img-top" alt="...">
-            <div class="card-body">
-                <div class="white-box rounded">
-                    <h5 class="card-title">{{router.cable_recommendation.name}}</h5>
-                    <p class="card-text">Product Price: €{{router.cable_recommendation.price}}</p>
-                    <a href="{{ router.cable_recommendation.get_absolute_url }}" class="btn btn-dark">Show Product</a>
-                </div>
+            <div class="review">
+                <h3>Reviews:</h3>
+                {% for review in router.routerreview_set.all %}
+                    <p> {{ review }} - <em>{{ review.user }}</em></p>
+                    {% if review.user == user %}
+                    <a href="{% url 'shop:delete_router_review' review.pk %}" class="btn-dark btn-dark-danger">Delete Review</a>
+                    {% endif %}
+                {% empty %}
+                    <p>No Reviews Yet</p>
+                {% endfor %}
+
+                {% if user.is_authenticated %}
+                <a class="btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
+                {% endif %}
             </div>
         </div>
     </div>
+</section>
+
+<div class="recommendation">
+    <h2>Recommended Cable</h2>
+    <img src="{{ router.cable_recommendation.img.url }}" alt="Cable">
+    <h5 class="card-title">{{ router.cable_recommendation.name }}</h5>
+    <p>Price: €{{ router.cable_recommendation.price }}</p>
+    <a href="{{ router.cable_recommendation.get_absolute_url }}" class="btn-dark">Show Product</a>
+</div>
+
 {% endblock content %}

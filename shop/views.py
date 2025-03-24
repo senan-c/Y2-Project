@@ -231,3 +231,5 @@ class SearchResultsListView(ListView):
             )
             return list(chain(cable_results, router_results))
         return []
+    
+    

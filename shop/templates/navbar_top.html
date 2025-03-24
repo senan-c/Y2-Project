@@ -1,8 +1,5 @@
 {% load static %}
 <style>
-  nav{
-    background-image: url("{% static 'images/nav.jpg' %}");
-  }
   nav {
     background-color: rgb(40, 0, 201);
     display: flex;
@@ -41,7 +38,7 @@
   .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #f9f9f9;
+    background-color: white;
     min-width: 150px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
     z-index: 1;
@@ -66,7 +63,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(to bottom, rgb(33, 75, 172), rgb(20, 119, 199));
+    background: linear-gradient(to bottom, #1a237e, #ffffff);
     border-radius: 30px;
     overflow: hidden;
     cursor: pointer;
@@ -193,9 +190,9 @@
   }
 </style>
 <nav>
-  <div class="white-box">
+  <div>
     <ul class="breadcrumb">
-        <li><a href="{% url 'shop:home' %}">Home</a></li>
+        <li><a href="{% url 'shop:home' %}"><img src="{% static 'images/logo.png'%}" class="logo-img rounded mx-auto d-block" alt="logo" id="logoImg" style="padding: 0%; margin: 0%; height: 50px; width: 200px;"></a></li>
     </ul>
   </div>
   <div class="nav-center">
