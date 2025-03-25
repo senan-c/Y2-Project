@@ -20,7 +20,8 @@
         grid-template-columns: 3fr 1fr;
         padding: 15px;
         gap: 10px;
-        background-color: #f9f9f9;
+        background-color: #ffffff;
+        margin-left: 10rem;
     }
 
     .checkout .details span {
@@ -325,6 +326,16 @@
                     <input type="submit" value="Apply">
                     {% csrf_token %}
                 </form>
+                {% if voucher %}
+                <tr>
+                    <td colspan="6">
+                        <form action="{% url 'vouchers:remove' %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Remove Voucher</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endif %}
                 <div class="checkout--footer">
                     {% if voucher %}
                         <label class="price"><strong>€{{ new_total|floatformat:"2" }}</strong></label>
