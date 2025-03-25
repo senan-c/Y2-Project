@@ -1,29 +1,110 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Search Results</h2>
-<form method="GET" action="{% url 'shop:search_results' %}">
-    <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
-    <button type="submit">Search</button>
-</form>
 
-{% if results %}
-    <ul>
-        {% for product in results %}
-            <li>
-                <a href="{% if product.get_model_name == 'cableproduct' %}
-                            {% url 'shop:cable_detail' product.id %}
-                        {% else %}
-                            {% url 'shop:router_detail' product.id %}
-                        {% endif %}">
-                    <img src="{{ product.img.url }}" alt="{{ product.name }}" style="width: 100px; height: auto;">
-                    {{ product.name }}
-                </a>
-            </li>
-        {% endfor %}
+<style>
+  body {
+    background: linear-gradient(to bottom, #1a237e, #ffffff);
+    color: #333;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .search-container {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .search-input {
+    width: 50%;
+    padding: 10px;
+    border: 2px solid #1a237e;
+    border-radius: 5px;
+  }
+
+  .search-button {
+    padding: 10px 20px;
+    background-color: #1a237e;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .search-button:hover {
+    background-color: #0d1b6f;
+  }
+
+  .results-container {
+    max-width: 800px;
+    margin: auto;
+  }
+
+  .product-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .product-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .product-item img {
+    width: 80px;
+    height: auto;
+    margin-right: 15px;
+    border-radius: 5px;
+  }
+
+  .product-item a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #1a237e;
+  }
+
+  .product-item a:hover {
+    text-decoration: underline;
+  }
+
+  .no-results {
+    text-align: center;
+    font-size: 18px;
+    color: #666;
+  }
+</style>
+
+<div class="search-container">
+  <h2>Search Results</h2>
+  <form method="GET" action="{% url 'shop:search_results' %}">
+    <input type="text" name="q" class="search-input" placeholder="Search products..." value="{{ request.GET.q }}">
+    <button type="submit" class="search-button">Search</button>
+  </form>
+</div>
+
+<div class="results-container">
+  {% if results %}
+    <ul class="product-list">
+      {% for product in results %}
+        <li class="product-item">
+          <img src="{{ product.img.url }}" alt="{{ product.name }}">
+          <a href="{% if product.get_model_name == 'cableproduct' %}
+                      {% url 'shop:cable_detail' product.id %}
+                  {% else %}
+                      {% url 'shop:router_detail' product.id %}
+                  {% endif %}">
+            {{ product.name }}
+          </a>
+        </li>
+      {% endfor %}
     </ul>
-{% else %}
-    <p>No results found.</p>
-{% endif %}
+  {% else %}
+    <p class="no-results">No results found.</p>
+  {% endif %}
+</div>
 
 {% endblock %}
