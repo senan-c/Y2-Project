@@ -222,36 +222,36 @@
                     {% endfor %}
 
                     {% for cart_item in router_cart_items %}
-                        <tr>
-                            <td>
-                                <a href="{{ cart_item.product.get_absolute_url }}">
-                                    <img src="{{ cart_item.product.img.url }}" alt="" class="float-left rounded custom_image">
-                                </a>
-                            </td>
-                            <td class="text-left">
-                                {{ cart_item.product.name }}
-                                <br>
-                                Unit Price: €{{ cart_item.product.price }}
-                                <br>
-                                Qty: {{ cart_item.quantity }} x €{{ cart_item.product.price }}
-                            </td>
-                            <td>
-                                €{{ cart_item.sub_total }}
-                            </td>
-                            {% if cart_item.quantity < cart_item.product.stock %}
+                            <tr>
                                 <td>
-                                    <a href="{% url 'cart:add_cart_router' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle custom_icon"></i></a>&nbsp;
-                                    <a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
-                                    <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                    <a href="{{ cart_item.product.get_absolute_url }}">
+                                        <img src="{{ cart_item.product.img.url }}" alt="" class="float-left rounded custom_image">
+                                    </a>
                                 </td>
-                            {% else %}
+                                <td class="text-left">
+                                    {{ cart_item.product.name }}
+                                    <br>
+                                    Unit Price: €{{ cart_item.product.price }}
+                                    <br>
+                                    Qty: {{ cart_item.quantity }} x €{{ cart_item.product.price }}
+                                </td>
                                 <td>
-                                    &nbsp;<a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
-                                    <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                    €{{ cart_item.sub_total }}
                                 </td>
-                                <td></td>
-                            {% endif %}
-                        </tr>
+                                {% if cart_item.quantity < cart_item.product.stock %}
+                                    <td>
+                                        <a href="{% url 'cart:add_cart_router' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle custom_icon"></i></a>&nbsp;
+                                        <a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
+                                        <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                    </td>
+                                {% else %}
+                                    <td>
+                                        &nbsp;<a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
+                                        <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                                    </td>
+                                    <td></td>
+                                {% endif %}
+                            </tr>
                     {% endfor %}
                     {% for cart_item in booking_cart_items %}
                             <tr>

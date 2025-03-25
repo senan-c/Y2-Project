@@ -197,11 +197,10 @@
   </div>
   <div class="nav-center">
     <div class="InputContainer">
-      <form method="GET" action="{% url 'shop:search_results' %}" style="display: flex; gap: 10px;">
+      <form method="GET"  action="{% url 'shop:search_results' %}" style="display: flex; gap: 10px;">
         <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}" required>
         <button type="submit">Search</button>
-    </form>
-    
+      </form>
     </div>
   </div>
 
