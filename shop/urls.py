@@ -1,6 +1,6 @@
 from django.urls import path, include
 from . import views
-from .views import SearchResultsListView
+from .views import SearchResultsListView, AboutUsPageView
 
 app_name = 'shop'
 
@@ -22,4 +22,5 @@ urlpatterns = [
     path('cable_review/<int:pk>/delete', views.CableReviewDeleteView.as_view(), name='delete_cable_review'),
     path('router_review/<int:pk>/delete', views.RouterReviewDeleteView.as_view(), name='delete_router_review'),
     path('search/', SearchResultsListView.as_view(), name='search_results'),
+    path('about_us/', AboutUsPageView.as_view(), name="about_us"),
 ]

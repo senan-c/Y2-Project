@@ -11,6 +11,10 @@ from django.urls import reverse_lazy
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
+    
+class AboutUsPageView(TemplateView):
+    template_name = 'about_us.html'
+    context_object_name = 'about'
 
 class CategoryListView(ListView):
     model = Category
