@@ -1,16 +1,73 @@
 {% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
+
 {% block title %} 
     Edit Cable - {{ cable.name }}
 {% endblock %} 
+
 {% block content %}
+<style>
+    .main-div {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    .main-div h1 {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    input[type="submit"] {
+        background: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease-in-out;
+        width: 100%;
+        max-width: 200px;
+        margin-top: 10px;
+    }
+
+    input[type="submit"]:hover {
+        background: #0056b3;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .main-div {
+            width: 90%;
+            padding: 20px;
+        }
+    }
+</style>
+
 <div class="main-div rounded">
-<h1 style="color: black;">Edit Cable</h1>
-<form action="" method='POST'>
-    {% csrf_token %}
-    {{ form|crispy }}
-    <input type="submit" value="Submit">
-</form>
+    <h1>Edit Cable</h1>
+    <form action="" method='POST'>
+        {% csrf_token %}
+        {{ form|crispy }}
+        <input type="submit" value="Submit">
+    </form>
 </div>
+
 {% endblock content %}

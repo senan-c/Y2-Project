@@ -80,10 +80,8 @@ article{
 }
 
 .promotion{
-  background-image: url("{% static 'images/'%}");
   text-align: center;
   color: black;
-  border: 2px solid blue;
 }
 
 
