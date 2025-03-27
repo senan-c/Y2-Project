@@ -12,3 +12,4 @@ admin.site.register(Category)
 admin.site.register(Booking, BookingAdmin)
 admin.site.register(CableReview)
 admin.site.register(RouterReview)
+

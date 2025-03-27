@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div>
+    <h1>Order Complete</h1>
+    <p>Thank you for your order. Your order number is {{ order.id }}.</p>
+    <p>Your order will be shipped to you shortly.</p>
+</div>
+{% endblock content %}

@@ -12,7 +12,6 @@ from order.models import Order, OrderItem
 from stripe import StripeError
 
 
-
 def _cart_id(request):
     cart = request.session.session_key
     if not cart:
@@ -219,7 +218,7 @@ def booking_full_remove(request, product_id):
 def empty_cart(request):
     try:
         cart = Cart.objects.get(cart_id=_cart_id(request))
-        cart_items = Cart.objects.filter(cart=cart, active=True)
+        cart_items = Cart.objects.filter(cart=cart)
         cart_items.delete()  
         cart.delete()
         return redirect('shop:all_products')
@@ -253,7 +252,7 @@ def create_order(request):
         try:
             order_details = Order.objects.create(
                 token=session.id,
-                total=session.amount_total / 100,  # Convert cents to currency units
+                total=session.amount_total / 100,
                 emailAddress=customer_details.email,
                 billingName=billing_name,
                 billingAddress1=billing_address.line1,
@@ -273,7 +272,10 @@ def create_order(request):
 
         try:
             cart = Cart.objects.get(cart_id=_cart_id(request))
-            cart_items = Cart.objects.filter(cart=cart, active=True)
+            cable_cart_items = CableCartItem.objects.filter(cart=cart, active=True)
+            router_cart_items = RouterCartItem.objects.filter(cart=cart, active=True)
+            cart_items = list(cable_cart_items) + list(router_cart_items)
+            print(f"Cart items: {cart_items}")
         except ObjectDoesNotExist:
             return redirect("shop:all_products")  
         except Exception as e:
@@ -288,20 +290,27 @@ def create_order(request):
             order_details.total = (cart_total-order_details.discount)
             order_details.save()
 
-
         for item in cart_items:
             try:
                 oi = OrderItem.objects.create(
                     product=item.product.name,
                     quantity=item.quantity,
                     price=item.product.price,
-                    order=order_details
+                    order=order_details,
+                    type=item.type
                 )
                 oi.save()
-                '''Reduce stock when order is placed or saved'''
-                product = Product.objects.get(id=item.product.id)
-                product.stock = int(item.product.stock - item.quantity)
-                product.save()
+
+                if oi.type == "Cable":
+                    cable = CableProduct.objects.get(id=item.product.id)
+                    cable.stock = int(item.product.stock - item.quantity)
+                    cable.save()
+
+                elif oi.type == "Router":
+                    router = RouterProduct.objects.get(id=item.product.id)
+                    router.stock = int(item.product.stock - item.quantity)
+                    router.save()
+
                 if voucher != None:
                     discount = (oi.price*(voucher.discount/Decimal('100')))
                     oi.price = (oi.price - discount)
@@ -311,9 +320,10 @@ def create_order(request):
 
                 empty_cart(request)
             except Exception as e:
+                print(f"Error: {e}")
                 return redirect("shop:all_products")  
-        return redirect('shop:all_products')
-
+        return redirect('orders:order_detail', order_details.id)
+    
     except ValueError as ve:
         print(f"Error: {ve}")
         return redirect("shop:all_products")  
@@ -324,5 +334,5 @@ def create_order(request):
 
     except Exception as e:
         print(f"Unexpected error: {e}")
-        return redirect("shop:all_products") 
+        return redirect("shop:all_products")
 

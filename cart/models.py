@@ -17,6 +17,7 @@ class CableCartItem(models.Model):
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField()
     active = models.BooleanField(default=True)
+    type = "Cable"
     
     class Meta:
         db_table = 'CableCartItem'
@@ -32,6 +33,7 @@ class RouterCartItem(models.Model):
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField()
     active = models.BooleanField(default=True)
+    type = "Router"
     
     class Meta:
         db_table = 'RouterCartItem'
@@ -48,6 +50,7 @@ class BookingCartItem(models.Model):
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField()
     active = models.BooleanField(default=True)
+    type = "Booking"
     
     class Meta:
         db_table = 'BookingCartItem'
