@@ -47,7 +47,7 @@ class CableProduct(models.Model):
         return self.__class__.__name__.lower()
     
     def __str__(self):
-        return self.name
+        return str(self.name)
     
     def get_absolute_url(self):
         return reverse('shop:cable_detail', args=[self.id])
@@ -114,7 +114,7 @@ class RouterProduct(models.Model):
         return self.__class__.__name__.lower()
     
     def __str__(self):
-        return self.name
+        return str(self.name)
     
     def get_absolute_url(self):
         return reverse('shop:router_detail', args=[self.id])

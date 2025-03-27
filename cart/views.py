@@ -53,19 +53,18 @@ def add_cart_router(request, product_id):
 
 
 def add_cart_booking(request, product_id):
-    booking = Booking.objects.get(id=product_id)
     try:
         cart = Cart.objects.get(cart_id=_cart_id(request))
     except Cart.DoesNotExist: 
         cart = Cart.objects.create(cart_id=_cart_id(request))
         cart.save()
     try:
-        cart_item = BookingCartItem.objects.get(product=booking, cart=cart)
+        cart_item = BookingCartItem.objects.get(id=product_id, cart=cart)
         if (cart_item.quantity < cart_item.product.stock):
             cart_item.quantity +=1
         cart_item.save()
     except BookingCartItem.DoesNotExist:
-        cart_item = BookingCartItem.objects.create(product=booking, quantity=1,cart=cart)
+        cart_item = BookingCartItem.objects.create(product=cart_item, quantity=1,cart=cart)
     return redirect('cart:cart_detail') 
 
 
@@ -74,10 +73,6 @@ def cart_detail(request, total=0, counter=0, cable_cart_items=None, router_cart_
     voucher_id = 0
     new_total = 0
     voucher = None
-
-    cart = request.session.get('cart', {})
-    cart_total = request.GET.get('cart_total')
-    voucher_id = request.GET.get('voucher_id')
 
     try:
         cart = Cart.objects.get(cart_id=_cart_id(request))
@@ -218,11 +213,12 @@ def booking_full_remove(request, product_id):
 def empty_cart(request):
     try:
         cart = Cart.objects.get(cart_id=_cart_id(request))
-        cart_items = Cart.objects.filter(cart=cart)
+        cart_items = Cart.objects.filter(cart_id=cart)
         cart_items.delete()  
         cart.delete()
         return redirect('shop:all_products')
     except Cart.DoesNotExist:
+        print(f"Cart does not exist")
         pass
     return redirect('cart:cart_detail')
 
@@ -272,6 +268,7 @@ def create_order(request):
 
         try:
             cart = Cart.objects.get(cart_id=_cart_id(request))
+            print(f"Cart: {cart}")
             cable_cart_items = CableCartItem.objects.filter(cart=cart, active=True)
             router_cart_items = RouterCartItem.objects.filter(cart=cart, active=True)
             cart_items = list(cable_cart_items) + list(router_cart_items)
@@ -321,8 +318,8 @@ def create_order(request):
                 empty_cart(request)
             except Exception as e:
                 print(f"Error: {e}")
-                return redirect("shop:all_products")  
-        return redirect('orders:order_detail', order_details.id)
+                return redirect("network_speed:speedtest")  
+        return redirect('order:order_detail', order_details.id)
     
     except ValueError as ve:
         print(f"Error: {ve}")

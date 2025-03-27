@@ -40,6 +40,7 @@ class OrderItem(models.Model):
     quantity = models.IntegerField()
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Euro Price')
     order = models.ForeignKey(Order, on_delete=models.CASCADE)
+    type = models.CharField(max_length=200, blank=True)
 
     class Meta:
         db_table = 'OrderItem'

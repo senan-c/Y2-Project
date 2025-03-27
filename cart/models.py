@@ -26,7 +26,7 @@ class CableCartItem(models.Model):
         return self.product.price * self.quantity
     
     def __str__(self):
-        return self.product
+        return str(self.product)
 
 class RouterCartItem(models.Model):
     product = models.ForeignKey(RouterProduct, on_delete=models.CASCADE)
@@ -42,7 +42,7 @@ class RouterCartItem(models.Model):
         return self.product.price * self.quantity
     
     def __str__(self):
-        return self.product
+        return str(self.product)
     
 
 class BookingCartItem(models.Model):
@@ -59,4 +59,4 @@ class BookingCartItem(models.Model):
         return self.product.price * self.quantity
     
     def __str__(self):
-        return self.product
+        return str(self.product)
