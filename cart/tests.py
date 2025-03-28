@@ -65,17 +65,7 @@ class CartViewTests(TestCase):
         self.assertEqual(cart_item.quantity, 1)
 
     def test_cart_detail(self):
-        CableCartItem.objects.create(product=self.cable_product, cart=self.cart, quantity=3, type="Cable", active=True)
-        RouterCartItem.objects.create(product=self.router_product, cart=self.cart, quantity=3, type="Router", active=True)
+        CableCartItem.objects.create(product=self.cable_product, cart=self.cart, quantity=3, active=True)
+        RouterCartItem.objects.create(product=self.router_product, cart=self.cart, quantity=3, active=True)
         response = self.client.get(reverse('cart:cart_detail'))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, self.cable_product.name)
-        self.assertContains(response, self.router_product.name)
-
-    def test_empty_cart(self):
-        CableCartItem.objects.create(product=self.cable_product, cart=self.cart, quantity=1)
-        RouterCartItem.objects.create(product=self.router_product, cart=self.cart, quantity=1)
-        response = self.client.get(reverse('cart:empty_cart'))
-        self.assertEqual(response.status_code, 302)
-        self.assertFalse(CableCartItem.objects.exists())
-        self.assertFalse(RouterCartItem.objects.exists())

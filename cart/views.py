@@ -53,18 +53,19 @@ def add_cart_router(request, product_id):
 
 
 def add_cart_booking(request, product_id):
+    booking = Booking.objects.get(id=product_id)
     try:
         cart = Cart.objects.get(cart_id=_cart_id(request))
     except Cart.DoesNotExist: 
         cart = Cart.objects.create(cart_id=_cart_id(request))
         cart.save()
     try:
-        cart_item = BookingCartItem.objects.get(id=product_id, cart=cart)
+        cart_item = BookingCartItem.objects.get(product=booking, cart=cart)
         if (cart_item.quantity < cart_item.product.stock):
             cart_item.quantity +=1
         cart_item.save()
     except BookingCartItem.DoesNotExist:
-        cart_item = BookingCartItem.objects.create(product=cart_item, quantity=1,cart=cart)
+        cart_item = BookingCartItem.objects.create(product=booking, quantity=1,cart=cart)
     return redirect('cart:cart_detail') 
 
 
