@@ -33,7 +33,7 @@ class Order(models.Model):
         ordering = ['-created']
 
     def __str__(self):
-        return str(self.id)
+        return f"Order {self.id} - {self.emailAddress}"
 
 class OrderItem(models.Model):
     product = models.CharField(max_length=250)
