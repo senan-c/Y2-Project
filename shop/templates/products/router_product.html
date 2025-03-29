@@ -137,13 +137,19 @@
                 {% for review in router.routerreview_set.all %}
                     <p> {{ review }} - <em>{{ review.user }}</em></p>
                     {% if review.user == user %}
-                    <a href="{% url 'shop:delete_router_review' review.pk %}" class="btn-dark btn-dark-danger">Delete Review</a>
+                    <a href="{% url 'shop:delete_router_review' review.pk %}" class="btn-dark btn-dark-danger">Delete my Review</a>
+                    {% else %}
+                        {% if user.is_authenticated %}
+                        <a class="btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
+                        {% endif %}
                     {% endif %}
-                {% empty %}
-                    <p>No Reviews Yet</p>
                 {% endfor %}
 
-                {% if user.is_authenticated %}
+                {% if not router.routerreview_set.all %}
+                <p>No Reviews Yet</p>
+                {% endif %}
+
+                {% if user.is_authenticated and not router.routerreview_set.all%}
                 <a class="btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
                 {% endif %}
             </div>
