@@ -20,6 +20,7 @@
             margin: auto;
             gap: 20px;
             padding: 20px;
+            margin-left: 0%;
         }
 
         .filters {
@@ -28,14 +29,11 @@
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            height: fit-content;
         }
 
         .filters h4 {
             margin-top: 15px;
-            color: #1a237e;
-        }
-
-        .filters p {
             color: #1a237e;
         }
 
@@ -53,7 +51,6 @@
             box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
             transition: transform 0.2s ease-in-out;
             padding: 15px;
-            margin-bottom: 140%;
         }
 
         .card:hover {
@@ -123,8 +120,8 @@
 
             <form action="{% url 'shop:cable_filter_price' %}" method="get">
                 <p>Price:</p>
-                <label>Min (€): <input type="number" name="min_price" class="form-control"></label>
-                <label>Max (€): <input type="number" name="max_price" class="form-control"></label>
+                <label>Min (€): <input type="number" name="min_price" class="form-control" value="0.00"></label>
+                <label>Max (€): <input type="number" name="max_price" class="form-control" value="239.44"></label>
                 <button type="submit" class="btn btn-dark">Search</button>
             </form>
 
@@ -138,8 +135,8 @@
 
             <form action="{% url 'shop:router_filter_price' %}" method="get">
                 <p>Price:</p>
-                <label>Min (€): <input type="number" name="min_price" class="form-control"></label>
-                <label>Max (€): <input type="number" name="max_price" class="form-control"></label>
+                <label>Min (€): <input type="number" name="min_price" class="form-control" value="0.00"></label>
+                <label>Max (€): <input type="number" name="max_price" class="form-control" value="113.00"></label>
                 <button type="submit" class="btn btn-dark">Search</button>
             </form>
         </div>

@@ -119,8 +119,8 @@
 
             <form action="{% url 'shop:cable_filter_price' %}" method="get">
                 <p>Price:</p>
-                <label>Min (€): <input type="number" name="min_price" class="form-control"></label>
-                <label>Max (€): <input type="number" name="max_price" class="form-control"></label>
+                <label>Min (€): <input type="number" name="min_price" class="form-control" value="0.00"></label>
+                <label>Max (€): <input type="number" name="max_price" class="form-control" value="239.44"></label>
                 <button type="submit" class="btn btn-dark">Search</button>
             </form>
 
@@ -134,8 +134,8 @@
 
             <form action="{% url 'shop:router_filter_price' %}" method="get">
                 <p>Price:</p>
-                <label>Min (€): <input type="number" name="min_price" class="form-control"></label>
-                <label>Max (€): <input type="number" name="max_price" class="form-control"></label>
+                <label>Min (€): <input type="number" name="min_price" class="form-control" value="0.00"></label>
+                <label>Max (€): <input type="number" name="max_price" class="form-control" value="113.00"></label>
                 <button type="submit" class="btn btn-dark">Search</button>
             </form>
         </div>

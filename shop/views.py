@@ -60,7 +60,7 @@ def filter_cable_price(request):
         qs = qs.filter(price__gte=min_price)
 
     if min_price != '' and min_price is not None:
-        qs = qs.filter(price__lt=max_price)
+        qs = qs.filter(price__lte=max_price)
 
     context = {
         'cables':qs,
@@ -82,7 +82,7 @@ def filter_router_price(request):
         qs = qs.filter(price__gte=min_price)
 
     if min_price != '' and min_price is not None:
-        qs = qs.filter(price__lt=max_price)
+        qs = qs.filter(price__lte=max_price)
 
     context = {
         'routers':qs,
