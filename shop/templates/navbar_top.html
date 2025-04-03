@@ -215,7 +215,6 @@
         </span>
       </button>
       <div class="dropdown-content" id="dropdownMenu">
-        <a href="{% url 'shop:home' %}">Home</a>
         <a href="{% url 'shop:new_booking' %}">Book an Appointment</a>
         <a href="{% url 'accounts:signup' %}">Sign Up</a>
         {% if user.is_authenticated and user.profile %}
