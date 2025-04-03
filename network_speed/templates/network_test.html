@@ -8,7 +8,14 @@
     #button-fix {
         margin-left: 37em;
     }
-        
+    
+    .title-container {
+        background: white;
+        padding: 15px 30px;
+        border-radius: 12px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        display: inline-block;
+    }
     .loader {
     position: relative;
     width: 75px;
@@ -347,7 +354,9 @@
     }
 </style>
 <div class="container text-center mt-5">
-    <h1>Internet Speed Test</h1>
+    <div class="title-container">
+        <h1>Internet Speed Test</h1>
+    </div>
     <button type="submit" id="button-fix" class="btn btn-primary mt-3" onclick="startSpeedTest()">Start Test</button>
 
     <div class="d-flex justify-content-center align-items-center mt-4">
