@@ -33,8 +33,16 @@ Bookings at Network Solutions
                     <td>€{{ booking.price }}</td>
                     <td>{{ booking.status }}</td>
                 </tr>
+
+                {% if booking.status == 'Unpaid' and not booking_cart_items %}
+                    <a href="{% url 'cart:add_cart_booking' booking.id %}" class="btn btn-dark">Add to Cart</a>
+
+                {% elif booking.status == 'Unpaid' and booking_cart_items%}
+                    <p>It's waiting in your cart and ready to be purchased</p>
+                {% endif %}
                 {% endfor %}
             </tbody>
+            <br>
         </table>
         {% else %}
         <p>You have not placed a booking yet</p>

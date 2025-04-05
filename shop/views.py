@@ -10,6 +10,7 @@ from django.db.models import Q
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import View
+from cart.models import Cart, BookingCartItem
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
@@ -245,5 +246,7 @@ class bookingCheck(LoginRequiredMixin, View):
         if request.user.is_authenticated:
             f_name = str(request.user.first_name)
             s_name = str(request.user.last_name)
+
+            booking_cart_items = BookingCartItem.objects.filter(active=True)
             booking_details = Booking.objects.filter(name=f_name+ ' '+s_name)
-        return render(request, 'products/booking_check.html', {'booking_details': booking_details})
+        return render(request, 'products/booking_check.html', {'booking_details': booking_details, 'booking_cart_items': booking_cart_items})
