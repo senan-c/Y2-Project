@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Bookings at Network Solutions
+{% endblock title %}
+{% block content %}
+<div class="container">
+    <div>
+        <br>
+        <h1>Bookings at Network Solutions</h1>
+        <br>
+        {% if booking_details %}
+        <br>
+        <p>Looks like you already have a booking with us</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Eircode</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in booking_details %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.booking_date }}</td>
+                    <td>{{ booking.location }}</td>
+                    <td>{{ booking.eircode }}</td>
+                    <td>€{{ booking.price }}</td>
+                    <td>{{ booking.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>You have not placed a booking yet</p>
+        <p>Click <a href="{% url 'shop:new_booking' %}">here</a> to make a booking</p>
+        {% endif %}
+    </div>
+</div>
+<br
+{% endblock content %}

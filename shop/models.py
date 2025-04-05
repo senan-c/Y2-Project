@@ -58,14 +58,6 @@ class Booking(models.Model):
         default=uuid.uuid4,
         editable=False
     )
-    
-    profile = models.ForeignKey(
-        "accounts.Profile",
-        on_delete=models.CASCADE,
-        related_name="bookings",
-        null=True,
-        blank=True
-    )
 
     name = models.CharField(max_length=100)
     booking_date = models.DateTimeField(null=True, blank=True)
@@ -73,6 +65,8 @@ class Booking(models.Model):
     eircode = models.CharField(max_length=10)
     phone_number = models.CharField(max_length=15)
     price = models.DecimalField(default=100.00, max_digits=6, decimal_places=2)
+    status = models.CharField(max_length=10, default='Unpaid')
+
 
     class Meta:
         ordering = ('booking_date',)

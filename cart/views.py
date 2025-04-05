@@ -272,7 +272,8 @@ def create_order(request):
             print(f"Cart: {cart}")
             cable_cart_items = CableCartItem.objects.filter(cart=cart, active=True)
             router_cart_items = RouterCartItem.objects.filter(cart=cart, active=True)
-            cart_items = list(cable_cart_items) + list(router_cart_items)
+            booking_cart_items = BookingCartItem.objects.filter(cart=cart, active=True)
+            cart_items = list(cable_cart_items) + list(router_cart_items) + list(booking_cart_items)
             print(f"Cart items: {cart_items}")
         except ObjectDoesNotExist:
             return redirect("shop:all_products")  
@@ -308,6 +309,12 @@ def create_order(request):
                     router = RouterProduct.objects.get(id=item.product.id)
                     router.stock = int(item.product.stock - item.quantity)
                     router.save()
+
+                elif oi.type == "Booking":
+                    print(f"Booking ID: {item.product.id}")
+                    booking = Booking.objects.get(id=item.product.id)
+                    booking.status = str("Paid")
+                    booking.save()
 
                 if voucher != None:
                     discount = (oi.price*(voucher.discount/Decimal('100')))

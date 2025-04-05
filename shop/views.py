@@ -8,6 +8,8 @@ from django.views.generic import TemplateView
 from django.shortcuts import redirect
 from django.db.models import Q
 from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views import View
 
 class HomePageView(TemplateView):
     template_name = 'home.html'
@@ -122,9 +124,10 @@ def new_booking(request):
     if request.method == 'POST':
         form = BookingForm(request.POST)
         if form.is_valid():
+            form.cleaned_data['profile'] = request.user.profile
             data = form.save()
             booking = Booking.objects.get(name = data.name)
-            
+        
             return render(request, 'booking_success.html', {'booking':booking})
     else:
         form = BookingForm()
@@ -236,4 +239,11 @@ class SearchResultsListView(ListView):
             return list(chain(cable_results, router_results))
         return []
     
-    
+
+class bookingCheck(LoginRequiredMixin, View):
+    def get (self, request):
+        if request.user.is_authenticated:
+            f_name = str(request.user.first_name)
+            s_name = str(request.user.last_name)
+            booking_details = Booking.objects.filter(name=f_name+ ' '+s_name)
+        return render(request, 'products/booking_check.html', {'booking_details': booking_details})

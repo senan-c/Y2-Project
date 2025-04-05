@@ -23,4 +23,5 @@ urlpatterns = [
     path('router_review/<int:pk>/delete', views.RouterReviewDeleteView.as_view(), name='delete_router_review'),
     path('search/', SearchResultsListView.as_view(), name='search_results'),
     path('about_us/', AboutUsPageView.as_view(), name="about_us"),
+    path('bookings/', views.bookingCheck.as_view(), name='bookings'),
 ]
