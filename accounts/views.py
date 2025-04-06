@@ -5,10 +5,35 @@ from django.contrib.auth import login
 from django.contrib.auth.models import Group
 from .forms import CustomUserCreationForm
 from django.urls import reverse_lazy
+from cart.models import BookingCartItem
+from shop.models import Booking, CableProduct, RouterProduct
 
 def profile_detail(request, pk):
     profile = get_object_or_404(Profile, id=pk)
-    return render(request, 'registration/profile.html', {'profile':profile})
+    if request.user.is_authenticated:
+            f_name = str(request.user.first_name)
+            s_name = str(request.user.last_name)
+
+            booking_cart_items = BookingCartItem.objects.filter(active=True)
+            booking_details = Booking.objects.filter(name=f_name+ ' '+s_name)
+    return render(request, 'registration/profile.html', {'profile':profile, 'booking_details': booking_details, 'booking_cart_items': booking_cart_items})
+
+
+def add_wishlist_cable(request, product_id):
+    cable = CableProduct.objects.get(id=product_id)
+    profile = Profile.objects.get(user=request.user)
+
+    profile.cable_wishlist.add(cable)
+
+    return render(request, "registration/profile.html", {'profile': profile})
+
+def add_wishlist_router(request, product_id):
+    router = RouterProduct.objects.get(id=product_id)
+    profile = Profile.objects.get(user=request.user)
+
+    profile.router_wishlist.add(router)
+
+    return render(request, "registration/profile.html", {'profile': profile})
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm

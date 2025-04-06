@@ -216,7 +216,6 @@
       </button>
       <div class="dropdown-content" id="dropdownMenu">
         <a href="{% url 'shop:bookings' %}">Book an Appointment</a>
-        <a href="{% url 'accounts:signup' %}">Sign Up</a>
         {% if user.is_authenticated and user.profile %}
         <a href="{% url 'accounts:profile_detail' user.profile.pk %}">Profile</a>
         <form method="post" action="{% url 'logout' %}">
@@ -225,6 +224,7 @@
         </form>
         {% else %}
         <a href="{% url 'login' %}">Sign In</a>
+        <a href="{% url 'accounts:signup' %}">Sign Up</a>
         {% endif %}
       </div>
     </div>

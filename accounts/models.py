@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth import get_user_model
 from django.urls import reverse
-from shop.models import Booking, CableProduct
+from shop.models import CableProduct, RouterProduct
 
 class CustomUser(AbstractUser):
     date_of_birth = models.DateField(null=True, blank=True)
@@ -15,7 +15,8 @@ class Profile(models.Model):
         on_delete=models.CASCADE,
     )
 
-    current_booking = models.ForeignKey(Booking, on_delete=models.SET_NULL, null=True, related_name='profiles', blank=True)
+    cable_wishlist = models.ManyToManyField(CableProduct, blank=True, null=True)
+    router_wishlist = models.ManyToManyField(RouterProduct, blank=True, null=True)
 
     def __str__ (self):
         return str(self.user)
