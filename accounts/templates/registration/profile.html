@@ -126,6 +126,7 @@
 
 <div class="profile-container">
     <div class="sidebar">
+        <img src="{{ profile.img.url }}" alt="Profile Picture" class="profile-pic">
         <h2>{{ profile.user }}</h2>
         <p>Email: {{ profile.user.email }}</p>
         <p>Joined: {{ profile.user.date_joined|date:"F d, Y" }}</p>

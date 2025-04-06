@@ -9,6 +9,7 @@ class CustomUser(AbstractUser):
 
 
 class Profile(models.Model):
+    img = models.ImageField(upload_to = 'profiles', default='profiles/default_avatar.png', null=True, blank=True)
     user = models.OneToOneField(
         get_user_model(),
         null=True,
