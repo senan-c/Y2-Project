@@ -357,6 +357,16 @@
     <div class="title-container">
         <h1>Internet Speed Test</h1>
     </div>
+    
+    <!-- Server Selection Dropdown -->
+    <label for="serverSelect">Select a server:</label>
+    <select id="serverSelect" class="form-control mt-3">
+        <option value="">Select Server</option>
+        {% for server in servers %}
+            <option value="{{ server.id }}">{{ server.name }} ({{ server.country }})</option>
+        {% endfor %}
+    </select>
+    
     <button type="submit" id="button-fix" class="btn btn-primary mt-3" onclick="startSpeedTest()">Start Test</button>
 
     <div class="d-flex justify-content-center align-items-center mt-4">
@@ -403,8 +413,14 @@
     });
 
     function startSpeedTest() {
+        // Get the selected server ID
+        var serverId = document.getElementById('serverSelect').value;
+
+        // Show loading message
         document.getElementById("speedInfo").innerText = "Testing...";
-        fetch("/network-speed/run/")
+
+        // Make the fetch request with the selected server ID
+        fetch(`/network-speed/run/?server_id=${serverId}`)
             .then(response => response.json())
             .then(data => {
                 let speed = data.download;
