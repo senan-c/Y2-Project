@@ -166,6 +166,21 @@
 
     <div class="sidebar">
         <h2>Orders:</h2>
+
+        {% if order %}
+            {% for order in order %}
+                <div class="card" style="width: 80% !important; height: 40% !important;">
+                    <p>Order ID: {{ order.id }}</p>
+                    <p>{{ order.created }}</p>
+                    <p>€{{ order.total }}</p>
+                    <p><i class="fas fa-check"></i>&nbsp;Complete</p>
+                    <a href="{% url 'order:order_detail' order.id %}" class="btn btn-dark">View Order</a>
+                </div>     
+            {% endfor %}
+        {% else %}
+        <p>You have not placed an order yet</p>
+        <p>Click <a href="{% url 'shop:all_products' %}">here</a> to view our products</p>
+        {% endif %}
     </div>
 
     <div class="sidebar">

@@ -291,14 +291,16 @@ def create_order(request):
 
         for item in cart_items:
             try:
-                oi = OrderItem.objects.create(
-                    product=item.product.name,
-                    quantity=item.quantity,
-                    price=item.product.price,
-                    order=order_details,
-                    type=item.type
-                )
-                oi.save()
+                if item.type != "Booking":
+                    oi = OrderItem.objects.create(
+                        product=item.product.name,
+                        quantity=item.quantity,
+                        price=item.product.price,
+                        order=order_details,
+                        type=item.type
+                    )
+                    print(f"oi: {oi}")
+                    oi.save()
 
                 if oi.type == "Cable":
                     cable = CableProduct.objects.get(id=item.product.id)

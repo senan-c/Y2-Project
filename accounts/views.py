@@ -7,6 +7,7 @@ from .forms import CustomUserCreationForm
 from django.urls import reverse_lazy
 from cart.models import BookingCartItem
 from shop.models import Booking, CableProduct, RouterProduct
+from order.models import Order, OrderItem
 
 def profile_detail(request, pk):
     profile = get_object_or_404(Profile, id=pk)
@@ -16,7 +17,10 @@ def profile_detail(request, pk):
 
             booking_cart_items = BookingCartItem.objects.filter(active=True)
             booking_details = Booking.objects.filter(name=f_name+ ' '+s_name)
-    return render(request, 'registration/profile.html', {'profile':profile, 'booking_details': booking_details, 'booking_cart_items': booking_cart_items})
+
+            email = str(request.user.email)
+            order = Order.objects.filter(emailAddress=email)
+    return render(request, 'registration/profile.html', {'profile':profile, 'booking_details': booking_details, 'booking_cart_items': booking_cart_items, 'order': order})
 
 
 def add_wishlist_cable(request, product_id):
