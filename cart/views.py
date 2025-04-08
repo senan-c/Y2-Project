@@ -286,10 +286,10 @@ def create_order(request):
             print(f"Error: {e}")
             return redirect("shop:all_products")  
 
-        if voucher != None:
+        if voucher != None and voucher != True:
             voucher = get_object_or_404(Voucher, id=voucher_id)
 
-        if voucher != None:
+        if voucher != None and voucher != True:
             order_details.voucher = voucher
             cart_total = Decimal(cart_total)
             order_details.discount = cart_total*(voucher.discount/Decimal('100'))
@@ -326,7 +326,7 @@ def create_order(request):
                     booking.status = str("Paid")
                     booking.save()
 
-                if voucher != None:
+                if voucher != None and voucher != True:
                     discount = (oi.price*(voucher.discount/Decimal('100')))
                     oi.price = (oi.price - discount)
                     voucher_id = 0
