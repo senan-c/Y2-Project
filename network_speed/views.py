@@ -1,14 +1,17 @@
 import speedtest
 from django.http import JsonResponse
 from django.shortcuts import render
+from shop.models import CableProduct
 
 # View to render the template and show available servers
 def speedtest_view(request):
     try:
+        # Initialize speedtest
         st = speedtest.Speedtest()
         servers = st.get_servers()  # Get a dictionary of available servers
         available_servers = []
 
+        # Get a list of available servers
         for server_group in servers.values():
             for server in server_group:
                 available_servers.append({
@@ -17,10 +20,32 @@ def speedtest_view(request):
                     'country': server['country'],
                 })
 
-        return render(request, "network_test.html", {'servers': available_servers})
+        # Run the speed test to get download speed
+        download_speed = round(st.download() / 1_000_000, 2)  # Speed in Mbps
+
+        # Recommend a cable based on the download speed
+        cable = CableProduct.objects.filter(max_speed__gte=download_speed).order_by('max_speed').first()
+
+        # If no suitable cable found
+        if not cable:
+            cable_info = {'error': 'No suitable cable found'}
+        else:
+            cable_info = {
+                'name': cable.name,
+                'max_speed': cable.max_speed,
+                'shielding': cable.shielding,
+                'price': str(cable.price),
+                'img_url': cable.img.url if cable.img else None,
+            }
+
+        # Render the template with available servers and cable recommendation
+        return render(request, "network_test.html", {
+            'servers': available_servers,
+            'cable_info': cable_info,  # Pass the cable info to the template
+            'download_speed': download_speed  # Pass the download speed to the template
+        })
 
     except speedtest.ConfigRetrievalError:
-        # Could not fetch server list — show page with error message
         return render(request, "network_test.html", {
             'servers': [],
             'error': "Speedtest servers are unreachable. Please try again later."
@@ -65,3 +90,25 @@ def run_speedtest(request):
             {"error": f"An unexpected error occurred: {str(e)}"},
             status=500
         )
+        
+def recommend_cable(request):
+    try:
+        # Get the download speed from the query parameter
+        download_speed = float(request.GET.get('download', 0))
+
+        # Find the first cable where max_speed is greater than or equal to the download speed
+        cable = CableProduct.objects.filter(max_speed__gte=download_speed).order_by('max_speed').first()
+
+        if not cable:
+            return JsonResponse({'error': 'No suitable cable found'}, status=404)
+
+        # Return the relevant data in a JSON response
+        return JsonResponse({
+            'name': cable.name,
+            'max_speed': cable.max_speed,
+            'shielding': cable.shielding,
+            'price': str(cable.price),
+            'img_url': cable.img.url if cable.img else None,
+        })
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
