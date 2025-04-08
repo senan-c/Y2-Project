@@ -5,5 +5,6 @@
     <h1>Order Complete</h1>
     <p>Thank you for your order. Your order number is {{ order.id }}.</p>
     <p>Your order will be shipped to you shortly.</p>
+    <p>You can view it <a href="{% url 'order:order_detail' order.id%}">here</a></p>
 </div>
 {% endblock content %}

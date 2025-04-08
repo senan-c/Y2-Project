@@ -6,9 +6,11 @@ from django.views.generic import View
 
 # Create your views here.
 
-def order_detail(request, order_id):
-    order = get_object_or_404(Order, id=order_id)
-    return render(request, 'new_order.html', {'order':order})
+def order_complete(request, order_id):
+    if order_id:
+        customer_order = get_object_or_404(Order, id=order_id)
+
+    return render(request, 'new_order.html', {'order':customer_order})
 
 
 class orderHistory(LoginRequiredMixin, View):

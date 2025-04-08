@@ -10,6 +10,7 @@ from vouchers.forms import VoucherApplyForm
 from decimal import Decimal
 from order.models import Order, OrderItem
 from stripe import StripeError
+from vouchers.views import voucher_remove
 
 
 def _cart_id(request):
@@ -224,6 +225,7 @@ def empty_cart(request):
     return redirect('cart:cart_detail')
 
 def create_order(request):
+    voucher = True
     try:
         session_id = request.GET.get('session_id')
         cart_total = request.GET.get('cart_total')
@@ -231,6 +233,9 @@ def create_order(request):
 
         if not session_id:
             raise ValueError("Session ID not found.")
+        
+        if voucher_id == None:
+            voucher = None
 
         try:
             session = stripe.checkout.Session.retrieve(session_id)
@@ -281,7 +286,9 @@ def create_order(request):
             print(f"Error: {e}")
             return redirect("shop:all_products")  
 
-        voucher = get_object_or_404(Voucher, id=voucher_id)
+        if voucher != None:
+            voucher = get_object_or_404(Voucher, id=voucher_id)
+
         if voucher != None:
             order_details.voucher = voucher
             cart_total = Decimal(cart_total)
@@ -290,6 +297,7 @@ def create_order(request):
             order_details.save()
 
         for item in cart_items:
+            print(f"Voucher: {voucher}")
             try:
                 if item.type != "Booking":
                     oi = OrderItem.objects.create(
@@ -321,25 +329,31 @@ def create_order(request):
                 if voucher != None:
                     discount = (oi.price*(voucher.discount/Decimal('100')))
                     oi.price = (oi.price - discount)
+                    voucher_id = 0
                 else:
                     oi.price = oi.price*oi.quantity
                 oi.save()
 
+                request.session['voucher_id'] = None
                 empty_cart(request)
             except Exception as e:
                 print(f"Error: {e}")
-                return redirect("network_speed:speedtest")  
-        return redirect('order:order_detail', order_details.id)
+                return redirect("shop:all_products")  
+        return redirect('order:order_complete', order_details.id)
     
     except ValueError as ve:
         print(f"Error: {ve}")
-        return redirect("shop:all_products")  
+        print(f"voucher_id: {voucher_id}")
+        print(f"voucher: {voucher}")
+        return redirect("network_speed:speedtest")  
 
     except StripeError as se:
         print(f"Stripe Error: {se}")
         return redirect("shop:all_products") 
 
     except Exception as e:
+        print(f"voucher_id: {voucher_id}")
+        print(f"voucher: {voucher}")
         print(f"Unexpected error: {e}")
         return redirect("shop:all_products")
 
