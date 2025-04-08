@@ -352,20 +352,53 @@
         transform: scale(1, 1);
     }
     }
+    .custom-select-wrapper {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .custom-select-wrapper::after {
+        content: '▼';
+        font-size: 12px;
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        color: #555;
+    }
+
+    .custom-select-wrapper select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        padding-right: 30px; /* make space for the arrow */
+    }
+
+    #loader {
+        display: none;
+    }
 </style>
 <div class="container text-center mt-5">
     <div class="title-container">
         <h1>Internet Speed Test</h1>
+        {% if error %}
+            <div class="alert alert-danger mt-3">{{ error }}</div>
+        {% endif %}
     </div>
     
-    <!-- Server Selection Dropdown -->
-    <label for="serverSelect">Select a server:</label>
-    <select id="serverSelect" class="form-control mt-3">
-        <option value="">Select Server</option>
-        {% for server in servers %}
-            <option value="{{ server.id }}">{{ server.name }} ({{ server.country }})</option>
-        {% endfor %}
-    </select>
+    <div class="container text-center mt-5">
+        <label for="serverSelect">Select a server:</label>
+        <div class="custom-select-wrapper mt-3">
+            <select id="serverSelect" class="form-control">
+                <option value="">Default Server</option>
+                {% for server in servers %}
+                    <option value="{{ server.id }}">{{ server.name }} ({{ server.country }})</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
     
     <button type="submit" id="button-fix" class="btn btn-primary mt-3" onclick="startSpeedTest()">Start Test</button>
 
@@ -389,8 +422,16 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    let ctx = document.getElementById("gaugeChart").getContext("2d");
-    let gaugeChart = new Chart(ctx, {
+    let gaugeChart = null;
+
+function createGaugeChart() {
+    const ctx = document.getElementById("gaugeChart").getContext("2d");
+
+    if (gaugeChart) {
+        gaugeChart.destroy();
+    }
+
+    gaugeChart = new Chart(ctx, {
         type: "doughnut",
         data: {
             labels: ["Speed", "Remaining"],
@@ -401,7 +442,7 @@
             }]
         },
         options: {
-            responsive: false, 
+            responsive: false,
             maintainAspectRatio: false,
             circumference: 180,
             rotation: 270,
@@ -411,28 +452,34 @@
             }
         }
     });
+}
 
-    function startSpeedTest() {
-        // Get the selected server ID
-        var serverId = document.getElementById('serverSelect').value;
+function startSpeedTest() {
+    document.getElementById("loader").style.display = "block";
+    var serverId = document.getElementById('serverSelect').value;
+    document.getElementById("speedInfo").innerText = "Testing...";
 
-        // Show loading message
-        document.getElementById("speedInfo").innerText = "Testing...";
+    // Create or reset the chart
+    createGaugeChart();
 
-        // Make the fetch request with the selected server ID
-        fetch(`/network-speed/run/?server_id=${serverId}`)
-            .then(response => response.json())
-            .then(data => {
-                let speed = data.download;
-                gaugeChart.data.datasets[0].data = [speed, 100 - speed];
-                gaugeChart.update();
-                document.getElementById("speedInfo").innerText = 
-                    `Download: ${data.download} Mbps | Upload: ${data.upload} Mbps | Ping: ${data.ping} ms`;
-            })
-            .catch(error => {
-                document.getElementById("speedInfo").innerText = "Error running speed test.";
-                console.error("Error:", error);
-            });
-    }
+    fetch(`/network-speed/run/?server_id=${serverId}`)
+        .then(response => response.json())
+        .then(data => {
+            let speed = data.download;
+            gaugeChart.data.datasets[0].data = [speed, 100 - speed];
+            gaugeChart.update();
+            document.getElementById("speedInfo").innerText = 
+                `Download: ${data.download} Mbps | Upload: ${data.upload} Mbps | Ping: ${data.ping} ms`;
+        })
+        .catch(error => {
+            document.getElementById("speedInfo").innerText = "Error running speed test.";
+            console.error("Error:", error);
+        })
+        .finally(() => {
+            document.getElementById("loader").style.display = "none";
+        });
+}
+
+    
 </script>
 {% endblock %}
