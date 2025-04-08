@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'shop',
     'vouchers',
     #3rd Party
+    "bootstrap_datepicker_plus",
     'crispy_forms',
     'crispy_bootstrap5',
 ]

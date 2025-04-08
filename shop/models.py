@@ -61,6 +61,7 @@ class Booking(models.Model):
 
     name = models.CharField(max_length=100)
     booking_date = models.DateTimeField(null=True, blank=True)
+    booking_time = models.TimeField(null=True, blank=True)
     location = models.CharField(max_length=100)
     eircode = models.CharField(max_length=10)
     phone_number = models.CharField(max_length=15)
