@@ -20,7 +20,10 @@ def speedtest_view(request):
                     'country': server['country'],
                 })
 
-        # Run the speed test to get download speed
+
+        top_servers = available_servers[:5]
+
+        st.get_best_server()  # This uses the top server from the sorted list
         download_speed = round(st.download() / 1_000_000, 2)  # Speed in Mbps
 
         # Recommend a cable based on the download speed
@@ -40,7 +43,7 @@ def speedtest_view(request):
 
         # Render the template with available servers and cable recommendation
         return render(request, "network_test.html", {
-            'servers': available_servers,
+            'servers': top_servers,  # Only pass the top 5 servers
             'cable_info': cable_info,  # Pass the cable info to the template
             'download_speed': download_speed  # Pass the download speed to the template
         })

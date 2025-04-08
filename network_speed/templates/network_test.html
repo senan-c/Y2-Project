@@ -459,9 +459,8 @@
         document.getElementById("loader").style.display = "block";
         var serverId = document.getElementById('serverSelect').value;
         document.getElementById("speedInfo").innerText = "Testing...";
-        document.getElementById("cableSuggestion").innerHTML = ""; // Clear old suggestion
+        document.getElementById("cableSuggestion").innerHTML = "";
 
-        // Create or reset the chart
         createGaugeChart();
 
         fetch(`/network-speed/run/?server_id=${serverId}`)
@@ -477,7 +476,6 @@
                 document.getElementById("speedInfo").innerText = 
                     `Download: ${download} Mbps | Upload: ${upload} Mbps | Ping: ${ping} ms`;
 
-                // 🚀 Fetch recommended cable from server
                 fetch(`/network-speed/recommend-cable/?download=${download}`)
                     .then(res => res.json())
                     .then(cable => {
