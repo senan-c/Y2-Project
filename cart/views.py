@@ -330,8 +330,8 @@ def create_order(request):
                     discount = (oi.price*(voucher.discount/Decimal('100')))
                     oi.price = (oi.price - discount)
                     voucher_id = 0
-                else:
-                    oi.price = oi.price*oi.quantity
+                #else:
+                    # oi.price = oi.price*oi.quantity
                 oi.save()
 
                 request.session['voucher_id'] = None
