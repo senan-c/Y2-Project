@@ -1,41 +1,123 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block title %}
-Order Details - Perfect Cushion Store
+    Order Details - Network Solutions
 {% endblock %}
+
 {% block content %}
-<div>
-    <div class="text-center">
-        <br>
-        <h1 class="text-center my_title">Order Details</h1>
-        <br>
-        <table class="table table-bordered">
+<style>
+    body {
+        background: linear-gradient(to bottom, #1a237e, #ffffff);
+        font-family: 'Arial', sans-serif;
+        color: #333;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    h1 {
+        color: #1a237e;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #1a237e;
+        color: white;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background: rgba(26, 35, 126, 0.1);
+    }
+
+    .order-info, .address-info, .payment-info {
+        text-align: left;
+        padding: 15px;
+        border-radius: 8px;
+        background: rgba(26, 35, 126, 0.05);
+        margin-bottom: 15px;
+    }
+
+    .order-status {
+        font-weight: bold;
+        color: green;
+    }
+
+    .btn-primary {
+        background-color: #1a237e;
+        color: white;
+        border-radius: 20px;
+        padding: 8px 15px;
+        text-decoration: none;
+        font-size: 14px;
+        display: inline-block;
+        margin-top: 15px;
+        text-align: center;
+        transition: background 0.3s;
+    }
+
+    .btn-primary:hover {
+        background-color: #0d47a1;
+    }
+
+</style>
+
+<div class="container">
+    <h1>Order Details</h1>
+
+    <div class="order-info">
+        <b>Order:</b> #{{ order.id }}<br>
+        <b>Date:</b> {{ order.created|date:"d M Y" }}<br>
+        <b>Order Total:</b> €{{ order.total }}<br>
+        <b>Status:</b> <span class="order-status"><i class="fas fa-check"></i> Complete</span>
+    </div>
+
+    <div class="address-info">
+        <b>Billing Address:</b><br>
+        {{ order.billingName }}<br>
+        {{ order.billingAddress1 }}<br>
+        {{ order.billingCity }}<br>
+        {{ order.billingPostcode }}<br>
+        {{ order.billingCountry }}<br>
+    </div>
+
+    <table>
+        <thead>
             <tr>
-                <td class="text-left" colspan="2">
-                    <b>Order: </b>#{{ order.id }}<br>
-                    <b>Date: </b>{{ order.created|date:"d M Y" }}<br>
-                    <b>Order Total: </b>€{{ order.total }}<br>
-                    <b>Order Status: </b><i class="fas fa-check"></i>
-                <td class="text-left" colspan="2">
-                    <b>Billing Address: </b><br>
-                    {{ order.billingName }}<br>
-                    {{ order.billingAddress1 }}<br>
-                    {{ order.billingCity }}<br>
-                    {{ order.billingPostcode }}<br>
-                    {{ order.billingCountry }}<br>
-                </td>
+                <th>Product Description</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Sub-Total</th>
             </tr>
-            <tr>
-                <td><b>Product Description</b></td>
-                <td><b>Qty</b></td>
-                <td><b>Unit Price</b></td>
-                <td><b>Sub-Total</b></td>
-            </tr>
+        </thead>
+        <tbody>
             {% for item in order_items %}
             <tr>
                 <td>{{ item.product }}</td>
                 <td>{{ item.quantity }}</td>
-                <td>€{{ item.price }}</td> 
+                <td>€{{ item.price }}</td>
                 <td>€{{ item.sub_total }}</td>
             </tr>
             {% endfor %}
@@ -47,21 +129,24 @@ Order Details - Perfect Cushion Store
                 <td class="text-right" colspan="3"><b>Total Paid</b></td>
                 <td>€{{ order.total }}</td>
             </tr>
-            <tr>
-                <td class="text-left" colspan="2">
-                    <b>Shipping Address: </b><br>
-                    {{ order.shippingName }}<br>
-                    {{ order.shippingAddress1 }}<br>
-                    {{ order.shippingCity }}<br>
-                    {{ order.shippingPostcode }}<br>
-                    {{ order.shippingCountry }}<br>
-                </td>
-                <td class="text-left" colspan="2">
-                    <b>Payment Details: </b><br>
-                    The order #{{ order.id }} has been paid successfully via Stripe.
-                </td>
-            </tr>
-        </table>
+        </tbody>
+    </table>
+
+    <div class="address-info">
+        <b>Shipping Address:</b><br>
+        {{ order.shippingName }}<br>
+        {{ order.shippingAddress1 }}<br>
+        {{ order.shippingCity }}<br>
+        {{ order.shippingPostcode }}<br>
+        {{ order.shippingCountry }}<br>
     </div>
+
+    <div class="payment-info">
+        <b>Payment Details:</b><br>
+        The order #{{ order.id }} has been paid successfully via Stripe.
+    </div>
+
+    <a href="{% url 'shop:all_products' %}" class="btn btn-primary">Continue Shopping</a>
 </div>
+
 {% endblock content %}

@@ -1,17 +1,87 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block title %}
-Bookings at Network Solutions
+    Bookings at Network Solutions
 {% endblock title %}
+
 {% block content %}
+<style>
+    body {
+        background: linear-gradient(to bottom, #1a237e, #ffffff);
+        font-family: 'Arial', sans-serif;
+        color: #333;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        color: #1a237e;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    p {
+        text-align: center;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #1a237e;
+        color: white;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background: rgba(26, 35, 126, 0.1);
+    }
+
+    .btn-dark {
+        background-color: #1a237e;
+        color: white;
+        border-radius: 20px;
+        padding: 8px 15px;
+        text-decoration: none;
+        font-size: 14px;
+        display: inline-block;
+        margin-top: 15px;
+        text-align: center;
+        transition: background 0.3s;
+    }
+
+    .btn-dark:hover {
+        background-color: #0d47a1;
+    }
+</style>
+
 <div class="container">
-    <div>
-        <br>
-        <h1>Bookings at Network Solutions</h1>
-        <br>
-        {% if booking_details %}
-        <br>
+    <h1>Bookings at Network Solutions</h1>
+
+    {% if booking_details %}
         <p>Looks like you already have a booking with us</p>
+
         <table>
             <thead>
                 <tr>
@@ -21,6 +91,7 @@ Bookings at Network Solutions
                     <th>Eircode</th>
                     <th>Price</th>
                     <th>Status</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -32,23 +103,21 @@ Bookings at Network Solutions
                     <td>{{ booking.eircode }}</td>
                     <td>€{{ booking.price }}</td>
                     <td>{{ booking.status }}</td>
+                    <td>
+                        {% if booking.status == 'Unpaid' and not booking_cart_items %}
+                            <a href="{% url 'cart:add_cart_booking' booking.id %}" class="btn btn-dark">Add to Cart</a>
+                        {% elif booking.status == 'Unpaid' and booking_cart_items %}
+                            <p style="color: green; font-weight: bold;">In Cart</p>
+                        {% endif %}
+                    </td>
                 </tr>
-
-                {% if booking.status == 'Unpaid' and not booking_cart_items %}
-                    <a href="{% url 'cart:add_cart_booking' booking.id %}" class="btn btn-dark">Add to Cart</a>
-
-                {% elif booking.status == 'Unpaid' and booking_cart_items%}
-                    <p>It's waiting in your cart and ready to be purchased</p>
-                {% endif %}
                 {% endfor %}
             </tbody>
-            <br>
         </table>
-        {% else %}
+    {% else %}
         <p>You have not placed a booking yet</p>
-        <p>Click <a href="{% url 'shop:new_booking' %}">here</a> to make a booking</p>
-        {% endif %}
-    </div>
+        <p><a href="{% url 'shop:new_booking' %}" class="btn btn-dark">Make a Booking</a></p>
+    {% endif %}
 </div>
-<br
+
 {% endblock content %}
