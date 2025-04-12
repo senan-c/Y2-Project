@@ -310,17 +310,17 @@ def create_order(request):
                     print(f"oi: {oi}")
                     oi.save()
 
-                if oi.type == "Cable":
+                if item.type == "Cable":
                     cable = CableProduct.objects.get(id=item.product.id)
                     cable.stock = int(item.product.stock - item.quantity)
                     cable.save()
 
-                elif oi.type == "Router":
+                elif item.type == "Router":
                     router = RouterProduct.objects.get(id=item.product.id)
                     router.stock = int(item.product.stock - item.quantity)
                     router.save()
 
-                elif oi.type == "Booking":
+                elif item.type == "Booking":
                     print(f"Booking ID: {item.product.id}")
                     booking = Booking.objects.get(id=item.product.id)
                     booking.status = str("Paid")
@@ -338,14 +338,14 @@ def create_order(request):
                 empty_cart(request)
             except Exception as e:
                 print(f"Error: {e}")
-                return redirect("shop:all_products")  
+                return redirect('shop:all_products')  
         return redirect('order:order_complete', order_details.id)
     
     except ValueError as ve:
         print(f"Error: {ve}")
         print(f"voucher_id: {voucher_id}")
         print(f"voucher: {voucher}")
-        return redirect("network_speed:speedtest")  
+        return redirect("shop:all_products")  
 
     except StripeError as se:
         print(f"Stripe Error: {se}")
