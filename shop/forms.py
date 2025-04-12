@@ -15,8 +15,8 @@ class BookingForm(forms.ModelForm):
             }),
             'booking_time': TimePickerInput(
                 options={
-                    "stepping": 15,  # 15-minute intervals
-                    "format": "HH:mm",  # 24-hour format
+                    "stepping": 15, 
+                    "format": "HH:mm", 
                 }
             ),
         }
@@ -24,12 +24,12 @@ class BookingForm(forms.ModelForm):
     def clean_booking_time(self):
         booking_time = self.cleaned_data.get('booking_time')
 
-        # Check if booking_time is None
+
         if booking_time is None:
             raise forms.ValidationError("Booking time is required.")
 
-        start_time = time(9, 0)  # 9:00 AM
-        end_time = time(18, 0)  # 6:00 PM
+        start_time = time(9, 0) 
+        end_time = time(18, 0)  
 
         if booking_time < start_time or booking_time > end_time:
             raise forms.ValidationError("Booking time must be between 9:00 AM and 6:00 PM.")

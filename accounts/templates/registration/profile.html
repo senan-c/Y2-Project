@@ -209,6 +209,34 @@
         <p>Click <a href="{% url 'shop:new_booking' %}">here</a> to make a booking</p>
         {% endif %}
     </div>
+
+    <div class="sidebar">
+        <h2>Speed Test Results:</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Download Speed (Mbps)</th>
+                    <th>Upload Speed (Mbps)</th>
+                    <th>Ping (ms)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in speed_test_results %}
+                    <tr>
+                        <td>{{ result.timestamp|date:"Y-m-d H:i" }}</td>
+                        <td>{{ result.download_speed }}</td>
+                        <td>{{ result.upload_speed }}</td>
+                        <td>{{ result.ping }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">No speed test results found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>

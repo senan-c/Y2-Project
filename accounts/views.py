@@ -3,12 +3,15 @@ from django.views.generic import TemplateView, CreateView
 from .models import Profile
 from django.contrib.auth import login
 from django.contrib.auth.models import Group
+from django.contrib.auth.decorators import login_required
 from .forms import CustomUserCreationForm
 from django.urls import reverse_lazy
 from cart.models import BookingCartItem
 from shop.models import Booking, CableProduct, RouterProduct
 from order.models import Order, OrderItem
+from network_speed.models import SpeedTestResult
 
+@login_required
 def profile_detail(request, pk):
     profile = get_object_or_404(Profile, id=pk)
     if request.user.is_authenticated:
@@ -17,10 +20,10 @@ def profile_detail(request, pk):
 
             booking_cart_items = BookingCartItem.objects.filter(active=True)
             booking_details = Booking.objects.filter(name=f_name+ ' '+s_name)
-
+            speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
             email = str(request.user.email)
             order = Order.objects.filter(emailAddress=email)
-    return render(request, 'registration/profile.html', {'profile':profile, 'booking_details': booking_details, 'booking_cart_items': booking_cart_items, 'order': order})
+    return render(request, 'registration/profile.html', {'profile':profile, 'booking_details': booking_details, 'booking_cart_items': booking_cart_items, 'order': order, "speed_test_results": speed_test_results})
 
 
 def add_wishlist_cable(request, product_id):
@@ -38,6 +41,7 @@ def add_wishlist_router(request, product_id):
     profile.router_wishlist.add(router)
 
     return render(request, "registration/profile.html", {'profile': profile})
+
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm

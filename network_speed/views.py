@@ -1,4 +1,5 @@
 import speedtest
+from .models import SpeedTestResult
 from django.http import JsonResponse
 from django.shortcuts import render
 from shop.models import CableProduct
@@ -75,11 +76,20 @@ def run_speedtest(request):
         download_speed = round(st.download() / 1_000_000, 2)
         upload_speed = round(st.upload() / 1_000_000, 2)
         ping = round(st.results.ping, 2)
+        
+        speed_test_result = SpeedTestResult.objects.create(
+            user=request.user,
+            download_speed=download_speed,
+            upload_speed=upload_speed,
+            ping=ping,
+            
+        )
 
         return JsonResponse({
             "download": download_speed,
             "upload": upload_speed,
-            "ping": ping
+            "ping": ping,
+            "timestamp": speed_test_result.timestamp.strftime('%Y-%m-%d %H:%M:%S')
         })
 
     except speedtest.ConfigRetrievalError:
