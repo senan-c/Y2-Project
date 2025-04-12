@@ -10,20 +10,32 @@ from cart.models import BookingCartItem
 from shop.models import Booking, CableProduct, RouterProduct
 from order.models import Order, OrderItem
 from network_speed.models import SpeedTestResult
+from django.http import HttpResponseForbidden
 
 @login_required
 def profile_detail(request, pk):
     profile = get_object_or_404(Profile, id=pk)
-    if request.user.is_authenticated:
-            f_name = str(request.user.first_name)
-            s_name = str(request.user.last_name)
 
-            booking_cart_items = BookingCartItem.objects.filter(active=True)
-            booking_details = Booking.objects.filter(name=f_name+ ' '+s_name)
-            speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
-            email = str(request.user.email)
-            order = Order.objects.filter(emailAddress=email)
-    return render(request, 'registration/profile.html', {'profile':profile, 'booking_details': booking_details, 'booking_cart_items': booking_cart_items, 'order': order, "speed_test_results": speed_test_results})
+    if profile.user != request.user:
+        return HttpResponseForbidden("You are not allowed to view this profile.")
+
+    f_name = str(request.user.first_name)
+    s_name = str(request.user.last_name)
+
+    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
+    speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
+    email = str(request.user.email)
+    order = Order.objects.filter(emailAddress=email)
+
+    # Render the profile page
+    return render(request, 'registration/profile.html', {
+        'profile': profile,
+        'booking_details': booking_details,
+        'booking_cart_items': booking_cart_items,
+        'order': order,
+        "speed_test_results": speed_test_results
+    })
 
 
 def add_wishlist_cable(request, product_id):
@@ -57,4 +69,4 @@ class SignUpView(CreateView):
 
         login(self.request, self.object)
         return response
-    
+
