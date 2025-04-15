@@ -10,7 +10,7 @@ from vouchers.forms import VoucherApplyForm
 from decimal import Decimal
 from order.models import Order, OrderItem
 from stripe import StripeError
-from vouchers.views import voucher_remove
+from django.core.mail import send_mail
 
 
 def _cart_id(request):
@@ -330,11 +330,11 @@ def create_order(request):
                     discount = (oi.price*(voucher.discount/Decimal('100')))
                     oi.price = (oi.price - discount)
                     voucher_id = 0
-                #else:
-                    # oi.price = oi.price*oi.quantity
+
                 oi.save()
 
                 request.session['voucher_id'] = None
+                send_email(request, order_details)
                 empty_cart(request)
             except Exception as e:
                 print(f"Error: {e}")
@@ -357,3 +357,18 @@ def create_order(request):
         print(f"Unexpected error: {e}")
         return redirect("shop:all_products")
 
+
+def send_email(request, order_id):
+    try:
+        send_mail(
+            'Your order',
+            'Thank you for your order!',
+            'no-reply@networksolutions.ie',
+            ['p@c.ie'],
+            fail_silently=False,
+            html_message=f"<p>Dear {request.user.username},</p><p>Thank you for your order. Your order number is {order_id.id}</p><p><a href='http://localhost:8080/order/{order_id.id}'>View your Order</a></p>"
+        )
+    except Exception as e:
+        print(f"Email failed: {e}")
+
+    
