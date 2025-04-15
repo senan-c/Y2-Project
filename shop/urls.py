@@ -24,4 +24,5 @@ urlpatterns = [
     path('search/', SearchResultsListView.as_view(), name='search_results'),
     path('about_us/', AboutUsPageView.as_view(), name="about_us"),
     path('bookings/', views.bookingCheck.as_view(), name='bookings'),
+    path('stock_control/', views.AllStock.as_view(), name='stock_control'),
 ]

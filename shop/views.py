@@ -142,7 +142,7 @@ def edit_cable(request, cable_id):
         form = CableProductForm(request.POST, instance=cable)
         if form.is_valid():
             form.save()
-            return redirect('shop:all_products')
+            return redirect('shop:stock_control')
         
     else:
         form = CableProductForm(instance=cable)
@@ -156,7 +156,7 @@ def edit_router(request, router_id):
         form = RouterProductForm(request.POST, instance=router)
         if form.is_valid():
             form.save()
-            return redirect('shop:all_products')
+            return redirect('shop:stock_control')
         
     else:
         form = RouterProductForm(instance=router)
@@ -250,3 +250,13 @@ class bookingCheck(LoginRequiredMixin, View):
             booking_cart_items = BookingCartItem.objects.filter(active=True)
             booking_details = Booking.objects.filter(name=f_name+ ' '+s_name)
         return render(request, 'products/booking_check.html', {'booking_details': booking_details, 'booking_cart_items': booking_cart_items})
+    
+
+class AllStock(TemplateView):
+    template_name = "stock_control.html"
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['cables'] = CableProduct.objects.all()
+        context['routers'] = RouterProduct.objects.all()
+        return context

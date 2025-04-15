@@ -487,3 +487,28 @@ animation: ball624 4s infinite;
 #loader {
   display: none;
 }
+
+.stock-table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.stock-table td, .stock-table th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.stock-table tr:nth-child(even){background-color: #f2f2f2;}
+
+.stock-table tr:nth-child(odd){background-color: lightgray;}
+
+.stock-table tr:hover {background-color: #ddd;}
+
+.stock-table th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: cadetblue;
+  color: white;
+}

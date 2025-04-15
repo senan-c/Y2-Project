@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Stock Control
+{% endblock title %}
+{% block content %}
+<div class="container">
+    <h1 style="color: white;">Stock Control</h1>
+    <div>
+        <h3 style="color: white;">Cables</h3>
+        <table class="stock-table">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+            </tr>
+
+            {% for cable in cables %}
+            <tr>
+                <td><a href="{% url 'shop:cable_detail' cable.id %}">{{ cable.name }}</a></td>
+                <td>${{ cable.price }}</td>
+                <td>{{ cable.stock }}</td>
+                <td><a href="{% url 'shop:edit_cable' cable.id %}">Edit</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <br>
+        <h3 style="color: white;">Routers</h3>
+        <table class="stock-table">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+            </tr>
+
+            {% for router in routers %}
+            <tr>
+                <td><a href="{% url 'shop:router_detail' router.id %}">{{ router.name }}</a></td>
+                <td>${{ router.price }}</td>
+                <td>{{ router.stock }}</td>
+                <td><a href="{% url 'shop:edit_router' router.id %}">Edit</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock content %}

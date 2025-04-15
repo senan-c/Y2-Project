@@ -63,7 +63,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(to bottom, #1a237e, #ffffff);
+    background: cadetblue;
     border-radius: 30px;
     overflow: hidden;
     cursor: pointer;
@@ -219,6 +219,9 @@
         {% if user.is_authenticated and user.profile %}
         <a href="{% url 'accounts:profile_detail' user.profile.pk %}">Profile</a>
         <a href="{% url 'order:order_history' %}">Order History</a>
+        {% if is_manager %}
+        <a href="{% url 'shop:stock_control' %}">Stock Control</a>
+        {% endif %}
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button type="submit">Log out</button>
