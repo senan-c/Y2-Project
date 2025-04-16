@@ -4,6 +4,7 @@ import uuid
 from django.conf import settings
 from django.core.exceptions import ValidationError
 
+
 class Category(models.Model):
     id = models.UUIDField(
         primary_key=True,
