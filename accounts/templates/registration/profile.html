@@ -12,6 +12,7 @@
         align-items: flex-start;
         gap: 30px;
         padding: 40px 20px;
+        max-height: 50rem;
     }
 
     .sidebar, .profile-content {
@@ -20,9 +21,11 @@
         padding: 25px;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
         width: 100%;
-        max-width: 400px;
+        max-width: 250px;
         flex-grow: 1;
         transition: transform 0.2s ease;
+        overflow: auto;
+        max-height: 35rem;
     }
 
     .sidebar:hover,
@@ -34,14 +37,14 @@
         width: 130px;
         height: 130px;
         border-radius: 50%;
-        border: 4px solid #007bff;
+        border: 4px solid cadetblue;
         object-fit: cover;
         margin: 0 auto 20px auto;
         display: block;
     }
 
     .sidebar h2 {
-        color: #007bff;
+        color: black;
         margin-bottom: 15px;
         text-align: center;
     }
@@ -110,10 +113,15 @@
     table th, table td {
         font-size: 0.9rem;
     }
+    
+    .speed-test {
+        padding: 1rem;
+    }
+    
 </style>
 
-<div class="profile-container">
-    <div class="sidebar">
+<div class="profile-container col-12 row">
+    <div class="sidebar col-3 rounded">
         <img src="{{ profile.img.url }}" alt="Profile Picture" class="profile-pic">
         <h2>{{ profile.user }}</h2>
         <p><strong>Email:</strong> {{ profile.user.email }}</p>
@@ -131,7 +139,7 @@
         </div>
     </div>
 
-    <div class="profile-content">
+    <div class="profile-content col-2 rounded">
         <h2>Wishlist</h2>
         <div class="wishlist-section">
             {% for cable in profile.cable_wishlist.all %}
@@ -149,7 +157,7 @@
         </div>
     </div>
 
-    <div class="sidebar">
+    <div class="profile-content col-2 rounded">
         <h2>Orders</h2>
         {% if order %}
             {% for order in order %}
@@ -167,7 +175,7 @@
         {% endif %}
     </div>
 
-    <div class="sidebar">
+    <div class="profile-content col-2">
         <h2>Bookings</h2>
         {% if booking_details %}
             {% for booking in booking_details %}
@@ -192,7 +200,7 @@
         {% endif %}
     </div>
 
-    <div class="sidebar">
+    <div class="profile-content col-1 speed-test">
         <h2>Speed Test Results</h2>
         <table class="table table-striped table-sm">
             <thead>

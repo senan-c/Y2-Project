@@ -8,8 +8,8 @@
 {% block title %}Internet Speed Test{% endblock %}
 
 {% block content %}
-<div class="container text-center mt-5">
-    <div class="title-container">
+<div class="container text-center mt-5 rounded">
+    <div class="title-container" style="background-color: lightgrey;">
         <h1>Internet Speed Test</h1>
         <h6>Here you can test your internets speed capability and we can then determine the best cable we can offer you for your connection!</h6> 
         {% if error %}
@@ -17,7 +17,7 @@
         {% endif %}
     </div>
     
-    <div class="container text-center mt-5">
+    <div class="container text-center mt-5 rounded" style="background-color: lightgrey;">
         <h6>1. To get started, first choose a server you would like to test your speed with or leave at Default Server to test against our server</h6>
         <label for="serverSelect">Select a server:</label>
         <div class="custom-select-wrapper mt-3">
@@ -28,28 +28,29 @@
                 {% endfor %}
             </select>
         </div>
+
+        <h6>2. Next, click the "Start Test" button and sit back and wait while we conduct our test</h6>
+        <button type="submit" id="button-fix" class="btn btn-primary mt-3 mx-auto d-block" onclick="startSpeedTest()">Start Test</button>
+        <div class="d-flex justify-content-center align-items-center mt-4">
+            <div id="loader" class="loader">
+                <div class="loader__bar"></div>
+                <div class="loader__bar"></div>
+                <div class="loader__bar"></div>
+                <div class="loader__bar"></div>
+                <div class="loader__bar"></div>
+                <div class="loader__ball"></div>
+            </div>
+        </div>
+    
+        <div class="d-flex justify-content-center align-items-center mt-2">
+            <canvas id="gaugeChart"></canvas>
+        </div>
+    
+        <p id="speedInfo" class="mt-3"></p>
+        <div id="cableSuggestion" class="mt-3"></div>
     </div>
     <br>
-    <h6>2. Next, click the "Start Test" button and sit back and wait while we conduct our test</h6>
-    <button type="submit" id="button-fix" class="btn btn-primary mt-3 mx-auto d-block" onclick="startSpeedTest()">Start Test</button>
 
-    <div class="d-flex justify-content-center align-items-center mt-4">
-        <div id="loader" class="loader">
-            <div class="loader__bar"></div>
-            <div class="loader__bar"></div>
-            <div class="loader__bar"></div>
-            <div class="loader__bar"></div>
-            <div class="loader__bar"></div>
-            <div class="loader__ball"></div>
-        </div>
-    </div>
-
-    <div class="d-flex justify-content-center align-items-center mt-2">
-        <canvas id="gaugeChart"></canvas>
-    </div>
-
-    <p id="speedInfo" class="mt-3"></p>
-    <div id="cableSuggestion" class="mt-3"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

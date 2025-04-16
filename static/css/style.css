@@ -512,3 +512,8 @@ animation: ball624 4s infinite;
   background-color: cadetblue;
   color: white;
 }
+
+.btn-primary, .btn-dark {
+  background-color: cadetblue !important;
+  border: 1px solid black !important;
+}
