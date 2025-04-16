@@ -1,7 +1,6 @@
 {% load static %}
 <style>
   nav {
-    background-color: #1a237e;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -101,7 +100,6 @@
     z-index: 0;
     overflow: hidden;
     transition: all 0.3s cubic-bezier(0.02, 0.01, 0.47, 1);
-
   }
 
   #basket-button:hover {
@@ -109,9 +107,7 @@
   }
 
   @keyframes shake {
-
-    0%,
-    100% {
+    0%, 100% {
       transform: rotate(0deg);
     }
 
@@ -188,7 +184,41 @@
   .button:hover {
     background: blue;
   }
+
+  .inputbox {
+    width: 350px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .inputbox input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    padding: 0 15px;
+    font-size: 14px;
+    color: #333;
+    border-radius: 20px;
+  }
+
+  .inputbox input::placeholder {
+    color: #aaa;
+  }
+
+  .inputbox i {
+    position: absolute;
+    right: 15px;
+    color: #1a237e;
+  }
 </style>
+
 <nav>
   <div>
     <ul class="breadcrumb">
@@ -196,11 +226,11 @@
     </ul>
   </div>
   <div class="nav-center">
-    <div class="InputContainer">
-      <form method="GET"  action="{% url 'shop:search_results' %}" style="display: flex; gap: 10px;">
-        <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}" required>
-        <button type="submit">Search</button>
+    <div class="inputbox">
+      <form method="GET" action="{% url 'shop:search_results' %}">
+        <input name="q" type="text" placeholder="Search" value="{{ request.GET.q }}">
       </form>
+      <i class="fa fa-search"></i>
     </div>
   </div>
 

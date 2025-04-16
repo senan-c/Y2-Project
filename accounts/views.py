@@ -28,7 +28,6 @@ def profile_detail(request, pk):
     email = str(request.user.email)
     order = Order.objects.filter(emailAddress=email)
 
-    # Render the profile page
     return render(request, 'registration/profile.html', {
         'profile': profile,
         'booking_details': booking_details,

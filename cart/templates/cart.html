@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
 {% block metadescription %}
-    This is the shopping cart page. Proceed to review your items and place the order.
+This is the shopping cart page. Proceed to review your items and place the order.
 {% endblock %}
 {% block title %}
-    Cart - Network Solutions
+Cart - Network Solutions
 {% endblock %}
 {% block content %}
 <style>
@@ -13,6 +13,7 @@
         background-color: #ffffff;
         border: 1px solid #d1d1d1;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 1rem;
     }
 
     .checkout .details {
@@ -56,18 +57,6 @@
         font-weight: 900;
     }
 
-    .price sup {
-        font-size: 13px;
-    }
-
-    .price sub {
-        width: fit-content;
-        position: absolute;
-        font-size: 11px;
-        color: #ffffff;
-        bottom: 5px;
-    }
-
     .my_custom_button {
         margin: 0;
         padding: 0.8em 1.5em;
@@ -93,11 +82,17 @@
         background-color: #f1f1f1;
         color: #2c3e50;
         text-align: left;
+        font-size: 1rem;
+        padding: 1rem;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
     }
 
     .my_custom_table td {
         padding: 15px;
         border-top: 1px solid #e1e1e1;
+        vertical-align: middle;
+        font-size: 0.95rem;
     }
 
     .my_custom_table tr:hover {
@@ -119,6 +114,10 @@
         max-width: 60px;
         max-height: 60px;
         object-fit: cover;
+        border: 1px solid #ccc;
+        padding: 3px;
+        background-color: #fff;
+        margin-right: 0.5rem;
     }
 
     .custom_a {
@@ -133,7 +132,6 @@
     }
 
     .checkout .card {
-        padding: 15px;
         border-radius: 10px;
         background-color: #ffffff;
     }
@@ -153,209 +151,216 @@
         background-color: #f1f1f1;
     }
 
+    .empty-cart-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 400px;
+        background: linear-gradient(to bottom, #ffffff, #e3f2fd);
+        border-radius: 12px;
+        border: 1px solid #d1d1d1;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        padding: 2rem;
+        margin: 3rem auto;
+        max-width: 700px;
+    }
+
+    .empty-cart-wrapper h1 {
+        color: #1e3a8a;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .empty-cart-wrapper p {
+        font-size: 1.1rem;
+        color: #4a5568;
+    }
+
+    .empty-cart-wrapper a {
+        color: #1e90ff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .empty-cart-wrapper a:hover {
+        text-decoration: underline;
+    }
+
+    .cart-section {
+        background: #f9fafe;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        margin-bottom: 3rem;
+    }
+
+    @media screen and (max-width: 768px) {
+        .checkout .details {
+            margin-left: 0;
+            grid-template-columns: 1fr;
+            padding: 10px;
+        }
+
+        .cart-section {
+            padding: 1rem;
+        }
+
+        .custom_image {
+            width: 45px;
+            height: 45px;
+        }
+
+        .checkout .title {
+            font-size: 1.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+        }
+
+        .my_custom_table td {
+            padding: 0.6rem;
+        }
+
+        .custom_icon {
+            font-size: 16px;
+        }
+    }
 </style>
 
 {% if not cable_cart_items and not router_cart_items and not booking_cart_items %}
-    <div>
-        <div class="text-center">
-            <br>
-            <h1 class="text-center my_title">
-                Your shopping cart is empty
-            </h1>
-            <br>
-            <p class="text-center">
-                Please click <a href="{% url 'shop:all_products' %}">here</a> to continue shopping.
-            </p>
-        </div>
-    </div>
+<div class="empty-cart-wrapper">
+    <h1>Your shopping cart is empty</h1>
+    <p>Please click <a href="{% url 'shop:all_products' %}">here</a> to continue shopping.</p>
+</div>
 {% else %}
-    <div>
-        <div class="text-center">
-            <br>
-            <h1 class="text-center my_title">
-                Your shopping cart
-            </h1>
-            <br>
-        </div>
+<div class="cart-section container">
+    <div class="text-center">
+        <br>
+        <h1 class="text-center my_title">Your shopping cart</h1>
+        <br>
     </div>
-    <div class="row mx-auto" style=" background: linear-gradient(to bottom, #ffffff, #1a237e);color: black; border: solid; padding: 1rem;">
-        <div class="col-12 col-sm-12 col-md-12 col-lg-6 text-center">
+    <div class="row">
+        <div class="col-12 col-lg-6 text-center">
             <table class="table my_custom_table">
-                <thead class="my_custom_thead">
-                    <tr>
-                        <th colspan="5">
-                            Your items
-                        </th>
-                    </tr>
+                <thead>
+                    <tr><th colspan="5">Your items</th></tr>
                 </thead>
                 <tbody>
                     {% for cart_item in cable_cart_items %}
-                        <tr>
-                            <td>
-                                <a href="{{ cart_item.product.get_absolute_url }}">
-                                    <img src="{{ cart_item.product.img.url }}" alt="" class="float-left rounded custom_image">
-                                </a>
-                            </td>
-                            <td class="text-left">
-                                {{ cart_item.product.name }}
-                                <br>
-                                Unit Price: €{{ cart_item.product.price }}
-                                <br>
-                                Qty: {{ cart_item.quantity }} x €{{ cart_item.product.price }}
-                            </td>
-                            <td>
-                                €{{ cart_item.sub_total }}
-                            </td>
+                    <tr>
+                        <td>
+                            <a href="{{ cart_item.product.get_absolute_url }}">
+                                <img src="{{ cart_item.product.img.url }}" alt="" class="rounded custom_image">
+                            </a>
+                        </td>
+                        <td class="text-left">
+                            {{ cart_item.product.name }}<br>
+                            Unit Price: €{{ cart_item.product.price }}<br>
+                            Qty: {{ cart_item.quantity }} x €{{ cart_item.product.price }}
+                        </td>
+                        <td>€{{ cart_item.sub_total }}</td>
+                        <td>
                             {% if cart_item.quantity < cart_item.product.stock %}
-                                <td>
-                                    <a href="{% url 'cart:add_cart_cable' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle custom_icon"></i></a>&nbsp;
-                                    <a href="{% url 'cart:cable_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
-                                    <a href="{% url 'cart:cable_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                </td>
-                            {% else %}
-                                <td>
-                                    &nbsp;<a href="{% url 'cart:cable_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
-                                    <a href="{% url 'cart:cable_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                </td>
-                                <td></td>
+                            <a href="{% url 'cart:add_cart_cable' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle custom_icon"></i></a>&nbsp;
                             {% endif %}
-                        </tr>
+                            <a href="{% url 'cart:cable_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
+                            <a href="{% url 'cart:cable_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                        </td>
+                    </tr>
                     {% endfor %}
 
                     {% for cart_item in router_cart_items %}
-                            <tr>
-                                <td>
-                                    <a href="{{ cart_item.product.get_absolute_url }}">
-                                        <img src="{{ cart_item.product.img.url }}" alt="" class="float-left rounded custom_image">
-                                    </a>
-                                </td>
-                                <td class="text-left">
-                                    {{ cart_item.product.name }}
-                                    <br>
-                                    Unit Price: €{{ cart_item.product.price }}
-                                    <br>
-                                    Qty: {{ cart_item.quantity }} x €{{ cart_item.product.price }}
-                                </td>
-                                <td>
-                                    €{{ cart_item.sub_total }}
-                                </td>
-                                {% if cart_item.quantity < cart_item.product.stock %}
-                                    <td>
-                                        <a href="{% url 'cart:add_cart_router' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                    </td>
-                                {% else %}
-                                    <td>
-                                        &nbsp;<a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
-                                        <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                    </td>
-                                    <td></td>
-                                {% endif %}
-                            </tr>
+                    <tr>
+                        <td>
+                            <a href="{{ cart_item.product.get_absolute_url }}">
+                                <img src="{{ cart_item.product.img.url }}" alt="" class="rounded custom_image">
+                            </a>
+                        </td>
+                        <td class="text-left">
+                            {{ cart_item.product.name }}<br>
+                            Unit Price: €{{ cart_item.product.price }}<br>
+                            Qty: {{ cart_item.quantity }} x €{{ cart_item.product.price }}
+                        </td>
+                        <td>€{{ cart_item.sub_total }}</td>
+                        <td>
+                            {% if cart_item.quantity < cart_item.product.stock %}
+                            <a href="{% url 'cart:add_cart_router' cart_item.product.id %}" class="custom_a"><i class="fas fa-plus-circle custom_icon"></i></a>&nbsp;
+                            {% endif %}
+                            <a href="{% url 'cart:router_cart_remove' cart_item.product.id %}" class="custom_a"><i class="fas fa-minus-circle custom_icon"></i></a>&nbsp;
+                            <a href="{% url 'cart:router_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                        </td>
+                    </tr>
                     {% endfor %}
+
                     {% for cart_item in booking_cart_items %}
-                            <tr>
-                                <td>
-                                    <a href="{{cart_item.product.get_absolute_url}}"><img src="{% static 'images/booking.png' %}" 
-                                     alt="" class="float-left rounded custom_image"></a>
-                                </td>
-                                <td class="text-left">
-                                    Name: {{cart_item.product.name}}
-                                    <br>
-                                    Location: {{cart_item.product.location}}
-                                    <br>
-                                    Booking Price: €{{cart_item.product.price}}
-                                    <br>
-                                    Date and Time: {{cart_item.product.booking_date}}, {{cart_item.product.booking_time}}
-                                </td>
-                                <td>
-                                    €{{cart_item.sub_total}}
-                                </td>
-                                    <td>
-                                        &nbsp;<a href="{% url 'cart:booking_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
-                                    </td>
-                                    <td></td>
-                            </tr>
-                        {% endfor %}
+                    <tr>
+                        <td>
+                            <a href="{{ cart_item.product.get_absolute_url }}"><img src="{% static 'images/booking.png' %}" alt="" class="rounded custom_image"></a>
+                        </td>
+                        <td class="text-left">
+                            Name: {{ cart_item.product.name }}<br>
+                            Location: {{ cart_item.product.location }}<br>
+                            Booking Price: €{{ cart_item.product.price }}<br>
+                            Date and Time: {{ cart_item.product.booking_date }}, {{ cart_item.product.booking_time }}
+                        </td>
+                        <td>€{{ cart_item.sub_total }}</td>
+                        <td>
+                            <a href="{% url 'cart:booking_full_remove' cart_item.product.id %}" class="custom_icon"><i class="fas fa-trash-alt custom_icon"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>
-        <div class="col-12 col-sm-12 col-md-12 col-lg-6 text-center">
+
+        <div class="col-12 col-lg-6 text-center">
             <div class="card checkout">
                 <label class="title">Checkout</label>
                 <p>Please review your shopping cart items before proceeding with the order payment.</p>
                 <div class="details">
                     {% if voucher %}
-                    <tr class="subtotal">
-                        <td>Total</td>
-                        <td colspan="4"></td>
-                        <td class="num">€{{ total|floatformat:"2" }}</td>
-                    </tr>
-                    <br>
-                    <tr>
-                        <td>
-                        "{{ voucher.code }}" voucher
-                        ({{ voucher.discount }}% off)
-                        </td>
-                        <td colspan="4"></td>
-                        <td class="num neg">
-                        - €{{ discount|floatformat:"2" }}
-                        </td>
-                    </tr>
-                    <br>
-                    <tr class="total">
-                        <td>Total</td>
-                        <td colspan="4"></td>
-                        <td class="num">
-                                €{{ new_total|floatformat:"2" }}
-                        </td>
-                    </tr>
+                    <span>Total:</span><span>€{{ total|floatformat:"2" }}</span>
+                    <span>Discount ({{ voucher.code }} - {{ voucher.discount }}%):</span><span>- €{{ discount|floatformat:"2" }}</span>
+                    <span><strong>New Total:</strong></span><span><strong>€{{ new_total|floatformat:"2" }}</strong></span>
                     {% else %}
-                            <tr class="total">
-                                <td>Total</td>
-                                <td colspan="4"></td>
-                                <td class="num">
-                                    €{{ total|floatformat:"2" }}
-                                </td>
-                            </tr>
-                        {% endif %}
+                    <span>Total:</span><span><strong>€{{ total|floatformat:"2" }}</strong></span>
+                    {% endif %}
                 </div>
                 <form method="POST" action="{% url 'vouchers:apply' %}">
+                    {% csrf_token %}
                     {{ voucher_apply_form }}
                     <input type="submit" value="Apply">
-                    {% csrf_token %}
                 </form>
                 {% if voucher %}
-                <tr>
-                    <td colspan="6">
-                        <form action="{% url 'vouchers:remove' %}" method="POST">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-danger">Remove Voucher</button>
-                        </form>
-                    </td>
-                </tr>
+                <form action="{% url 'vouchers:remove' %}" method="POST" style="margin-top: 10px;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Remove Voucher</button>
+                </form>
                 {% endif %}
                 <div class="checkout--footer">
-                    {% if voucher %}
-                        <label class="price"><strong>€{{ new_total|floatformat:"2" }}</strong></label>
-                        <form action="{% url 'cart:cart_detail' %}" method="POST">
-                            {% csrf_token %}
-                            <button class="btn btn-dark btn-block my_custom_button" type="submit">Pay with card</button>
-                        </form>
-                    {% else %}
-                        <label class="price"><strong>€{{ total|floatformat:"2" }}</strong></label>
-                        <form action="{% url 'cart:cart_detail' %}" method="POST">
-                            {% csrf_token %}
-                            <button class="btn btn-dark btn-block my_custom_button" type="submit">Pay with card</button>
-                        </form>
-                    {% endif %}
-                    {% if error %}
-                    <p style="color: red;">Error: {{ error }}</p>
-                    {% endif %}
+                    <label class="price">
+                        <strong>
+                            €{% if voucher %}
+                                {{ new_total|floatformat:'2' }}
+                            {% else %}
+                                {{ total|floatformat:'2' }}
+                            {% endif %}
+                        </strong>
+                    </label>
+                    <form action="{% url 'cart:cart_detail' %}" method="POST">
+                        {% csrf_token %}
+                        <button class="btn btn-dark btn-block my_custom_button" type="submit">Pay with card</button>
+                    </form>
                 </div>
+                {% if error %}
+                <p style="color: red;">Error: {{ error }}</p>
+                {% endif %}
             </div>
         </div>
     </div>
+</div>
 {% endif %}
 {% endblock %}

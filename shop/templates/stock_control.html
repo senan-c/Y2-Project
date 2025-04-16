@@ -1,13 +1,57 @@
 {% extends 'base.html' %}
 {% load static %}
+
 {% block title %}
     Stock Control
 {% endblock title %}
+
 {% block content %}
+<style>
+    .stock-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        background-color: #f8f9fa; /* Light white-gray background */
+        color: #000;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .stock-table th, .stock-table td {
+        border: 1px solid #dee2e6;
+        padding: 12px 16px;
+        text-align: left;
+    }
+
+    .stock-table th {
+        background-color: #007BFF; /* Bootstrap blue */
+        color: white;
+        font-weight: bold;
+    }
+
+    .stock-table td a {
+        color: #007BFF;
+        text-decoration: none;
+    }
+
+    .stock-table td a:hover {
+        text-decoration: underline;
+    }
+
+    h1, h3 {
+        color: white;
+        margin-top: 20px;
+    }
+
+    .container {
+        padding-top: 30px;
+    }
+</style>
+
 <div class="container">
-    <h1 style="color: white;">Stock Control</h1>
+    <h1>Stock Control</h1>
+    
     <div>
-        <h3 style="color: white;">Cables</h3>
+        <h3>Cables</h3>
         <table class="stock-table">
             <tr>
                 <th>Name</th>
@@ -25,8 +69,8 @@
             </tr>
             {% endfor %}
         </table>
-        <br>
-        <h3 style="color: white;">Routers</h3>
+
+        <h3>Routers</h3>
         <table class="stock-table">
             <tr>
                 <th>Name</th>
