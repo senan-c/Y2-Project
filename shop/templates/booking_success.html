@@ -4,7 +4,7 @@
 {% block content %}
     <div class="container rounded" style="background-color: white;">
         <h1>Good news {{booking.name}}, your booking has been placed!</h1>
-        <p>Your booking is on {{booking.booking_date}}</p>
+        <p>Your booking is on {{booking.booking_date}}, {{booking.booking_time}}</p>
         <a href="{% url 'cart:add_cart_booking' booking.id %}" class="btn btn-dark">Add to Cart</a>
     </div>
 {% endblock content %}

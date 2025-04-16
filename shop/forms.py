@@ -6,19 +6,10 @@ from bootstrap_datepicker_plus.widgets import TimePickerInput
 class BookingForm(forms.ModelForm):
     class Meta:
         model = Booking
-        fields = ['name', 'booking_date', 'booking_time', 'location', 'eircode', 'phone_number']
+        fields = ['name', 'booking_date', 'booking_time', 'location', 'eircode', 'phone_number', 'price']
         widgets = {
-            'booking_date': forms.DateInput(attrs={
-                'type': 'date',
-                'class': 'form-control',
-                'min': date.today().isoformat()
-            }),
-            'booking_time': TimePickerInput(
-                options={
-                    "stepping": 15, 
-                    "format": "HH:mm", 
-                }
-            ),
+            'booking_date': forms.DateInput(attrs={'type': 'date'}),
+            'booking_time': forms.TimeInput(attrs={'type': 'time'}),
         }
 
     def clean_booking_time(self):

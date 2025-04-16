@@ -125,15 +125,16 @@ def new_booking(request):
     if request.method == 'POST':
         form = BookingForm(request.POST)
         if form.is_valid():
-            form.cleaned_data['profile'] = request.user.profile
-            data = form.save()
-            booking = Booking.objects.get(name = data.name)
-        
-            return render(request, 'booking_success.html', {'booking':booking})
+            booking = form.save(commit=False)
+            booking.profile = request.user.profile
+            booking.save()
+            print(f"Booking time saved: {booking.booking_time}")
+            
+            return render(request, 'booking_success.html', {'booking': booking})
     else:
         form = BookingForm()
 
-    return render(request, 'products/booking.html', {'form':form})
+    return render(request, 'products/booking.html', {'form': form})
 
 def edit_cable(request, cable_id):
     cable = CableProduct.objects.get(id=cable_id)

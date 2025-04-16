@@ -2,6 +2,7 @@ from django.db import models
 from django.urls import reverse
 import uuid
 from django.conf import settings
+from django.core.exceptions import ValidationError
 
 class Category(models.Model):
     id = models.UUIDField(
@@ -60,7 +61,7 @@ class Booking(models.Model):
     )
 
     name = models.CharField(max_length=100)
-    booking_date = models.DateTimeField(null=True, blank=True)
+    booking_date = models.DateField(null=True, blank=True)
     booking_time = models.TimeField(null=True, blank=True)
     location = models.CharField(max_length=100)
     eircode = models.CharField(max_length=10)
@@ -76,6 +77,19 @@ class Booking(models.Model):
 
     def __str__(self):
         return self.name
+    
+    def clean(self):
+        if self.booking_date and self.booking_time:
+            conflicting_bookings = Booking.objects.filter(
+                booking_date=self.booking_date,
+                booking_time=self.booking_time,
+            ).exclude(id=self.id)
+            if conflicting_bookings.exists():
+                raise ValidationError("This booking conflicts with an existing booking at the same time.")
+            
+    def save(self, *args, **kwargs):
+        self.clean()
+        super().save(*args, **kwargs)
     
 class RouterProduct(models.Model):
     id = models.UUIDField(
