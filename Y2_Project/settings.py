@@ -130,8 +130,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [str(BASE_DIR.joinpath('static'))]
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = str(BASE_DIR.joinpath('staticfiles'))
 STATICFILES_FINDERS = [
     "django.contrib.staticfiles.finders.FileSystemFinder",
@@ -146,7 +146,7 @@ MEDIA_ROOT = str(BASE_DIR.joinpath('media'))
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-AUTH_USER_MODEL = "accounts.CustomUser"
+AUTH_USER_MODEL = 'accounts.CustomUser'
 
 STRIPE_SECRET_KEY = 'sk_test_51QP1CJL6Awhp8qEoJhTE4wCKAFDN6EclEBYIgLJcTL2CGIM16ShXO5znf2CosplBGfmPlaANtXZq9Y2Z3XorunGe00EeqZ2oO6'
 STRIPE_PUBLISHABLE_KEY = 'pk_test_51QP1CJL6Awhp8qEo46r6cfik1PuLQscxnIbeUE2539OmXbVDY5nAghegxw5yPceFfRJOdFnl8ne1LNG8Uzlmfeyg00qHCDxoLt'

@@ -11,6 +11,7 @@ from shop.models import Booking, CableProduct, RouterProduct
 from order.models import Order, OrderItem
 from network_speed.models import SpeedTestResult
 from django.http import HttpResponseForbidden
+from django.contrib import messages
 
 @login_required
 def profile_detail(request, pk):
@@ -131,16 +132,24 @@ def remove_wishlist_router(request, product_id):
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm
-    success_url = reverse_lazy('login')
-    template_name = 'registration/signup.html'
     success_url = reverse_lazy('shop:home')
+    template_name = 'registration/signup.html'
 
     def form_valid(self, form):
+        print("Form is valid")
         response = super().form_valid(form)
+        print(f"User created: {self.object}")
 
         customer_group, created = Group.objects.get_or_create(name='Customer')
         self.object.groups.add(customer_group)
 
         login(self.request, self.object)
+
+        messages.success(self.request, "Account created successfully!")
         return response
+
+    def form_invalid(self, form):
+        print("Form is invalid") # Debugging
+        print(form.errors) # Debugging
+        return super().form_invalid(form)
 

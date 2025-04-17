@@ -1,4 +1,5 @@
 from django.urls import path, include
+from django.contrib.auth import views as auth_views
 from . import views
 from .views import SearchResultsListView, AboutUsPageView
 
@@ -25,4 +26,5 @@ urlpatterns = [
     path('about_us/', AboutUsPageView.as_view(), name="about_us"),
     path('bookings/', views.bookingCheck.as_view(), name='bookings'),
     path('stock_control/', views.AllStock.as_view(), name='stock_control'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]

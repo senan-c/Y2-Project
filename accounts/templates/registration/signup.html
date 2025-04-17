@@ -40,8 +40,16 @@ h1 {
 <div class="container">
     <h1 class="text-center mt-4" style="color: white;">Sign Up</h1>
 
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
     <div class="form-container mx-auto p-4 rounded shadow">
-        <form method="POST">
+        <form method="POST" action="{% url 'accounts:signup' %}">
             {% csrf_token %}
             <div class="form-group">
                 {{ form.as_p }}
