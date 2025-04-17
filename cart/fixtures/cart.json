@@ -1,0 +1,216 @@
+[
+    {
+        "model": "cart.cart",
+        "pk": 1,
+        "fields": {
+            "cart_id": "q9iu2wluzuzu25u312o92r9c1sqjlz47",
+            "date_added": "2025-03-12"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 2,
+        "fields": {
+            "cart_id": "msodplwvojeiy9zcu2ninf1pbve6dxgj",
+            "date_added": "2025-03-12"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 4,
+        "fields": {
+            "cart_id": "gx22fpxhl7d4491wa3dvq187bsk2dor7",
+            "date_added": "2025-03-17"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 5,
+        "fields": {
+            "cart_id": "5tu2tosulrjmmfup7uhhnwjo0enjrw6n",
+            "date_added": "2025-03-20"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 6,
+        "fields": {
+            "cart_id": "kgnh298ceqksmxys7aqpioi07o1pqynq",
+            "date_added": "2025-03-24"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 7,
+        "fields": {
+            "cart_id": "jiloxi9yoet43gtqkgvwgccuo9bu8m1h",
+            "date_added": "2025-03-25"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 8,
+        "fields": {
+            "cart_id": "6h2l3u1y70k6qzwbr803xp4v36ga3plg",
+            "date_added": "2025-03-25"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 9,
+        "fields": {
+            "cart_id": "23gk7rgmem5p2fppejauga7gv1lbmk7w",
+            "date_added": "2025-03-25"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 12,
+        "fields": {
+            "cart_id": "b141383w540xg3p2uom39isjwuutz3hr",
+            "date_added": "2025-03-28"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 16,
+        "fields": {
+            "cart_id": "ah3zhrxy80qo1w737vecicilse4z670n",
+            "date_added": "2025-04-05"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 18,
+        "fields": {
+            "cart_id": "cxsl71ic5467q4lrq0oq0dfr4gvq0qgs",
+            "date_added": "2025-04-06"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 19,
+        "fields": {
+            "cart_id": "22z0ugmufxojudwygja3ib22hse3xh3m",
+            "date_added": "2025-04-06"
+        }
+    },
+    {
+        "model": "cart.cart",
+        "pk": 30,
+        "fields": {
+            "cart_id": "m0y29lb62v3pt30kwauzuie89wlzt7n4",
+            "date_added": "2025-04-08"
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 18,
+        "fields": {
+            "product": "9c5857fa-281d-435f-b970-789959afdc7f",
+            "cart": 4,
+            "quantity": 1,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 21,
+        "fields": {
+            "product": "0396deb6-f03e-46f0-b6d2-a1f7be46fcd4",
+            "cart": 5,
+            "quantity": 1,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 22,
+        "fields": {
+            "product": "9c5857fa-281d-435f-b970-789959afdc7f",
+            "cart": 5,
+            "quantity": 1,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 23,
+        "fields": {
+            "product": "0396deb6-f03e-46f0-b6d2-a1f7be46fcd4",
+            "cart": 6,
+            "quantity": 1,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 26,
+        "fields": {
+            "product": "9c5857fa-281d-435f-b970-789959afdc7f",
+            "cart": 7,
+            "quantity": 3,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 27,
+        "fields": {
+            "product": "0396deb6-f03e-46f0-b6d2-a1f7be46fcd4",
+            "cart": 8,
+            "quantity": 1,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 28,
+        "fields": {
+            "product": "9c5857fa-281d-435f-b970-789959afdc7f",
+            "cart": 9,
+            "quantity": 10,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 29,
+        "fields": {
+            "product": "c631c2e9-b90d-49d4-adc2-0e22b28635de",
+            "cart": 9,
+            "quantity": 1,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 30,
+        "fields": {
+            "product": "6ed02afa-fe57-422c-9c36-7432cd6c6377",
+            "cart": 9,
+            "quantity": 1,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.cablecartitem",
+        "pk": 35,
+        "fields": {
+            "product": "0396deb6-f03e-46f0-b6d2-a1f7be46fcd4",
+            "cart": 12,
+            "quantity": 6,
+            "active": true
+        }
+    },
+    {
+        "model": "cart.bookingcartitem",
+        "pk": 30,
+        "fields": {
+            "product": "6f639ebf-c1a7-466b-af22-f595c32b014c",
+            "cart": 30,
+            "quantity": 1,
+            "active": true
+        }
+    }
+]

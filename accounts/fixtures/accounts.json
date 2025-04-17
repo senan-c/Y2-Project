@@ -1,0 +1,125 @@
+[
+    {
+        "model": "accounts.customuser",
+        "pk": 1,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$MwN6PlPu8rLhVkXNyQxXYb$baC7YVHSJpINhPB/LYgsK/LHLoWykRdnkJpLG5EvDTA=",
+            "last_login": "2025-04-15T17:33:46.876Z",
+            "is_superuser": true,
+            "username": "Senan",
+            "first_name": "Senan",
+            "last_name": "Carr",
+            "email": "senan@gmail.com",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-02-22T22:45:43Z",
+            "date_of_birth": "2004-05-21",
+            "groups": [
+                1
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 2,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$WC8eR2fXYWyw0JqKirOQ45$ZdJlDUqq3uiRBuV2V+wU1GPRGsO4efcT1992L5/sLso=",
+            "last_login": "2025-03-26T11:33:05Z",
+            "is_superuser": true,
+            "username": "Josh",
+            "first_name": "Josh",
+            "last_name": "Aregbesola",
+            "email": "X00207369@mytudublin.ie",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-02-24T18:14:46Z",
+            "date_of_birth": "2005-07-20",
+            "groups": [
+                1
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 3,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$bej5qbu5XP0RE4YrLGvlj9$qHYtoWUaAYZgklMBm6bjSZkjOJQA4AVSACJvsdGtroM=",
+            "last_login": "2025-04-17T16:57:20.891Z",
+            "is_superuser": true,
+            "username": "david",
+            "first_name": "David",
+            "last_name": "Joyce",
+            "email": "david@gmail.com",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-02-26T20:35:00Z",
+            "date_of_birth": "1994-09-19",
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 5,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$a2PEyuvzPHIL432v4rjJB5$ETVSrnSlkzakaNSbfF9hsZxtusuh78E5wh37OAzTC2k=",
+            "last_login": "2025-04-06T08:36:13.391Z",
+            "is_superuser": true,
+            "username": "shakes94",
+            "first_name": "",
+            "last_name": "",
+            "email": "davidjoyce30@gmail.com",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-04-06T08:35:38.663Z",
+            "date_of_birth": null,
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 2,
+        "fields": {
+            "img": "profiles/senan_pfp.png",
+            "user": 1,
+            "cable_wishlist": [
+                "0396deb6-f03e-46f0-b6d2-a1f7be46fcd4",
+                "9c5857fa-281d-435f-b970-789959afdc7f",
+                "f34d8e4f-ec47-44d6-8ba4-5d6299aa0e16",
+                "c631c2e9-b90d-49d4-adc2-0e22b28635de"
+            ],
+            "router_wishlist": [
+                "8267f9e9-8df7-47cf-8cbb-3b2b9ae3f0e0",
+                "8b93bdfd-63be-43fe-a41f-22165f56df67",
+                "de309a58-f2d0-4aec-b783-d8421e55920a"
+            ]
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 3,
+        "fields": {
+            "img": "profiles/IMG_8149.jpeg",
+            "user": 2,
+            "cable_wishlist": [],
+            "router_wishlist": [
+                "78d13bb6-3284-4e06-9a77-ff0f246a964f"
+            ]
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 4,
+        "fields": {
+            "img": "profiles/default_avatar.png",
+            "user": 3,
+            "cable_wishlist": [
+                "0396deb6-f03e-46f0-b6d2-a1f7be46fcd4"
+            ],
+            "router_wishlist": []
+        }
+    }
+]

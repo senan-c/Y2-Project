@@ -1,0 +1,93 @@
+[
+    {
+        "model": "network_speed.speedtestresult",
+        "pk": 1,
+        "fields": {
+            "user": 3,
+            "download_speed": 68.85,
+            "upload_speed": 48.63,
+            "ping": 36.6,
+            "server_name": "speedtest.absolutevalidation.com:8080",
+            "server_country": "United Kingdom",
+            "timestamp": "2025-04-12T15:48:48.830Z"
+        }
+    },
+    {
+        "model": "network_speed.speedtestresult",
+        "pk": 2,
+        "fields": {
+            "user": 3,
+            "download_speed": 63.75,
+            "upload_speed": 46.57,
+            "ping": 35.34,
+            "server_name": "",
+            "server_country": "",
+            "timestamp": "2025-04-12T16:19:19.599Z"
+        }
+    },
+    {
+        "model": "network_speed.speedtestresult",
+        "pk": 3,
+        "fields": {
+            "user": 3,
+            "download_speed": 59.13,
+            "upload_speed": 34.17,
+            "ping": 35.56,
+            "server_name": "",
+            "server_country": "",
+            "timestamp": "2025-04-16T08:25:08.441Z"
+        }
+    },
+    {
+        "model": "network_speed.speedtestresult",
+        "pk": 4,
+        "fields": {
+            "user": 1,
+            "download_speed": 249.18,
+            "upload_speed": 146.41,
+            "ping": 5.73,
+            "server_name": "",
+            "server_country": "",
+            "timestamp": "2025-04-16T19:09:23.816Z"
+        }
+    },
+    {
+        "model": "network_speed.speedtestresult",
+        "pk": 5,
+        "fields": {
+            "user": 1,
+            "download_speed": 223.41,
+            "upload_speed": 179.35,
+            "ping": 8.83,
+            "server_name": "",
+            "server_country": "",
+            "timestamp": "2025-04-16T19:10:31.886Z"
+        }
+    },
+    {
+        "model": "network_speed.speedtestresult",
+        "pk": 6,
+        "fields": {
+            "user": 1,
+            "download_speed": 248.2,
+            "upload_speed": 130.57,
+            "ping": 9.07,
+            "server_name": "",
+            "server_country": "",
+            "timestamp": "2025-04-16T19:11:04.929Z"
+        }
+    },
+    {
+        "model": "network_speed.speedtestresult",
+        "pk": 7,
+        "fields": {
+            "user": 2,
+            "download_speed": 0.79,
+            "upload_speed": 0.0,
+            "ping": 13.97,
+            "server_name": "",
+            "server_country": "",
+            "timestamp": "2025-04-16T20:16:39.845Z"
+        }
+    }
+]

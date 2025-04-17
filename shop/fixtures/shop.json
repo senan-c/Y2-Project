@@ -1,0 +1,502 @@
+[
+    {
+        "model": "shop.category",
+        "pk": "08aa02e5-059c-474e-b462-ecffe212b0fe",
+        "fields": {
+            "name": "Fibre Optic Cables",
+            "description": "",
+            "img": ""
+        }
+    },
+    {
+        "model": "shop.category",
+        "pk": "4674005c-8f13-4bf4-aca1-8646cfc9fd02",
+        "fields": {
+            "name": "Fibre Optic Patch Leads",
+            "description": "",
+            "img": ""
+        }
+    },
+    {
+        "model": "shop.category",
+        "pk": "52b90cdb-d979-428f-a601-b10f11b4a2ef",
+        "fields": {
+            "name": "Cat 6",
+            "description": "",
+            "img": ""
+        }
+    },
+    {
+        "model": "shop.category",
+        "pk": "756303ff-3c97-4010-ac1b-c4be7963842a",
+        "fields": {
+            "name": "Cat 5",
+            "description": "",
+            "img": ""
+        }
+    },
+    {
+        "model": "shop.category",
+        "pk": "c841a3fe-025b-451a-a5ce-1003e5ddefbd",
+        "fields": {
+            "name": "Cat 5e",
+            "description": "",
+            "img": ""
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "0396deb6-f03e-46f0-b6d2-a1f7be46fcd4",
+        "fields": {
+            "name": "Cat 5e Grey 4-Pair 8-Core Unshielded Ethernet Cable 50m Drum",
+            "price": "29.25",
+            "category": "c841a3fe-025b-451a-a5ce-1003e5ddefbd",
+            "max_speed": 1,
+            "max_bandwidth": 100,
+            "shielding": "No",
+            "official_standard": true,
+            "img": "media/cables/084118cat_5_white-500x500.jpg",
+            "stock": 20
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "162197ad-6bf6-45d1-8891-ee9df156bbc8",
+        "fields": {
+            "name": "Cat6 UTP PVC Solid Core 100m",
+            "price": "69.71",
+            "category": "52b90cdb-d979-428f-a601-b10f11b4a2ef",
+            "max_speed": 1000,
+            "max_bandwidth": 250,
+            "shielding": "No",
+            "official_standard": true,
+            "img": "media/cables/ccs-cat6-utp-cable.jpg",
+            "stock": 7
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "6ed02afa-fe57-422c-9c36-7432cd6c6377",
+        "fields": {
+            "name": "Premium CAT 5 10m Ethernet Cable",
+            "price": "5.95",
+            "category": "756303ff-3c97-4010-ac1b-c4be7963842a",
+            "max_speed": 100,
+            "max_bandwidth": 100,
+            "shielding": "No",
+            "official_standard": true,
+            "img": "media/cables/10mcat5cable_720x.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "8e328623-ad2e-46db-8391-1d713ff96872",
+        "fields": {
+            "name": "Premium CAT5 50m Ethernet Cable Roll",
+            "price": "11.95",
+            "category": "756303ff-3c97-4010-ac1b-c4be7963842a",
+            "max_speed": 100,
+            "max_bandwidth": 100,
+            "shielding": "No",
+            "official_standard": true,
+            "img": "media/cables/50mcat5ethernetcableroll_2_360x_a3Tu9R4.jpg",
+            "stock": 7
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "955240c5-357d-4d88-b2e5-9724d68a57f6",
+        "fields": {
+            "name": "MTP - MTP Pre-terminated Trunk Cable - 12 Core",
+            "price": "110.70",
+            "category": "08aa02e5-059c-474e-b462-ecffe212b0fe",
+            "max_speed": 100,
+            "max_bandwidth": 2000,
+            "shielding": "None",
+            "official_standard": true,
+            "img": "cables/mtp-mtp-pre-terminated-trunk-cables.jpg",
+            "stock": 20
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "9c5857fa-281d-435f-b970-789959afdc7f",
+        "fields": {
+            "name": "Cat 5e Purple LSZH 4-Pair 8-Core Unshielded Ethernet Cable 305m Box",
+            "price": "125.15",
+            "category": "c841a3fe-025b-451a-a5ce-1003e5ddefbd",
+            "max_speed": 1,
+            "max_bandwidth": 100,
+            "shielding": "No",
+            "official_standard": true,
+            "img": "media/cables/cat5e-305-p.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "9e78938f-221c-43e0-a68f-4ae4883d7255",
+        "fields": {
+            "name": "ST - ST Multimode Duplex Fibre Patch Leads 10m",
+            "price": "13.87",
+            "category": "4674005c-8f13-4bf4-aca1-8646cfc9fd02",
+            "max_speed": 10,
+            "max_bandwidth": 200,
+            "shielding": "None",
+            "official_standard": true,
+            "img": "cables/st-st-multimode-duplex-fibre-patch-leads.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "aa4d3633-a9df-497b-9045-708b406ad5b0",
+        "fields": {
+            "name": "Cat6 UTP LSOH Solid Core Cable 305m (Box)",
+            "price": "167.73",
+            "category": "52b90cdb-d979-428f-a601-b10f11b4a2ef",
+            "max_speed": 1000,
+            "max_bandwidth": 250,
+            "shielding": "No",
+            "official_standard": true,
+            "img": "media/cables/ccs-cat6-utp-cable_1.jpg",
+            "stock": 8
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "c631c2e9-b90d-49d4-adc2-0e22b28635de",
+        "fields": {
+            "name": "Cat6 U/UTP LSZH B2ca Solid Cable 305m",
+            "price": "239.44",
+            "category": "52b90cdb-d979-428f-a601-b10f11b4a2ef",
+            "max_speed": 1,
+            "max_bandwidth": 250,
+            "shielding": "No",
+            "official_standard": false,
+            "img": "media/cables/cat6-uutp-lszh-b2ca-solid-cable.jpg",
+            "stock": 7
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "e2cd8417-8ed0-4ebb-a579-2202d11a8380",
+        "fields": {
+            "name": "Custom E2000 Fibre Patch Lead 100m",
+            "price": "57.81",
+            "category": "4674005c-8f13-4bf4-aca1-8646cfc9fd02",
+            "max_speed": 100,
+            "max_bandwidth": 200,
+            "shielding": "None",
+            "official_standard": true,
+            "img": "cables/custom-e2000-fibre-patch-leads.jpg",
+            "stock": 3
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "ea6243bd-32bf-4486-9705-124cf242173d",
+        "fields": {
+            "name": "ST - ST Singlemode (9/125) Duplex Fibre Patch Lead",
+            "price": "6.11",
+            "category": "4674005c-8f13-4bf4-aca1-8646cfc9fd02",
+            "max_speed": 400,
+            "max_bandwidth": 2000,
+            "shielding": "None",
+            "official_standard": true,
+            "img": "cables/st-st-singlemode-9125-duplex-fibre-patch-lead.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "f34d8e4f-ec47-44d6-8ba4-5d6299aa0e16",
+        "fields": {
+            "name": "Cat 5e Shielded FTP Cable - 305m",
+            "price": "201.95",
+            "category": "c841a3fe-025b-451a-a5ce-1003e5ddefbd",
+            "max_speed": 1,
+            "max_bandwidth": 100,
+            "shielding": "Yes",
+            "official_standard": true,
+            "img": "media/cables/ccs-cat5e-shielded-cable.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.cableproduct",
+        "pk": "f89d9b49-c702-4020-ba36-0ab0df56c8bf",
+        "fields": {
+            "name": "Premium CAT 5 100m Ethernet Cable Roll",
+            "price": "19.95",
+            "category": "756303ff-3c97-4010-ac1b-c4be7963842a",
+            "max_speed": 100,
+            "max_bandwidth": 100,
+            "shielding": "No",
+            "official_standard": true,
+            "img": "media/cables/50mcat5ethernetcableroll_2_360x_XswpOku.jpg",
+            "stock": 8
+        }
+    },
+    {
+        "model": "shop.booking",
+        "pk": "6f639ebf-c1a7-466b-af22-f595c32b014c",
+        "fields": {
+            "name": "David",
+            "booking_date": "2025-05-02",
+            "booking_time": "14:59:00",
+            "location": "Dublin",
+            "eircode": "D22FC00",
+            "phone_number": "0852224444",
+            "price": "100.00",
+            "status": "Unpaid"
+        }
+    },
+    {
+        "model": "shop.booking",
+        "pk": "81a4b334-2ac4-40b1-a12e-d4ff61683e31",
+        "fields": {
+            "name": "David",
+            "booking_date": "2025-05-02",
+            "booking_time": "09:00:00",
+            "location": "Dublin",
+            "eircode": "D22FC00",
+            "phone_number": "0852227777",
+            "price": "100.00",
+            "status": "Unpaid"
+        }
+    },
+    {
+        "model": "shop.booking",
+        "pk": "b6ad768b-a8c7-48e1-a488-96f9fd8c718f",
+        "fields": {
+            "name": "Josh Aregbesola",
+            "booking_date": "2025-04-27",
+            "booking_time": "17:12:00",
+            "location": "Greater Dublin",
+            "eircode": "W12 A82E",
+            "phone_number": "0896035946",
+            "price": "50.00",
+            "status": "Paid"
+        }
+    },
+    {
+        "model": "shop.booking",
+        "pk": "f6142d68-4695-435c-895d-42d2637c12d9",
+        "fields": {
+            "name": "Senan",
+            "booking_date": "2025-05-02",
+            "booking_time": "15:00:00",
+            "location": "Dublin",
+            "eircode": "D22FC00",
+            "phone_number": "0852226666",
+            "price": "100.00",
+            "status": "Unpaid"
+        }
+    },
+    {
+        "model": "shop.routerproduct",
+        "pk": "78d13bb6-3284-4e06-9a77-ff0f246a964f",
+        "fields": {
+            "name": "Teltonika RUTM52 Dual 5G Router",
+            "price": "1230.00",
+            "connectivity_type": "5G",
+            "num_of_ports": 5,
+            "transfer_rate": "867 Mbit/s",
+            "frequency_band": "Supports 5G Sub-6 GHz SA/NSA bands including n1 (2100 MHz), n3 (1800 MHz) and more!",
+            "lan_port_bandwidth": 1000,
+            "max_upstream_rate": "Supports 5G upload speeds up to 900 Mbps with 4x4 MIMO",
+            "security_protocol": "WPA2-Enterprise, WPA3-SAE, WPA3-EAP, Opportunistic Wireless Encryption (OWE)",
+            "frequency": 2500,
+            "operate_system": "Teltonika�s RutOS, which is based on OpenWrt",
+            "antenna_type": "Comes with detachable antennas, including eight magnetic mount 5G mobile antennas",
+            "cable_recommendation": "aa4d3633-a9df-497b-9045-708b406ad5b0",
+            "img": "routers/Teltonika_1.jpg",
+            "stock": 9
+        }
+    },
+    {
+        "model": "shop.routerproduct",
+        "pk": "8267f9e9-8df7-47cf-8cbb-3b2b9ae3f0e0",
+        "fields": {
+            "name": "ASUS RT-AX52 (AX1800) Dual Band WiFi 6 Extendable Router",
+            "price": "56.00",
+            "connectivity_type": "Wi-Fi",
+            "num_of_ports": 3,
+            "transfer_rate": "1800 Mbps",
+            "frequency_band": "5 Ghz",
+            "lan_port_bandwidth": 1,
+            "max_upstream_rate": "1201 Mbps",
+            "security_protocol": "WPA3-Personal, WPA2-Personal, WPA-Personal, WPA-Enterprise, WPA2-Enterprise, WPS (Wi-Fi Protected Setup)",
+            "frequency": 5,
+            "operate_system": "ASUSWRT firmware",
+            "antenna_type": "4 fixed external antennas",
+            "cable_recommendation": "162197ad-6bf6-45d1-8891-ee9df156bbc8",
+            "img": "media/routers/71RiKv606ML._AC_SL1500_.jpg",
+            "stock": 9
+        }
+    },
+    {
+        "model": "shop.routerproduct",
+        "pk": "8b93bdfd-63be-43fe-a41f-22165f56df67",
+        "fields": {
+            "name": "Check Point CPAP-SG4400-NGFW Router",
+            "price": "1525.06",
+            "connectivity_type": "Wired",
+            "num_of_ports": 8,
+            "transfer_rate": "Firewall Throughput: Up to 5 Gbps",
+            "frequency_band": "N/A",
+            "lan_port_bandwidth": 100,
+            "max_upstream_rate": "Specific upstream rates are not provided; however, the appliance supports a firewall throughput of up to 5 Gbps and VPN throughput of up to 1.2 Gbps.",
+            "security_protocol": "Supports various security features, including Access Control, Intrusion Prevention System (IPS), IPsec Virtual Private Network (VPN)",
+            "frequency": 5,
+            "operate_system": "Check Point�s proprietary operating system",
+            "antenna_type": "N/A",
+            "cable_recommendation": "9c5857fa-281d-435f-b970-789959afdc7f",
+            "img": "routers/CPAP_1.png",
+            "stock": 9
+        }
+    },
+    {
+        "model": "shop.routerproduct",
+        "pk": "9702450e-f12e-4994-9924-d74d670d4a88",
+        "fields": {
+            "name": "Starlink Mini Satellite Antenna & WiFi Router Kit � Dual-band",
+            "price": "279.00",
+            "connectivity_type": "Satellite",
+            "num_of_ports": 1,
+            "transfer_rate": "100",
+            "frequency_band": "Duel-band",
+            "lan_port_bandwidth": 100,
+            "max_upstream_rate": "-",
+            "security_protocol": "WPA2 Encryption",
+            "frequency": 5,
+            "operate_system": "Managed via the Starlink App (iOS & Android)",
+            "antenna_type": "Electronic Phased Array",
+            "cable_recommendation": "162197ad-6bf6-45d1-8891-ee9df156bbc8",
+            "img": "routers/starlink.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.routerproduct",
+        "pk": "c0a4bc2f-3e1d-46e8-a57b-ed9574012cf7",
+        "fields": {
+            "name": "TP-Link Archer NX200 5G AX1800 Wireless Dual-Band Gigabit Router",
+            "price": "269.99",
+            "connectivity_type": "5G",
+            "num_of_ports": 3,
+            "transfer_rate": "4.67",
+            "frequency_band": "Dual-band",
+            "lan_port_bandwidth": 1000,
+            "max_upstream_rate": "Dependent on network conditions and ISP",
+            "security_protocol": "WPA, WPA2, WPA3",
+            "frequency": 5,
+            "operate_system": "Managed via TP-Link Tether app (iOS & Android)",
+            "antenna_type": "2 � External 5G antennas (SMA-F connectors)",
+            "cable_recommendation": "6ed02afa-fe57-422c-9c36-7432cd6c6377",
+            "img": "routers/tplinkwifi.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.routerproduct",
+        "pk": "d1453818-8458-4efe-aec8-85dc79c0dfbf",
+        "fields": {
+            "name": "TP-Link Archer AXE75 AXE5400Mbps WiFi 6E Router Tri-Band",
+            "price": "113.00",
+            "connectivity_type": "Wi-Fi",
+            "num_of_ports": 6,
+            "transfer_rate": "5400 megabits per second",
+            "frequency_band": "802 11 AX",
+            "lan_port_bandwidth": 5,
+            "max_upstream_rate": "5400 megabits per second",
+            "security_protocol": "WPA2 or higher",
+            "frequency": 6,
+            "operate_system": "Custom Router OS",
+            "antenna_type": "Fixed",
+            "cable_recommendation": "162197ad-6bf6-45d1-8891-ee9df156bbc8",
+            "img": "media/routers/71TSMjRQFKL._AC_SL1500_.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.routerproduct",
+        "pk": "de309a58-f2d0-4aec-b783-d8421e55920a",
+        "fields": {
+            "name": "TP-Link Archer MR500 AC1200 4G+ Cat6 WiFi 4G Router",
+            "price": "102.00",
+            "connectivity_type": "4G LTE",
+            "num_of_ports": 3,
+            "transfer_rate": "1200 Mbps",
+            "frequency_band": "Dual-band (2.4 GHz & 5 GHz",
+            "lan_port_bandwidth": 1,
+            "max_upstream_rate": "50 Mbps",
+            "security_protocol": "WPA3, WPA2, WPA, SPI Firewall, DoS Protection",
+            "frequency": 5,
+            "operate_system": "TP-Link's custom firmware (web-based and app control)",
+            "antenna_type": "2x External LTE antennas, 2x Internal WiFi antennas",
+            "cable_recommendation": "162197ad-6bf6-45d1-8891-ee9df156bbc8",
+            "img": "media/routers/71IIvaO25tL._AC_SL1500_.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.routerproduct",
+        "pk": "e61abda4-509e-4d7f-852d-25dbdc2f6b3f",
+        "fields": {
+            "name": "ASUS RT-AX57 Go AX3000 Dual-Band WiFi 6 Travel Router",
+            "price": "97.99",
+            "connectivity_type": "Wi-Fi",
+            "num_of_ports": 2,
+            "transfer_rate": "3,000",
+            "frequency_band": "Dual-Band",
+            "lan_port_bandwidth": 1,
+            "max_upstream_rate": "Dependent on network conditions and ISP",
+            "security_protocol": "WPA, WPA2, WPA3",
+            "frequency": 5,
+            "operate_system": "Managed via the ASUS Router mobile app",
+            "antenna_type": "Internal antennas (5 total)",
+            "cable_recommendation": "162197ad-6bf6-45d1-8891-ee9df156bbc8",
+            "img": "routers/asuswifi.jpg",
+            "stock": 10
+        }
+    },
+    {
+        "model": "shop.cablereview",
+        "pk": 2,
+        "fields": {
+            "cable": "c631c2e9-b90d-49d4-adc2-0e22b28635de",
+            "review": "Very long!",
+            "user": 1
+        }
+    },
+    {
+        "model": "shop.cablereview",
+        "pk": 10,
+        "fields": {
+            "cable": "0396deb6-f03e-46f0-b6d2-a1f7be46fcd4",
+            "review": "Very Nice Cable!!!",
+            "user": 2
+        }
+    },
+    {
+        "model": "shop.routerreview",
+        "pk": 1,
+        "fields": {
+            "router": "d1453818-8458-4efe-aec8-85dc79c0dfbf",
+            "review": "5400 megabits per second was perfect for me",
+            "user": 1
+        }
+    },
+    {
+        "model": "shop.routerreview",
+        "pk": 5,
+        "fields": {
+            "router": "de309a58-f2d0-4aec-b783-d8421e55920a",
+            "review": "This is my review",
+            "user": 1
+        }
+    }
+]

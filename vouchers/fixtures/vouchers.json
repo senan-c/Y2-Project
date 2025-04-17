@@ -1,0 +1,24 @@
+[
+    {
+        "model": "vouchers.voucher",
+        "pk": 1,
+        "fields": {
+            "code": "TEST",
+            "valid_from": "2025-03-21T18:53:41Z",
+            "valid_to": "2025-05-30T18:53:50Z",
+            "discount": 20,
+            "active": true
+        }
+    },
+    {
+        "model": "vouchers.voucher",
+        "pk": 2,
+        "fields": {
+            "code": "TUD",
+            "valid_from": "2025-04-03T21:36:35Z",
+            "valid_to": "2025-07-02T21:36:43Z",
+            "discount": 50,
+            "active": true
+        }
+    }
+]
