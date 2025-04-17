@@ -14,7 +14,6 @@
 
         .main-container {
             display: flex;
-            max-width: 1200px;
             margin: auto;
             gap: 20px;
             padding: 20px;
@@ -29,7 +28,7 @@
             border-radius: 10px;
             box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
             height: fit-content;
-            margin-left: 5rem;
+            margin-left: 3rem;
         }
 
         .filters h4 {
@@ -148,8 +147,8 @@
             <ul class="dropdown-menu p-3" aria-labelledby="cablesPriceDropdown">
                 <form action="{% url 'shop:cable_filter_price' %}" method="get">
                     <p>Price Range (€):</p>
-                    <label>Min: <input type="number" name="min_price" class="form-control" value="0.00"></label>
-                    <label>Max: <input type="number" name="max_price" class="form-control" value="239.44"></label>
+                    <label>Min: <input type="number" step="any" name="min_price" class="form-control" value="5.95"></label>
+                    <label>Max: <input type="number" step="any" name="max_price" class="form-control" value="239.44"></label>
                     <button type="submit" class="btn btn-dark mt-2 w-100">Search</button>
                 </form>
             </ul>
@@ -162,8 +161,11 @@
             <ul class="dropdown-menu p-3" aria-labelledby="routersDropdown">
                 <form action="{% url 'shop:router_filter' %}" method="get">
                     <p>Connectivity Type:</p>
+                    <label class="dropdown-item"><input type="radio" name="q" value="Wired"> Wired</label>
                     <label class="dropdown-item"><input type="radio" name="q" value="Wi-Fi"> Wi-Fi</label>
+                    <label class="dropdown-item"><input type="radio" name="q" value="3G"> 3G</label>
                     <label class="dropdown-item"><input type="radio" name="q" value="4G LTE"> 4G LTE</label>
+                    <label class="dropdown-item"><input type="radio" name="q" value="5G"> 5G</label>
                     <button type="submit" class="btn btn-dark mt-2 w-100">Search</button>
                 </form>
             </ul>
@@ -176,8 +178,8 @@
             <ul class="dropdown-menu p-3" aria-labelledby="routersPriceDropdown">
                 <form action="{% url 'shop:router_filter_price' %}" method="get">
                     <p>Price Range (€):</p>
-                    <label>Min: <input type="number" name="min_price" class="form-control" value="0.00"></label>
-                    <label>Max: <input type="number" name="max_price" class="form-control" value="113.00"></label>
+                    <label>Min: <input type="number" step="any" name="min_price" class="form-control" value="56.00"></label>
+                    <label>Max: <input type="number" step="any" name="max_price" class="form-control" value="1525.06"></label>
                     <button type="submit" class="btn btn-dark mt-2 w-100">Search</button>
                 </form>
             </ul>

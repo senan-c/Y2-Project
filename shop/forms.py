@@ -6,7 +6,7 @@ from bootstrap_datepicker_plus.widgets import TimePickerInput
 class BookingForm(forms.ModelForm):
     class Meta:
         model = Booking
-        fields = ['name', 'booking_date', 'booking_time', 'location', 'eircode', 'phone_number', 'price']
+        fields = ['name', 'booking_date', 'booking_time', 'location', 'eircode', 'phone_number']
         widgets = {
             'booking_date': forms.DateInput(attrs={'type': 'date'}),
             'booking_time': forms.TimeInput(attrs={'type': 'time'}),

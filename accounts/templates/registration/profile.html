@@ -142,18 +142,22 @@
     <div class="profile-content col-2 rounded">
         <h2>Wishlist</h2>
         <div class="wishlist-section">
-            {% for cable in profile.cable_wishlist.all %}
-            <div class="card">
-                <img src="{{ cable.img.url }}" alt="{{ cable.name }}">
-                <a href="{{ cable.get_absolute_url }}" class="btn btn-dark btn-sm mt-2">Show Cable</a>
-            </div>
-            {% endfor %}
-            {% for router in profile.router_wishlist.all %}
-            <div class="card">
-                <img src="{{ router.img.url }}" alt="{{ router.name }}">
-                <a href="{{ router.get_absolute_url }}" class="btn btn-dark btn-sm mt-2">Show Router</a>
-            </div>
-            {% endfor %}
+            {% if not profile.cable_wishlist.all and not profile.router_wishlist.all%}
+            <p>Your wishlist is empty.</p>
+            {% else %}
+                {% for cable in profile.cable_wishlist.all %}
+                <div class="card">
+                    <img src="{{ cable.img.url }}" alt="{{ cable.name }}">
+                    <a href="{{ cable.get_absolute_url }}" class="btn btn-dark btn-sm mt-2">Show Cable</a>
+                </div>
+                {% endfor %}
+                {% for router in profile.router_wishlist.all %}
+                <div class="card">
+                    <img src="{{ router.img.url }}" alt="{{ router.name }}">
+                    <a href="{{ router.get_absolute_url }}" class="btn btn-dark btn-sm mt-2">Show Router</a>
+                </div>
+                {% endfor %}
+            {% endif %}
         </div>
     </div>
 

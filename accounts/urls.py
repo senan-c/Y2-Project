@@ -12,5 +12,7 @@ urlpatterns = [
     path('password_change/', auth_views.PasswordChangeView.as_view(template_name='password_change.html'), name='password_change'),
     path('password_change_done/', auth_views.PasswordChangeDoneView.as_view(template_name='password_change_done.html'), name='password_change_done'),
     path('wishlist_cable/<uuid:product_id>/', views.add_wishlist_cable, name='add_wishlist_cable'),
+    path('remove_wishlist_cable/<uuid:product_id>/', views.remove_wishlist_cable, name='remove_wishlist_cable'),
     path('wishlist_router/<uuid:product_id>/', views.add_wishlist_router, name='add_wishlist_router'),
+    path('remove_wishlist_router/<uuid:product_id>/', views.remove_wishlist_router, name='remove_wishlist_router'),
 ]

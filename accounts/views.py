@@ -43,7 +43,45 @@ def add_wishlist_cable(request, product_id):
 
     profile.cable_wishlist.add(cable)
 
-    return render(request, "registration/profile.html", {'profile': profile})
+    f_name = str(request.user.first_name)
+    s_name = str(request.user.last_name)
+
+    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
+    speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
+    email = str(request.user.email)
+    order = Order.objects.filter(emailAddress=email)
+
+    return render(request, 'registration/profile.html', {
+        'profile': profile,
+        'booking_details': booking_details,
+        'booking_cart_items': booking_cart_items,
+        'order': order,
+        "speed_test_results": speed_test_results
+    })
+
+def remove_wishlist_cable(request, product_id):
+    cable = CableProduct.objects.get(id=product_id)
+    profile = Profile.objects.get(user=request.user)
+
+    profile.cable_wishlist.remove(cable)
+
+    f_name = str(request.user.first_name)
+    s_name = str(request.user.last_name)
+
+    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
+    speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
+    email = str(request.user.email)
+    order = Order.objects.filter(emailAddress=email)
+
+    return render(request, 'registration/profile.html', {
+        'profile': profile,
+        'booking_details': booking_details,
+        'booking_cart_items': booking_cart_items,
+        'order': order,
+        "speed_test_results": speed_test_results
+    })
 
 def add_wishlist_router(request, product_id):
     router = RouterProduct.objects.get(id=product_id)
@@ -51,7 +89,44 @@ def add_wishlist_router(request, product_id):
 
     profile.router_wishlist.add(router)
 
-    return render(request, "registration/profile.html", {'profile': profile})
+    f_name = str(request.user.first_name)
+    s_name = str(request.user.last_name)
+
+    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
+    speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
+    email = str(request.user.email)
+    order = Order.objects.filter(emailAddress=email)
+
+    return render(request, 'registration/profile.html', {
+        'profile': profile,
+        'booking_details': booking_details,
+        'booking_cart_items': booking_cart_items,
+        'order': order,
+        "speed_test_results": speed_test_results
+    })
+def remove_wishlist_router(request, product_id):
+    router = RouterProduct.objects.get(id=product_id)
+    profile = Profile.objects.get(user=request.user)
+
+    profile.router_wishlist.remove(router)
+
+    f_name = str(request.user.first_name)
+    s_name = str(request.user.last_name)
+
+    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
+    speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
+    email = str(request.user.email)
+    order = Order.objects.filter(emailAddress=email)
+
+    return render(request, 'registration/profile.html', {
+        'profile': profile,
+        'booking_details': booking_details,
+        'booking_cart_items': booking_cart_items,
+        'order': order,
+        "speed_test_results": speed_test_results
+    })
 
 
 class SignUpView(CreateView):

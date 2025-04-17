@@ -52,7 +52,6 @@ class FilterCableListView(ListView):
         return context
     
 def filter_cable_price(request):
-    context_object_name = 'cables'
     qs = CableProduct.objects.all()
     categories = Category.objects.all()
 
@@ -74,7 +73,6 @@ def filter_cable_price(request):
 
 
 def filter_router_price(request):
-    context_object_name = 'routers'
     qs = RouterProduct.objects.all()
     categories = Category.objects.all()
 

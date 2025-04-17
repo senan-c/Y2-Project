@@ -1,10 +1,8 @@
 {% extends 'base.html' %}
 {% load static %}
-
 {% block title %}
     All Products
 {% endblock title %}
-
 {% block content %}
 <header>
     <style>
@@ -16,15 +14,30 @@
 
         .main-container {
             display: flex;
-            max-width: 1200px;
             margin: auto;
             gap: 20px;
             padding: 20px;
-            margin-left: 0%;
+            margin-right: 30%;
+
         }
 
         .filters {
-            width: 25%;
+            width: 20%;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            margin-left: 3rem;
+        }
+
+        .filters h4 {
+            margin-top: 15px;
+            color: #1a237e;
+        }
+
+        .bookings {
+            width: 20%;
             background-color: white;
             padding: 20px;
             border-radius: 10px;
@@ -32,7 +45,7 @@
             height: fit-content;
         }
 
-        .filters h4 {
+        .bookings h4 {
             margin-top: 15px;
             color: #041902;
         }
@@ -40,8 +53,9 @@
         .products-container {
             flex: 1;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 20px;
+            width: 50%
         }
 
         .card {
@@ -96,87 +110,125 @@
         }
 
         .page-button:hover {
-            background-color: #041902;
+            background-color: #0d47a1;
         }
     </style>
 </header>
 
-<body onload="disableFilter()">
-    <div class="main-container">
-        <div class="filters">
-            <h4>Filter</h4>
-            <a class="btn btn-dark" href="{% url 'shop:all_products' %}">Reset Filter</a>
+<div class="container row col-12 d-flex justify-content-center" style="width: 90%;">
+    <div class="filters col-1">
+        <h4>Filter</h4>
+        <a class="btn btn-dark" href="{% url 'shop:all_products' %}">Reset Filter</a>
+        <br>
 
-            <h5>Cables:</h5>
-            <form action="{% url 'shop:cable_filter' %}" method="get">
-                <p>Categories:</p>
-                {% for category in categories %}
-                    <label>
-                        <input type="radio" name="q" value="{{ category.id }}"> {{ category.name }}
-                    </label><br>
-                {% endfor %}
-                <button type="submit" class="btn btn-dark">Search</button>
-            </form>
-
-            <form action="{% url 'shop:cable_filter_price' %}" method="get">
-                <p>Price:</p>
-                <label>Min (€): <input type="number" name="min_price" class="form-control" value="0.00"></label>
-                <label>Max (€): <input type="number" name="max_price" class="form-control" value="239.44"></label>
-                <button type="submit" class="btn btn-dark">Search</button>
-            </form>
-
-            <h5>Routers:</h5>
-            <form action="{% url 'shop:router_filter' %}" method="get">
-                <p>Connectivity Type:</p>
-                <label><input type="radio" name="q" value="Wi-Fi"> Wi-Fi</label><br>
-                <label><input type="radio" name="q" value="4G LTE"> 4G LTE</label><br>
-                <button type="submit" class="btn btn-dark">Search</button>
-            </form>
-
-            <form action="{% url 'shop:router_filter_price' %}" method="get">
-                <p>Price:</p>
-                <label>Min (€): <input type="number" name="min_price" class="form-control" value="0.00"></label>
-                <label>Max (€): <input type="number" name="max_price" class="form-control" value="113.00"></label>
-                <button type="submit" class="btn btn-dark">Search</button>
-            </form>
+        <div class="dropdown">
+            <button class="btn btn-dark dropdown-toggle w-100" type="button" id="cablesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Filter by Cables
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="cablesDropdown">
+                <form action="{% url 'shop:cable_filter' %}" method="get" class="p-3">
+                    <p>Categories:</p>
+                    {% for category in categories %}
+                        <li>
+                            <label class="dropdown-item">
+                                <input type="radio" name="q" value="{{ category.id }}"> {{ category.name }}
+                            </label>
+                        </li>
+                    {% endfor %}
+                    <li class="text-center">
+                        <button type="submit" class="btn btn-dark mt-2">Search</button>
+                    </li>
+                </form>
+            </ul>
         </div>
 
-        <div class="products-container">
-            {% for cable in cables %}
-                <div class="card">
-                    <img src="{{ cable.img.url }}" alt="{{ cable.name }}">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ cable.name }}</h5>
-                        <p class="card-text">€{{ cable.price }}</p>
-                        <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Cable</a>
-                    </div>
-                </div>
-            {% endfor %}
+        <div class="dropdown mt-3">
+            <button class="btn btn-dark dropdown-toggle w-100" type="button" id="cablesPriceDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Filter Cables by Price
+            </button>
+            <ul class="dropdown-menu p-3" aria-labelledby="cablesPriceDropdown">
+                <form action="{% url 'shop:cable_filter_price' %}" method="get">
+                    <p>Price Range (€):</p>
+                    <label>Min: <input type="number" step="any" name="min_price" class="form-control" value="5.95"></label>
+                    <label>Max: <input type="number" step="any" name="max_price" class="form-control" value="239.44"></label>
+                    <button type="submit" class="btn btn-dark mt-2 w-100">Search</button>
+                </form>
+            </ul>
+        </div>
 
-            {% for router in routers %}
-                <div class="card">
-                    <img src="{{ router.img.url }}" alt="{{ router.name }}">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ router.name }}</h5>
-                        <p class="card-text">€{{ router.price }}</p>
-                        <a href="{{ router.get_absolute_url }}" class="btn btn-dark">Show Router</a>
-                    </div>
-                </div>
-            {% endfor %}
+        <div class="dropdown mt-3">
+            <button class="btn btn-dark dropdown-toggle w-100" type="button" id="routersDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Filter by Routers
+            </button>
+            <ul class="dropdown-menu p-3" aria-labelledby="routersDropdown">
+                <form action="{% url 'shop:router_filter' %}" method="get">
+                    <p>Connectivity Type:</p>
+                    <label class="dropdown-item"><input type="radio" name="q" value="Wired"> Wired</label>
+                    <label class="dropdown-item"><input type="radio" name="q" value="Wi-Fi"> Wi-Fi</label>
+                    <label class="dropdown-item"><input type="radio" name="q" value="3G"> 3G</label>
+                    <label class="dropdown-item"><input type="radio" name="q" value="4G LTE"> 4G LTE</label>
+                    <label class="dropdown-item"><input type="radio" name="q" value="5G"> 5G</label>
+                    <button type="submit" class="btn btn-dark mt-2 w-100">Search</button>
+                </form>
+            </ul>
+        </div>
+
+        <div class="dropdown mt-3">
+            <button class="btn btn-dark dropdown-toggle w-100" type="button" id="routersPriceDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                Filter Routers by Price
+            </button>
+            <ul class="dropdown-menu p-3" aria-labelledby="routersPriceDropdown">
+                <form action="{% url 'shop:router_filter_price' %}" method="get">
+                    <p>Price Range (€):</p>
+                    <label>Min: <input type="number" step="any" name="min_price" class="form-control" value="56.00"></label>
+                    <label>Max: <input type="number" step="any" name="max_price" class="form-control" value="1525.06"></label>
+                    <button type="submit" class="btn btn-dark mt-2 w-100">Search</button>
+                </form>
+            </ul>
         </div>
     </div>
 
-    {% if is_paginated %}
-    <nav>
-        <ul class="pagination">
-            {% for i in paginator.page_range %}
-                <li><a class="page-button" href="?page={{ i }}">{{ i }}</a></li>
-            {% endfor %}
-            {% if page_obj.has_next %}
-                <li><a class="page-button" href="?page={{ page_obj.next_page_number }}">Next</a></li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-</body>
+    <div class="products-container col-8">
+        {% for cable in cables %}
+            <div class="card">
+                <img src="{{ cable.img.url }}" alt="{{ cable.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ cable.name }}</h5>
+                    <p class="card-text">€{{ cable.price }}</p>
+                    <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Cable</a>
+                </div>
+            </div>
+        {% endfor %}
+
+        {% for router in routers %}
+            <div class="card">
+                <img src="{{ router.img.url }}" alt="{{ router.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ router.name }}</h5>
+                    <p class="card-text">€{{ router.price }}</p>
+                    <a href="{{ router.get_absolute_url }}" class="btn btn-dark">Show Router</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="bookings col-1">
+        <h2>Bookings</h2>
+        <p>Click <a href="{% url 'shop:new_booking' %}">here</a> to make a booking</p>
+    </div>
+</div>
+
+{% if is_paginated %}
+<nav>
+    <ul class="pagination">
+        {% for i in paginator.page_range %}
+            <li><a class="page-button" href="?page={{ i }}">{{ i }}</a></li>
+        {% endfor %}
+        {% if page_obj.has_next %}
+            <li><a class="page-button" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
 {% endblock content %}
