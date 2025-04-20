@@ -15,4 +15,5 @@ urlpatterns = [
     path('remove_wishlist_cable/<uuid:product_id>/', views.remove_wishlist_cable, name='remove_wishlist_cable'),
     path('wishlist_router/<uuid:product_id>/', views.add_wishlist_router, name='add_wishlist_router'),
     path('remove_wishlist_router/<uuid:product_id>/', views.remove_wishlist_router, name='remove_wishlist_router'),
+    path('edit_profile/<int:pk>/', views.edit_profile, name="edit_profile"),
 ]

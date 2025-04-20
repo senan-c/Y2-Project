@@ -310,6 +310,17 @@ def create_order(request):
                     print(f"oi: {oi}")
                     oi.save()
 
+                else:
+                    oi = OrderItem.objects.create(
+                        product='Booking - ' + item.product.name + 'item',
+                        quantity=item.quantity,
+                        price=item.product.price,
+                        order=order_details,
+                        type=item.type
+                    )
+                    print(f"oi: {oi}")
+                    oi.save()
+
                 if item.type == "Cable":
                     cable = CableProduct.objects.get(id=item.product.id)
                     cable.stock = int(item.product.stock - item.quantity)

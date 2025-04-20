@@ -43,7 +43,7 @@
         display: block;
     }
 
-    .sidebar h2 {
+    .sidebar h2, h3 {
         color: black;
         margin-bottom: 15px;
         text-align: center;
@@ -123,13 +123,14 @@
 <div class="profile-container col-12 row">
     <div class="sidebar col-3 rounded">
         <img src="{{ profile.img.url }}" alt="Profile Picture" class="profile-pic">
-        <h2>{{ profile.user }}</h2>
+        <h3>{{ profile.user }}</h3>
         <p><strong>Email:</strong> {{ profile.user.email }}</p>
         <p><strong>Joined:</strong> {{ profile.user.date_joined|date:"F d, Y" }}</p>
         <p><strong>First Name:</strong> {{ profile.user.first_name }}</p>
         <p><strong>Last Name:</strong> {{ profile.user.last_name }}</p>
         <p><strong>D.O.B:</strong> {{ profile.user.date_of_birth }}</p>
-        <a href="{% url 'password_change' %}" class="btn btn-primary btn-sm">Edit Your Password</a>
+        <a href="{% url 'accounts:edit_profile' profile.id %}" class="btn btn-primary btn-sm">Edit Profile Picture</a>
+        <a href="{% url 'password_change' %}" class="btn btn-primary btn-sm">Change Password</a>
     
         <div class="social-links">
             <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
@@ -183,13 +184,14 @@
         <h2>Bookings</h2>
         {% if booking_details %}
             {% for booking in booking_details %}
-                <div class="card">
-                    <p><strong>ID:</strong> {{ booking.id }}</p>
-                    <p>{{ booking.booking_date }}</p>
-                    <p>{{ booking.location }}</p>
-                    <p>{{ booking.eircode }}</p>
-                    <p><strong>€{{ booking.price }}</strong></p>
-                    <p>{{ booking.status }}</p>
+                <div class="card" style="text-align: left !important;">
+                    <p style="text-align: center !important;"><strong>ID: </strong> {{ booking.id }}</p>
+                    <p><strong>Date: </strong>{{ booking.booking_date }}</p>
+                    <p><strong>Time: </strong> {{ booking.booking_time }}</p>
+                    <p><strong>Location: </strong>{{ booking.location }}</p>
+                    <p><strong>Eircode: </strong>{{ booking.eircode }}</p>
+                    <p><strong>Price: </strong>€{{ booking.price }}</p>
+                    <p><strong>Status: </strong>{{ booking.status }}</p>
 
                     {% if booking.status == 'Unpaid' and not booking_cart_items %}
                         <a href="{% url 'cart:add_cart_booking' booking.id %}" class="btn btn-dark btn-sm">Add to Cart</a>

@@ -57,8 +57,6 @@
   }
 
   .InputContainer {
-    width: 300px;
-    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -69,8 +67,6 @@
   }
 
   .search-input {
-    width: 280px;
-    height: 36px;
     border: none;
     outline: none;
     background-color: white;
@@ -187,7 +183,7 @@
   }
 
   .inputbox {
-    width: 350px;
+    width: 25%;
     height: 40px;
     display: flex;
     align-items: center;
@@ -218,12 +214,24 @@
     right: 15px;
     color: #1a237e;
   }
+
+  .profile_pic_small img{
+    width: 2.75% !important;
+    height: 5% !important;
+    border-radius: 50%;
+    border: 1px solid cadetblue;
+    position: absolute;
+    right: 10rem;
+    top: 3%;
+    padding: 0%;
+    margin-top: 0%;
+  }
 </style>
 
 <nav>
   <div>
     <ul class="breadcrumb">
-        <li><a href="{% url 'shop:home' %}"><img src="{% static 'images/logo.png'%}" class="logo-img rounded mx-auto d-block" alt="logo" id="logoImg" style="padding: 0%; margin: 0%; height: 50px; width: 200px;"></a></li>
+        <li><a href="{% url 'shop:home' %}"><img src="{% static 'images/logo.png'%}" class="logo-img rounded mx-auto d-block" alt="logo" id="logoImg" style="padding: 0%; margin: 0%; height: 50px; width: 80%;"></a></li>
     </ul>
   </div>
   <div class="nav-center">
@@ -236,6 +244,11 @@
   </div>
 
   <div class="nav-right">
+    {% if user.is_authenticated and user.profile %}
+    <div>
+      <a href="{% url 'accounts:profile_detail' user.profile.pk %}" class="profile_pic_small"><img src="{{user.profile.img.url}}"></a>
+    </div>
+    {% endif %}
     <div class="dropdown">
       <button class="btn" onclick="toggleDropdown()">
         <span class="text"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
@@ -255,7 +268,7 @@
         {% endif %}
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
-          <button type="submit">Log out</button>
+          <button type="submit" style="margin-left: 1rem; margin-bottom: 1rem;">Log out</button>
         </form>
         {% else %}
         <a href="{% url 'login' %}">Sign In</a>

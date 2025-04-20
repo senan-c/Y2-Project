@@ -11,15 +11,15 @@ class CustomUser(AbstractUser):
 
 
 class Profile(models.Model):
-    img = models.ImageField(upload_to = 'profiles', default='profiles/default_avatar.png', null=True, blank=True)
+    img = models.ImageField(upload_to = 'profiles', default='profiles/default_avatar.png')
     user = models.OneToOneField(
         get_user_model(),
         null=True,
         on_delete=models.CASCADE,
     )
 
-    cable_wishlist = models.ManyToManyField(CableProduct, blank=True, null=True)
-    router_wishlist = models.ManyToManyField(RouterProduct, blank=True, null=True)
+    cable_wishlist = models.ManyToManyField(CableProduct, blank=True)
+    router_wishlist = models.ManyToManyField(RouterProduct, blank=True)
 
     def __str__ (self):
         return str(self.user)
