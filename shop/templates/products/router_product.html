@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load mathfilters %}
 {% block title %}
 {{ router.name }}
 {% endblock title %}
@@ -116,6 +117,12 @@
         </div>
         <div class="product-details">
             <h2>{{ router.name }}</h2>
+            {% if router.name == 'Check Point CPAP-SG4400-NGFW Router' or router.name == 'TP-Link Archer AXE75 AXE5400Mbps WiFi 6E Router Tri-Band' %}
+            <div class="discount_div rounded">
+                <h3 style="color: hotpink;">10% Discount!</h3>
+                <h3 class="no_discount">€{{ router.price|mul:"1.1"|floatformat:"2" }}</h3>
+            </div>
+            {% endif %}
             <h3>€{{ router.price }}</h3>
             <p><strong>Connectivity Type:</strong> {{ router.connectivity_type }}</p>
             <p><strong>Number of Ports:</strong> {{ router.num_of_ports }} port(s)</p>
