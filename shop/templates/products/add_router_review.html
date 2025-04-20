@@ -2,7 +2,7 @@
 {% load static %}
 {% load crispy_forms_tags %}
 {% block title %}
-    Router Product
+Router Product
 {% endblock title %}
 {% block content %}
 <style>
@@ -17,6 +17,10 @@
 
     body {
         background-color: #f4f7fc;
+    }
+
+    .checked {
+        color: orange;
     }
 
     .main-wrap {
@@ -35,7 +39,7 @@
         background: white;
         padding: 2rem;
         border-radius: 12px;
-        border: none; 
+        border: none;
     }
 
     .images img {
@@ -92,7 +96,7 @@
         background: white;
         border-radius: 12px;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-        margin-left: 30%;        
+        margin-left: 30%;
         margin-right: 30%;
     }
 
@@ -106,33 +110,6 @@
         font-size: 1.3rem;
         font-weight: 600;
         color: #333;
-    }
-
-    .rating {
-        display: inline-block;
-    }
-
-    .rating input {
-        display: none;
-    }
-
-    .rating label {
-        float: right;
-        cursor: pointer;
-        color: #ccc;
-        transition: color 0.3s;
-    }
-
-    .rating label:before {
-        content: '\2605';
-        font-size: 30px;
-    }
-
-    .rating input:checked~label,
-    .rating label:hover,
-    .rating label:hover~label {
-        color: #6f00ff;
-        transition: color 0.3s;
     }
 
 </style>
@@ -163,38 +140,33 @@
             <div class="review">
                 <h3>Reviews:</h3>
                 {% for review in router.routerreview_set.all %}
-                    <p> {{ review }} - <em>{{ review.user }}</em></p>
-                    {% if review.user == user %}
-                    <a href="{% url 'shop:delete_router_review' review.pk %}" class="btn-dark btn-dark-danger">Delete my Review</a>
-                    {% else %}
-                        {% if user.is_authenticated %}
-                        <a class="btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
-                        {% endif %}
-                    {% endif %}
+                <p> {{ review }} - <em>{{ review.user }}</em></p>
+                {% if review.user == user %}
+                <a href="{% url 'shop:delete_router_review' review.pk %}" class="btn-dark btn-dark-danger">Delete my
+                    Review</a>
+                {% else %}
+                {% if user.is_authenticated %}
+                <a class="btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
+                {% endif %}
+                {% endif %}
                 {% endfor %}
 
                 {% if not router.routerreview_set.all %}
                 <p>No Reviews Yet</p>
                 {% endif %}
-            <br>
-            <p><b>Add Review:</b></p>
-            <form action="" method="post">
-                <div class="rating">
-                    <input value="5" name="rating" id="star5" type="radio">
-                    <label for="star5"></label>
-                    <input value="4" name="rating" id="star4" type="radio">
-                    <label for="star4"></label>
-                    <input value="3" name="rating" id="star3" type="radio">
-                    <label for="star3"></label>
-                    <input value="2" name="rating" id="star2" type="radio">
-                    <label for="star2"></label>
-                    <input value="1" name="rating" id="star1" type="radio">
-                    <label for="star1"></label>
-                </div>
-                {% csrf_token %}
-                {{ form|crispy }}
-                <button class="btn btn-dark" type="submit">Add</button>
-            </form>
+                <br>
+                <p><b>Add Review:</b></p>
+                <form action="" method="post">
+                    <h2>Star Rating</h2>
+                    <span class="fa fa-star checked"></span>
+                    <span class="fa fa-star checked"></span>
+                    <span class="fa fa-star checked"></span>
+                    <span class="fa fa-star"></span>
+                    <span class="fa fa-star"></span>
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button class="btn btn-dark" type="submit">Add</button>
+                </form>
             </div>
         </div>
     </div>

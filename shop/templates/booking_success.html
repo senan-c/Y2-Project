@@ -2,9 +2,47 @@
 {% load static %}
 
 {% block content %}
-    <div class="container rounded" style="background-color: white;">
-        <h1>Good news {{booking.name}}, your booking has been placed!</h1>
-        <p>Your booking is on {{booking.booking_date}}, {{booking.booking_time}}</p>
-        <a href="{% url 'cart:add_cart_booking' booking.id %}" class="btn btn-dark">Add to Cart</a>
-    </div>
+<style>
+    .booking-confirmation {
+        max-width: 600px;
+        margin: 60px auto;
+        background-color: #ffffff;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .booking-confirmation h1 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #041902;
+        margin-bottom: 20px;
+    }
+
+    .booking-confirmation p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        color: #555;
+    }
+
+    .booking-confirmation .btn-dark {
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 30px;
+        transition: background-color 0.3s ease;
+    }
+
+    .booking-confirmation .btn-dark:hover {
+        background-color: #0d47a1;
+    }
+</style>
+
+<div class="booking-confirmation">
+    <h1>🎉 Great news, {{ booking.name }}!</h1>
+    <p>Your booking has been confirmed for:</p>
+    <p><strong>{{ booking.booking_date }}</strong> at <strong>{{ booking.booking_time }}</strong></p>
+    <a href="{% url 'cart:add_cart_booking' booking.id %}" class="btn btn-dark">Add Booking to Cart</a>
+</div>
 {% endblock content %}
