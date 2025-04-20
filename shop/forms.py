@@ -41,10 +41,16 @@ class RouterProductForm(forms.ModelForm):
 class CableReviewForm(forms.ModelForm):
     class Meta:
         model = CableReview
-        fields = ["review"]
+        fields = ["review", "rating"]
+        widgets = {
+            "rating": forms.Select(choices=[(i, i) for i in range(1, 6)]), 
+        }
 
 
 class RouterReviewForm(forms.ModelForm):
     class Meta:
         model = RouterReview
-        fields = ["review"]
+        fields = ["review", "rating"]
+        widgets = {
+            "rating": forms.Select(choices=[(i, i) for i in range(1, 6)]), 
+        }

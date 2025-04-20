@@ -168,17 +168,16 @@ def edit_router(request, router_id):
     return render(request, 'products/edit_router.html', {'form':form})
 
 def add_cable_review(request, cable_id):
-    cable = CableProduct.objects.get(id=cable_id)
+    cable = get_object_or_404(CableProduct, id=cable_id)
 
     if request.method == 'POST':
         form = CableReviewForm(request.POST)
         if form.is_valid():
-            user = request.user
-            review = form.cleaned_data['review']
-            reviewObject = CableReview(cable=cable, review=review, user=user)
-            reviewObject.save()
-            return redirect('shop:all_products')
-        
+            review = form.save(commit=False)
+            review.cable = cable
+            review.user = request.user
+            review.save()
+            return redirect('shop:cable_detail', cable_id=cable.id)
     else:
         form = CableReviewForm()
 
@@ -190,17 +189,16 @@ def add_cable_review(request, cable_id):
 
 
 def add_router_review(request, router_id):
-    router = RouterProduct.objects.get(id=router_id)
+    router = get_object_or_404(RouterProduct, id=router_id)
 
     if request.method == 'POST':
         form = RouterReviewForm(request.POST)
         if form.is_valid():
-            user = request.user
-            review = form.cleaned_data['review']
-            reviewObject = RouterReview(router=router, review=review, user=user)
-            reviewObject.save()
-            return redirect('shop:all_products')
-        
+            review = form.save(commit=False)
+            review.router = router
+            review.user = request.user
+            review.save()
+            return redirect('shop:router_detail', router_id=router.id)
     else:
         form = RouterReviewForm()
 

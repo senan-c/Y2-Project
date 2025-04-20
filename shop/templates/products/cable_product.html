@@ -143,7 +143,7 @@
             <div class="review">
                 <h3>Reviews:</h3>
                 {% for review in cable.cablereview_set.all %}
-                    <p> {{ review }} - <em>{{ review.user }}</em></p>
+                <p>{{ review.review }} - <em>{{ review.user }}</em> - <strong>{{ review.rating }} ★</strong></p>
                     {% if review.user == user %}
                     <a href="{% url 'shop:delete_cable_review' review.pk %}" class="btn-dark btn-dark-danger">Delete my Review</a>
                     {% else %}

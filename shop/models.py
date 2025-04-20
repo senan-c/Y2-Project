@@ -133,22 +133,39 @@ class RouterProduct(models.Model):
 class CableReview(models.Model):
     cable = models.ForeignKey(CableProduct, on_delete=models.CASCADE)
     review = models.CharField(max_length=200)
+    rating = models.IntegerField(default=1, choices=[(i, i) for i in range(1, 6)])
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
     )
+    
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        reviews = CableReview.objects.filter(cable=self.cable)
+        total_rating = sum(review.rating for review in reviews)
+        self.cable.rating = total_rating / reviews.count()
+        self.cable.save()
 
     def __str__(self):
-        return self.review
+        return f"{self.user} - {self.rating}/5"
     
 
 class RouterReview(models.Model):
     router = models.ForeignKey(RouterProduct, on_delete=models.CASCADE)
     review = models.CharField(max_length=200)
+    rating = models.IntegerField(default=1, choices=[(i, i) for i in range(1, 6)])
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
     )
+    
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        # Update the average rating of the associated router
+        reviews = RouterReview.objects.filter(router=self.router)
+        total_rating = sum(review.rating for review in reviews)
+        self.router.rating = total_rating / reviews.count()
+        self.router.save()
 
     def __str__(self):
-        return self.review
+        return f"{self.user} - {self.rating}/5"
