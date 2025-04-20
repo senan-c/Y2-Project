@@ -246,8 +246,8 @@
         </span>
       </button>
       <div class="dropdown-content" id="dropdownMenu">
-        <a href="{% url 'shop:bookings' %}">Book an Appointment</a>
         {% if user.is_authenticated and user.profile %}
+        <a href="{% url 'shop:bookings' %}">Book an Appointment</a>
         <a href="{% url 'accounts:profile_detail' user.profile.pk %}">Profile</a>
         <a href="{% url 'order:order_history' %}">Order History</a>
         {% if is_manager %}

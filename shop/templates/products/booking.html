@@ -34,9 +34,9 @@
 <script src="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4/build/js/tempusdominus-bootstrap-4.min.js"></script>
 
 {{ form.media }}
-<div class="container">
-    <h1 class="text-center mt-4" style="color: white;">Booking Form</h1>
-
+<div class="container rounded" style="background-color: lightgray; width: 60%;">
+    <h1 class="text-center mt-4" >Booking Form</h1>
+    <h3 style="text-align: center;"><b>Please note your full name must be used</b></h3>
     <div class="form-container mx-auto p-4 rounded shadow">
         <form action="" method="POST">
             {% csrf_token %}

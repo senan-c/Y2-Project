@@ -12,8 +12,13 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import View
 from cart.models import Cart, BookingCartItem
 
-class HomePageView(TemplateView):
+class HomePageView(ListView):
+    model = CableProduct
     template_name = 'home.html'
+    context_object_name = 'cables'
+
+    paginate_by = 3
+    queryset = CableProduct.objects.all()
     
 class AboutUsPageView(TemplateView):
     template_name = 'about_us.html'
@@ -246,7 +251,19 @@ class bookingCheck(LoginRequiredMixin, View):
             f_name = str(request.user.first_name)
             s_name = str(request.user.last_name)
 
-            booking_cart_items = BookingCartItem.objects.filter(active=True)
+            cart = request.session.session_key
+            if not cart:
+                cart = request.session.create()
+                booking_cart_items = None
+
+            else:
+                try:
+                    cart = Cart.objects.get(cart_id=cart)
+                    booking_cart_items = BookingCartItem.objects.filter(active=True, cart=cart.id)
+
+                except Cart.DoesNotExist:
+                    booking_cart_items = None
+            
             booking_details = Booking.objects.filter(name=f_name+ ' '+s_name)
         return render(request, 'products/booking_check.html', {'booking_details': booking_details, 'booking_cart_items': booking_cart_items})
     

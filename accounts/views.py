@@ -12,6 +12,7 @@ from order.models import Order, OrderItem
 from network_speed.models import SpeedTestResult
 from django.http import HttpResponseForbidden
 from django.contrib import messages
+from cart.models import Cart
 
 @login_required
 def profile_detail(request, pk):
@@ -23,7 +24,19 @@ def profile_detail(request, pk):
     f_name = str(request.user.first_name)
     s_name = str(request.user.last_name)
 
-    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    cart = request.session.session_key
+    if not cart:
+        cart = request.session.create()
+        booking_cart_items = None
+
+    else:
+        try:
+            cart = Cart.objects.get(cart_id=cart)
+            booking_cart_items = BookingCartItem.objects.filter(active=True, cart=cart.id)
+
+        except Cart.DoesNotExist:
+            booking_cart_items = None
+    
     booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
     speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
     email = str(request.user.email)
@@ -47,7 +60,19 @@ def add_wishlist_cable(request, product_id):
     f_name = str(request.user.first_name)
     s_name = str(request.user.last_name)
 
-    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    cart = request.session.session_key
+    if not cart:
+        cart = request.session.create()
+        booking_cart_items = None
+
+    else:
+        try:
+            cart = Cart.objects.get(cart_id=cart)
+            booking_cart_items = BookingCartItem.objects.filter(active=True, cart=cart.id)
+
+        except Cart.DoesNotExist:
+            booking_cart_items = None
+    
     booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
     speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
     email = str(request.user.email)
@@ -70,7 +95,19 @@ def remove_wishlist_cable(request, product_id):
     f_name = str(request.user.first_name)
     s_name = str(request.user.last_name)
 
-    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    cart = request.session.session_key
+    if not cart:
+        cart = request.session.create()
+        booking_cart_items = None
+
+    else:
+        try:
+            cart = Cart.objects.get(cart_id=cart)
+            booking_cart_items = BookingCartItem.objects.filter(active=True, cart=cart.id)
+
+        except Cart.DoesNotExist:
+            booking_cart_items = None
+    
     booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
     speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
     email = str(request.user.email)
@@ -93,7 +130,19 @@ def add_wishlist_router(request, product_id):
     f_name = str(request.user.first_name)
     s_name = str(request.user.last_name)
 
-    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    cart = request.session.session_key
+    if not cart:
+        cart = request.session.create()
+        booking_cart_items = None
+
+    else:
+        try:
+            cart = Cart.objects.get(cart_id=cart)
+            booking_cart_items = BookingCartItem.objects.filter(active=True, cart=cart.id)
+
+        except Cart.DoesNotExist:
+            booking_cart_items = None
+    
     booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
     speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
     email = str(request.user.email)
@@ -115,7 +164,19 @@ def remove_wishlist_router(request, product_id):
     f_name = str(request.user.first_name)
     s_name = str(request.user.last_name)
 
-    booking_cart_items = BookingCartItem.objects.filter(active=True)
+    cart = request.session.session_key
+    if not cart:
+        cart = request.session.create()
+        booking_cart_items = None
+
+    else:
+        try:
+            cart = Cart.objects.get(cart_id=cart)
+            booking_cart_items = BookingCartItem.objects.filter(active=True, cart=cart.id)
+
+        except Cart.DoesNotExist:
+            booking_cart_items = None
+    
     booking_details = Booking.objects.filter(name=f_name + ' ' + s_name)
     speed_test_results = SpeedTestResult.objects.filter(user=request.user).order_by('-timestamp')
     email = str(request.user.email)
@@ -149,7 +210,7 @@ class SignUpView(CreateView):
         return response
 
     def form_invalid(self, form):
-        print("Form is invalid") # Debugging
-        print(form.errors) # Debugging
+        print("Form is invalid")
+        print(form.errors)
         return super().form_invalid(form)
 
