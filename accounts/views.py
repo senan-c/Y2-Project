@@ -13,6 +13,8 @@ from network_speed.models import SpeedTestResult
 from django.http import HttpResponseForbidden
 from django.contrib import messages
 from cart.models import Cart
+from .forms import ProfileEditForm
+from django.shortcuts import redirect
 
 @login_required
 def profile_detail(request, pk):
@@ -213,4 +215,19 @@ class SignUpView(CreateView):
         print("Form is invalid")
         print(form.errors)
         return super().form_invalid(form)
+    
+
+def edit_profile(request, pk):
+    profile = Profile.objects.get(id=pk)
+
+    if request.method == 'POST':
+        form = ProfileEditForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            return redirect('shop:home')
+        
+    else:
+        form = ProfileEditForm(instance=profile)
+
+    return render(request, 'registration/edit_profile.html', {'form':form})
 
