@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load mathfilters %}
 {% block title %}
 {{ router.name }}
 {% endblock title %}
@@ -39,7 +40,10 @@
 
     .images img {
         width: 100%;
-        max-width: 350px;
+        max-width: 300px;
+        min-width: 300px;
+        max-height: 300px;
+        min-height: 300px;
         border-radius: 10px;
         box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.1);
     }
@@ -106,6 +110,11 @@
         font-weight: 600;
         color: #333;
     }
+    
+    .stars-large {
+        height: 7%;
+        width: 32%;
+    }
 
 </style>
 
@@ -116,7 +125,35 @@
         </div>
         <div class="product-details">
             <h2>{{ router.name }}</h2>
-            <h3>€{{ router.price }}</h3>
+            {% if router.name == 'Check Point CPAP-SG4400-NGFW Router' or router.name == 'TP-Link Archer NX200 5G AX1800 Wireless Dual-Band Gigabit Router' %}
+            <div class="discount-block">
+                <div class="price-wrapper">
+                    <span class="current-price">€{{ router.price }}</span>
+                    <span class="old-price">€{{ router.price|mul:"1.1"|floatformat:"2" }}</span>
+                    <span class="discount-badge">-10%</span>
+                </div>
+            </div>
+            {% else %}
+                <span class="current-price">€{{ router.price }}</span>
+                <br>
+            {% endif %}
+            {% if avg_review > 0 %}
+                {% if avg_review == 1%}
+                <img class="stars-large" src="{% static 'images/1-star.png'%}">
+                {% elif avg_review == 2 %}
+                <img class="stars-large" src="{% static 'images/2-stars.png'%}">
+                {% elif avg_review == 3 %}
+                <img class="stars-large" src="{% static 'images/3-stars.png'%}">
+                {% elif avg_review == 4 %}
+                <img class="stars-large" src="{% static 'images/4-stars.png'%}">
+                {% else %}
+                <img class="stars-large" src="{% static 'images/5-stars.png'%}">
+                {% endif %}
+                <br>
+            {% else %}
+            <h4 style="color: gray;"><em>No Reviews Yet</em></h4>
+            {% endif %}
+            <br>
             <p><strong>Connectivity Type:</strong> {{ router.connectivity_type }}</p>
             <p><strong>Number of Ports:</strong> {{ router.num_of_ports }} port(s)</p>
             <p><strong>Speed:</strong> {{ router.transfer_rate }} Mbps</p>
@@ -142,21 +179,29 @@
             <div class="review">
                 <h3>Reviews:</h3>
                 {% for review in router.routerreview_set.all %}
-                <p>{{ review.review }} - <em>{{ review.user }}</em> - <strong>{{ review.rating }} ★</strong></p>
-                    {% if review.user == user %}
-                    <a href="{% url 'shop:delete_router_review' review.pk %}" class="btn-dark btn-dark-danger">Delete my Review</a>
+                    {% if review.rating == 1%}
+                    <img class="stars" src="{% static 'images/1-star.png'%}">
+                    {% elif review.rating == 2 %}
+                    <img class="stars" src="{% static 'images/2-stars.png'%}">
+                    {% elif review.rating == 3 %}
+                    <img class="stars" src="{% static 'images/3-stars.png'%}">
+                    {% elif review.rating == 4 %}
+                    <img class="stars" src="{% static 'images/4-stars.png'%}">
                     {% else %}
-                        {% if user.is_authenticated %}
-                        <a class="btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
-                        {% endif %}
+                    <img class="stars" src="{% static 'images/5-stars.png'%}">
+                    {% endif %}
+                    {% if review.user == user %}
+                    <p>{{ review.review }} - <em>{{ review.user }}</em> - <a href="{% url 'shop:delete_router_review' review.pk %}" style="color: black;">Delete my Review</a></p>
+                    {% else %}
+                    <p>{{ review.review }} - <em>{{ review.user }}</em></p>
                     {% endif %}
                 {% endfor %}
 
                 {% if not router.routerreview_set.all %}
                 <p>No Reviews Yet</p>
                 {% endif %}
-
-                {% if user.is_authenticated and not router.routerreview_set.all%}
+                
+                {% if user.is_authenticated and user not in users %}
                 <a class="btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
                 {% endif %}
             </div>

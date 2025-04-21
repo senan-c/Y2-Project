@@ -138,7 +138,23 @@ def cable_detail(request, cable_id):
 def router_detail(request, router_id):
     router = get_object_or_404(RouterProduct, id=router_id)
     cable = CableProduct.objects.filter(name = router.cable_recommendation)
-    return render(request, 'products/router_product.html', {'router':router, 'cable':cable})
+
+    users = []
+    total = 0
+    count = 0
+
+    for i in RouterReview.objects.all():
+        if i.router == router:
+            users.append(i.user)
+            total += i.rating
+            count += 1
+
+    if total != 0:
+        avg_review = int(total / count)
+
+    else:
+        avg_review = 0
+    return render(request, 'products/router_product.html', {'router':router, 'cable':cable, 'users':users, 'avg_review':avg_review})
     
 def new_booking(request):
     if request.method == 'POST':
@@ -233,9 +249,24 @@ def add_router_review(request, router_id):
     else:
         form = RouterReviewForm()
 
+    total = 0
+    count = 0
+
+    for i in RouterReview.objects.all():
+        if i.router == router:
+            total += i.rating
+            count += 1
+
+    if total != 0:
+        avg_review = int(total / count)
+
+    else:
+        avg_review = 0
+
     context = {
         'router': router,
-        'form': form
+        'form': form,
+        'avg_review': avg_review
     }
     return render(request, "products/add_router_review.html", context)
 
