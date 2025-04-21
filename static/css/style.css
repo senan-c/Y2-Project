@@ -518,15 +518,38 @@ animation: ball624 4s infinite;
   border: 1px solid black !important;
 }
 
-.no_discount {
-  color: black;
-  text-decoration: line-through;
+.discount-block {
+  margin: 1rem 0;
 }
 
-.discount_div {
-  width: 35%;
-  padding: 1%;
-  background-color: lightcyan;
+@media (max-width: 600px) {
+.price-wrapper {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+}
+
+.current-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.old-price {
+  font-size: 1.2rem;
+  color: #888;
+  text-decoration: line-through;
+  margin-top: 0.2rem;
+}
+
+.discount-badge {
+  background-color: #f03e3e;
+  color: white;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
 }
 
 .review-div {
