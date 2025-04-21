@@ -11,6 +11,7 @@ from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import View
 from cart.models import Cart, BookingCartItem
+from .mixins import RefererCheckMixin
 
 class HomePageView(ListView):
     model = CableProduct
@@ -171,6 +172,20 @@ def new_booking(request):
 
     return render(request, 'products/booking.html', {'form': form})
 
+class NewBookingView(RefererCheckMixin, View):
+    def get(self, request):
+        form = BookingForm()
+        return render(request, 'products/booking.html', {'form': form})
+
+    def post(self, request):
+        form = BookingForm(request.POST)
+        if form.is_valid():
+            booking = form.save(commit=False)
+            booking.profile = request.user.profile
+            booking.save()
+            return render(request, 'booking_success.html', {'booking': booking})
+        return render(request, 'products/booking.html', {'form': form})
+
 def edit_cable(request, cable_id):
     cable = CableProduct.objects.get(id=cable_id)
 
@@ -269,6 +284,42 @@ def add_router_review(request, router_id):
         'avg_review': avg_review
     }
     return render(request, "products/add_router_review.html", context)
+
+
+class AddCableReviewView(RefererCheckMixin, View):
+    def get(self, request, cable_id):
+        cable = get_object_or_404(CableProduct, id=cable_id)
+        form = CableReviewForm()
+        return render(request, "products/add_cable_review.html", {'cable': cable, 'form': form})
+
+    def post(self, request, cable_id):
+        cable = get_object_or_404(CableProduct, id=cable_id)
+        form = CableReviewForm(request.POST)
+        if form.is_valid():
+            review = form.save(commit=False)
+            review.cable = cable
+            review.user = request.user
+            review.save()
+            return redirect('shop:cable_detail', cable_id=cable.id)
+        return render(request, "products/add_cable_review.html", {'cable': cable, 'form': form})
+
+
+class AddRouterReviewView(RefererCheckMixin, View):
+    def get(self, request, router_id):
+        router = get_object_or_404(RouterProduct, id=router_id)
+        form = RouterReviewForm()
+        return render(request, "products/add_router_review.html", {'router': router, 'form': form})
+
+    def post(self, request, router_id):
+        router = get_object_or_404(RouterProduct, id=router_id)
+        form = RouterReviewForm(request.POST)
+        if form.is_valid():
+            review = form.save(commit=False)
+            review.router = router
+            review.user = request.user
+            review.save()
+            return redirect('shop:router_detail', router_id=router.id)
+        return render(request, "products/add_router_review.html", {'router': router, 'form': form})
 
 
 class CableReviewDeleteView(DeleteView):
