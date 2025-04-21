@@ -159,7 +159,7 @@ def edit_cable(request, cable_id):
     cable = CableProduct.objects.get(id=cable_id)
 
     if request.method == 'POST':
-        form = CableProductForm(request.POST, instance=cable)
+        form = CableProductForm(request.POST, request.FILES, instance=cable)
         if form.is_valid():
             form.save()
             return redirect('shop:stock_control')
@@ -173,7 +173,7 @@ def edit_router(request, router_id):
     router = RouterProduct.objects.get(id=router_id)
 
     if request.method == 'POST':
-        form = RouterProductForm(request.POST, instance=router)
+        form = RouterProductForm(request.POST, request.FILES, instance=router)
         if form.is_valid():
             form.save()
             return redirect('shop:stock_control')

@@ -230,4 +230,3 @@ def edit_profile(request, pk):
         form = ProfileEditForm(instance=profile)
 
     return render(request, 'registration/edit_profile.html', {'form':form})
-
