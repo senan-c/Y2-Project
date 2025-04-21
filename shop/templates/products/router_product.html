@@ -214,6 +214,9 @@
                 {% else %}
                     <a class="btn-dark" href="{% url 'accounts:add_wishlist_router' router.id %}">Add to Wishlist</a>
                 {% endif %}
+            {% else %}
+                <h5><b>You're not logged in.</b> Click <a href="{% url 'login' %}">here</a> to login</h5>
+                <h5><b>Don't have an account?</b> Click <a href="{% url 'accounts:signup' %}">here</a> to signup</h5>
             {% endif %}
 
             <div class="review">

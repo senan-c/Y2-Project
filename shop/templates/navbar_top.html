@@ -237,7 +237,7 @@
   <div class="nav-center">
     <div class="inputbox">
       <form method="GET" action="{% url 'shop:search_results' %}">
-        <input name="q" type="text" placeholder="Search" value="{{ request.GET.q }}">
+        <input name="q" type="text" placeholder="Search" value="{{ request.GET.q }}" id="searchVal">
       </form>
       <i class="fa fa-search"></i>
     </div>

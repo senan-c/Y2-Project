@@ -140,7 +140,9 @@ Home Page
         <div class="card-body">
             <h5 class="card-title">{{ cable.name }}</h5>
             <p class="card-text">€{{ cable.price }}</p>
-            <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Cable</a>
+            <br>
+            <br>
+            <a href="{{ cable.get_absolute_url }}" class="btn btn-dark product-button-home">Show Cable</a>
         </div>
       </div>
     {% endfor %}

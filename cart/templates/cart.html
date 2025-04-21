@@ -329,17 +329,20 @@ Cart - Network Solutions
                     <span>Total:</span><span><strong>€{{ total|floatformat:"2" }}</strong></span>
                     {% endif %}
                 </div>
+                {% if not voucher %}
                 <form method="POST" action="{% url 'vouchers:apply' %}">
                     {% csrf_token %}
                     {{ voucher_apply_form }}
+                    <br>
                     <input type="submit" value="Apply">
                 </form>
-                {% if voucher %}
+                {% else %}
                 <form action="{% url 'vouchers:remove' %}" method="POST" style="margin-top: 10px;">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-danger">Remove Voucher</button>
+                    <input type="submit" value="Remove">
                 </form>
                 {% endif %}
+                <br>
                 <div class="checkout--footer">
                     <label class="price">
                         <strong>

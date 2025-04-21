@@ -213,7 +213,8 @@ All Products
             <div class="card-body">
                 <h5 class="card-title">{{ cable.name }}</h5>
                 <p class="card-text">€{{ cable.price }}</p>
-                <a href="{{ cable.get_absolute_url }}" class="btn btn-dark">Show Cable</a>
+                <br>
+                <a href="{{ cable.get_absolute_url }}" class="btn btn-dark product-button">Show Cable</a>
             </div>
         </div>
         {% endfor %}
@@ -224,7 +225,8 @@ All Products
             <div class="card-body">
                 <h5 class="card-title">{{ router.name }}</h5>
                 <p class="card-text">€{{ router.price }}</p>
-                <a href="{{ router.get_absolute_url }}" class="btn btn-dark">Show Router</a>
+                <br>
+                <a href="{{ router.get_absolute_url }}" class="btn btn-dark product-button">Show Router</a>
             </div>
         </div>
         {% endfor %}
@@ -246,4 +248,7 @@ All Products
 </nav>
 {% endif %}
 
+<script>
+    document.getElementById("searchVal").value = null;
+</script>
 {% endblock content %}

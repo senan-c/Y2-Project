@@ -197,12 +197,15 @@ Cable Product
             <a class="btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
             {% endif %}
             {% if user.is_authenticated %}
-            <a class="btn-dark" href="{% url 'cart:add_cart_cable' cable.id %}">Add to Cart</a>
-            {% if cable in user.profile.cable_wishlist.all %}
-            <a class="btn-dark" href="{% url 'accounts:remove_wishlist_cable' cable.id %}">Delete from Wishlist</a>
+                <a class="btn-dark" href="{% url 'cart:add_cart_cable' cable.id %}">Add to Cart</a>
+                {% if cable in user.profile.cable_wishlist.all %}
+                <a class="btn-dark" href="{% url 'accounts:remove_wishlist_cable' cable.id %}">Delete from Wishlist</a>
+                {% else %}
+                <a class="btn-dark" href="{% url 'accounts:add_wishlist_cable' cable.id %}">Add to Wishlist</a>
+                {% endif %}
             {% else %}
-            <a class="btn-dark" href="{% url 'accounts:add_wishlist_cable' cable.id %}">Add to Wishlist</a>
-            {% endif %}
+            <h5><b>You're not logged in.</b> Click <a href="{% url 'login' %}">here</a> to login</h5>
+            <h5><b>Don't have an account?</b> Click <a href="{% url 'accounts:signup' %}">here</a> to signup</h5>
             {% endif %}
 
             <div class="review">
