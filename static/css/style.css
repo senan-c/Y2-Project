@@ -519,12 +519,11 @@ animation: ball624 4s infinite;
 }
 
 .no_discount {
-  color: hotpink;
+  color: black;
   text-decoration: line-through;
 }
 
 .discount_div {
-  border: solid 3px hotpink;
   width: 35%;
   padding: 1%;
   background-color: lightcyan;
