@@ -117,7 +117,23 @@ class FilterRouterListView(ListView):
 
 def cable_detail(request, cable_id):
     cable = get_object_or_404(CableProduct, id=cable_id)
-    return render(request, 'products/cable_product.html', {'cable':cable})
+    users = []
+    total = 0
+    count = 0
+
+    for i in CableReview.objects.all():
+        if i.cable == cable:
+            users.append(i.user)
+            total += i.rating
+            count += 1
+
+    if total != 0:
+        avg_review = int(total / count)
+
+    else:
+        avg_review = 0
+
+    return render(request, 'products/cable_product.html', {'cable':cable, 'users':users, 'avg_review':avg_review})
 
 def router_detail(request, router_id):
     router = get_object_or_404(RouterProduct, id=router_id)
@@ -181,9 +197,24 @@ def add_cable_review(request, cable_id):
     else:
         form = CableReviewForm()
 
+    total = 0
+    count = 0
+
+    for i in CableReview.objects.all():
+        if i.cable == cable:
+            total += i.rating
+            count += 1
+
+    if total != 0:
+        avg_review = int(total / count)
+
+    else:
+        avg_review = 0
+
     context = {
         'cable': cable,
-        'form': form
+        'form': form,
+        'avg_review':avg_review
     }
     return render(request, "products/add_cable_review.html", context)
 

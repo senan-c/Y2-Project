@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load mathfilters %}
 {% load crispy_forms_tags %}
 {% block title %}
     Cable Product
@@ -131,7 +132,7 @@
     .rating input:checked~label,
     .rating label:hover,
     .rating label:hover~label {
-        color: #6f00ff;
+        color: green;
         transition: color 0.3s;
     }
 
@@ -144,52 +145,90 @@
         </div>
         <div class="product-details">
             <h2>{{ cable.name }}</h2>
+            {% if cable.name == 'Cat6 U/UTP LSZH B2ca Solid Cable 305m' or cable.name == 'Cat6 UTP LSOH Solid Core Cable 305m (Box)' %}
+            <div class="discount_div rounded">
+                <h3 style="color: hotpink;">10% Discount!</h3>
+                <h3 class="no_discount">€{{ cable.price|mul:"1.1"|floatformat:"2" }}</h3>
+            </div>
+            {% endif %}
             <h3>€{{ cable.price }}</h3>
+            {% if avg_review > 0 %}
+                {% if avg_review == 1%}
+                <img class="stars-large-review" src="{% static 'images/1-star.png'%}">
+                {% elif avg_review == 2 %}
+                <img class="stars-large-review" src="{% static 'images/2-stars.png'%}">
+                {% elif avg_review == 3 %}
+                <img class="stars-large-review" src="{% static 'images/3-stars.png'%}">
+                {% elif avg_review == 4 %}
+                <img class="stars-large-review" src="{% static 'images/4-stars.png'%}">
+                {% else %}
+                <img class="stars-large-review" src="{% static 'images/5-stars.png'%}">
+                {% endif %}
+            {% else %}
+            <h3>No Reviews Yet</h3>
+            {% endif %}
+            <br>
+            <br>
             <p><strong>Category:</strong> {{ cable.category }}</p>
-            <p><strong>Maximum Speed:</strong> {{ cable.num_of_ports }}</p>
+            <p><strong>Maximum Speed:</strong> {{ cable.max_speed }} Mbps</p>
             <p><strong>Maximum Bandwidth:</strong> {{ cable.max_bandwidth }}</p>
             <p><strong>Shielding:</strong> {{ cable.shielding }}</p>
             <p><strong>Official Standard:</strong> {{ cable.official_standard|yesno:"Yes,No" }}</p>
             {% if is_manager %}
-            <a class="btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
+                <a class="btn-dark" href="{% url 'shop:edit_cable' cable.id %}">Edit</a>
             {% endif %}
-            <a class="btn-dark" href="{% url 'cart:add_cart_cable' cable.id %}">Add to Cart</a>
+            {% if user.is_authenticated %}
+                <a class="btn-dark" href="{% url 'cart:add_cart_cable' cable.id %}">Add to Cart</a>
+                {% if cable in user.profile.cable_wishlist.all %}
+                    <a class="btn-dark" href="{% url 'accounts:remove_wishlist_cable' cable.id %}">Delete from Wishlist</a>
+                {% else %}
+                    <a class="btn-dark" href="{% url 'accounts:add_wishlist_cable' cable.id %}">Add to Wishlist</a>
+                {% endif %}
+            {% endif %}
 
             <div class="review">
                 <h3>Reviews:</h3>
                 {% for review in cable.cablereview_set.all %}
-                    <p> {{ review }} - <em>{{ review.user }}</em></p>
-                    {% if review.user == user %}
-                    <a href="{% url 'shop:delete_cable_review' review.pk %}" class="btn-dark btn-dark-danger">Delete my Review</a>
+                    {% if review.rating == 1%}
+                    <img class="stars" src="{% static 'images/1-star.png'%}">
+                    {% elif review.rating == 2 %}
+                    <img class="stars" src="{% static 'images/2-stars.png'%}">
+                    {% elif review.rating == 3 %}
+                    <img class="stars" src="{% static 'images/3-stars.png'%}">
+                    {% elif review.rating == 4 %}
+                    <img class="stars" src="{% static 'images/4-stars.png'%}">
                     {% else %}
-                        {% if user.is_authenticated %}
-                        <a class="btn-dark" href="{% url 'shop:add_cable_review' cable.id %}">Add Review</a>
-                        {% endif %}
+                    <img class="stars" src="{% static 'images/5-stars.png'%}">
                     {% endif %}
+                    <p>{{ review.review }} - <em>{{ review.user }}</em></p>
                 {% endfor %}
 
                 {% if not cable.cablereview_set.all %}
                 <p>No Reviews Yet</p>
                 {% endif %}
             <br>
-            <p><b>Add Review:</b></p>
-            <form action="" method="post">
-                <div class="rating">
-                    <input value="5" name="rating" id="star5" type="radio">
-                    <label for="star5"></label>
-                    <input value="4" name="rating" id="star4" type="radio">
-                    <label for="star4"></label>
-                    <input value="3" name="rating" id="star3" type="radio">
-                    <label for="star3"></label>
-                    <input value="2" name="rating" id="star2" type="radio">
-                    <label for="star2"></label>
-                    <input value="1" name="rating" id="star1" type="radio">
-                    <label for="star1"></label>
-                </div>
-                {% csrf_token %}
-                {{ form|crispy }}
-                <button class="btn btn-dark" type="submit">Add</button>
-            </form>
+            <div class="review-div rounded">
+                <p><b>Add Review:</b></p>
+                <form action="" method="post">
+                    <div class="rating">
+                        <input value="5" name="rating" id="star5" type="radio">
+                        <label for="star5"></label>
+                        <input value="4" name="rating" id="star4" type="radio">
+                        <label for="star4"></label>
+                        <input value="3" name="rating" id="star3" type="radio">
+                        <label for="star3"></label>
+                        <input value="2" name="rating" id="star2" type="radio">
+                        <label for="star2"></label>
+                        <input value="1" name="rating" id="star1" type="radio">
+                        <label for="star1"></label>
+                    </div>
+                    {% csrf_token %}
+                    <br>
+                    <input type="textbox" name="review" id="review" placeholder="Your review..." style="width: 80%; height: 50%;">
+                    <br>
+                    <br>
+                    <button class="btn btn-dark" type="submit">Add</button>
+                </form>
             </div>
         </div>
     </div>

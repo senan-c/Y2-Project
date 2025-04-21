@@ -123,6 +123,23 @@
             </div>
             {% endif %}
             <h3>€{{ cable.price }}</h3>
+            {% if avg_review > 0 %}
+                {% if avg_review == 1%}
+                <img class="stars-large" src="{% static 'images/1-star.png'%}">
+                {% elif avg_review == 2 %}
+                <img class="stars-large" src="{% static 'images/2-stars.png'%}">
+                {% elif avg_review == 3 %}
+                <img class="stars-large" src="{% static 'images/3-stars.png'%}">
+                {% elif avg_review == 4 %}
+                <img class="stars-large" src="{% static 'images/4-stars.png'%}">
+                {% else %}
+                <img class="stars-large" src="{% static 'images/5-stars.png'%}">
+                {% endif %}
+            {% else %}
+            <h3>No Reviews Yet</h3>
+            {% endif %}
+            <br>
+            <br>
             <p><strong>Category:</strong> {{ cable.category }}</p>
             <p><strong>Maximum Speed:</strong> {{ cable.max_speed }} Mbps</p>
             <p><strong>Maximum Bandwidth:</strong> {{ cable.max_bandwidth }}</p>
@@ -143,13 +160,21 @@
             <div class="review">
                 <h3>Reviews:</h3>
                 {% for review in cable.cablereview_set.all %}
-                <p>{{ review.review }} - <em>{{ review.user }}</em> - <strong>{{ review.rating }} ★</strong></p>
-                    {% if review.user == user %}
-                    <a href="{% url 'shop:delete_cable_review' review.pk %}" class="btn-dark btn-dark-danger">Delete my Review</a>
+                    {% if review.rating == 1%}
+                    <img class="stars" src="{% static 'images/1-star.png'%}">
+                    {% elif review.rating == 2 %}
+                    <img class="stars" src="{% static 'images/2-stars.png'%}">
+                    {% elif review.rating == 3 %}
+                    <img class="stars" src="{% static 'images/3-stars.png'%}">
+                    {% elif review.rating == 4 %}
+                    <img class="stars" src="{% static 'images/4-stars.png'%}">
                     {% else %}
-                        {% if user.is_authenticated %}
-                        <a class="btn-dark" href="{% url 'shop:add_cable_review' cable.id %}">Add Review</a>
-                        {% endif %}
+                    <img class="stars" src="{% static 'images/5-stars.png'%}">
+                    {% endif %}
+                    {% if review.user == user %}
+                    <p>{{ review.review }} - <em>{{ review.user }}</em> - <a href="{% url 'shop:delete_cable_review' review.pk %}" style="color: black;">Delete my Review</a></p>
+                    {% else %}
+                    <p>{{ review.review }} - <em>{{ review.user }}</em></p>
                     {% endif %}
                 {% endfor %}
 
@@ -157,7 +182,7 @@
                 <p>No Reviews Yet</p>
                 {% endif %}
                 
-                {% if user.is_authenticated and not cable.cablereview_set.all%}
+                {% if user.is_authenticated and user not in users %}
                 <a class="btn-dark" href="{% url 'shop:add_cable_review' cable.id %}">Add Review</a>
                 {% endif %}
             </div>

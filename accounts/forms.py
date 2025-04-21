@@ -5,7 +5,7 @@ from .models import CustomUser, Profile
 class CustomUserCreationForm(UserCreationForm):
     class Meta:
         model = CustomUser
-        fields = ('username', 'email', 'date_of_birth',)
+        fields = ('username', 'first_name', 'last_name', 'email', 'date_of_birth',)
 
     def save(self, commit=True):
         user = super().save(commit=False)
