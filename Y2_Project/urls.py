@@ -23,7 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('django.contrib.auth.urls')),
     path('accounts/', include('accounts.urls')),
-    path('', include('shop.urls')),
+    path('', include('shop.urls', namespace='shop')),
     path('cart/', include('cart.urls')),
     path("network-speed/", include("network_speed.urls", namespace="network_speed")),
     path('vouchers/', include('vouchers.urls')),

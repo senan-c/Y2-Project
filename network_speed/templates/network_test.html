@@ -29,6 +29,11 @@
             </select>
         </div>
 
+        <div id="authError" class="alert alert-danger mt-3" style="display: none;">
+            You need to sign in to conduct the speed test.
+            <a href="/accounts/login/" class="btn btn-primary btn-sm mt-2">Sign In</a>
+        </div>
+
         <h6>2. Next, click the "Start Test" button and sit back and wait while we conduct our test</h6>
         <button type="submit" id="button-fix" class="btn btn-primary mt-3 mx-auto d-block" onclick="startSpeedTest()">Start Test</button>
         <div class="d-flex justify-content-center align-items-center mt-4">
@@ -88,6 +93,13 @@
     }
 
     function startSpeedTest() {
+        const isAuthenticated = {{ user.is_authenticated|yesno:"true,false" }}; // Pass from Django context
+
+        if (!isAuthenticated) {
+            document.getElementById("authError").style.display = "block";
+            return;
+        }
+
         document.getElementById("loader").style.display = "block";
         var serverId = document.getElementById('serverSelect').value;
         document.getElementById("speedInfo").innerText = "Testing...";

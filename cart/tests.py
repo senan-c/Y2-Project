@@ -13,33 +13,34 @@ class CartViewTests(TestCase):
         self.cable_product = CableProduct.objects.create(
             name='Test Cable',
             price=100.00,
-            category = Category.objects.create(name='Ethernet'),
+            category=Category.objects.create(name='Ethernet'),
             max_speed=1000,
             max_bandwidth=500,
             shielding='F/UTP',
             official_standard=True,
-            img= 'test.jpg',
-            stock = 10
+            img='test.jpg',
+            stock=10
         )
         self.router_product = RouterProduct.objects.create(
-            name= 'Test Router',
-            price= 100.00,
-            connectivity_type= 'Wi-Fi',
-            num_of_ports= 5,
-            transfer_rate= '2000 megabits per second',
-            frequency_band= '100 11 AB',
-            lan_port_bandwidth= 5,
-            max_upstream_rate= '2000 megabits per second',
-            security_protocol= 'WPA2 or higher',
-            frequency= 5,
-            operate_system= 'Custom Router OS',
-            antenna_type= 'Fixed',
-            img= 'test.jpg',
-            stock= 10
+            name='Test Router',
+            price=100.00,
+            connectivity_type='Wi-Fi',
+            num_of_ports=5,
+            transfer_rate='2000 megabits per second',
+            frequency_band='100 11 AB',
+            lan_port_bandwidth=5,
+            max_upstream_rate='2000 megabits per second',
+            security_protocol='WPA2 or higher',
+            frequency=5,
+            operate_system='Custom Router OS',
+            antenna_type='Fixed',
+            img='test.jpg',
+            stock=10
         )
         self.booking = Booking.objects.create(
             name='Test Booking',
-            booking_date='2024-03-01 12:00:00',
+            booking_date='2024-03-01',  # Correct format for DateField
+            booking_time='12:00:00',  # Separate time field
             location='Test Location',
             eircode='D4AB21',
             phone_number='1234567890'
