@@ -541,6 +541,7 @@ animation: ball624 4s infinite;
   color: #888;
   text-decoration: line-through;
   margin-top: 0.2rem;
+  margin-left: 0.5rem;
 }
 
 .discount-badge {
@@ -566,8 +567,8 @@ animation: ball624 4s infinite;
 }
 
 .stars-large {
-  height: 7%;
-  width: 28%;
+  height: 8%;
+  width: 30%;
 }
 
 .stars-large-review {

@@ -145,13 +145,18 @@
         </div>
         <div class="product-details">
             <h2>{{ cable.name }}</h2>
-            {% if cable.name == 'Cat6 U/UTP LSZH B2ca Solid Cable 305m' or cable.name == 'Cat6 UTP LSOH Solid Core Cable 305m (Box)' %}
-            <div class="discount_div rounded">
-                <h3 style="color: hotpink;">10% Discount!</h3>
-                <h3 class="no_discount">€{{ cable.price|mul:"1.1"|floatformat:"2" }}</h3>
+            {% if cable.name == 'Cat6 U/UTP LSZH B2ca Solid Cable 305m' or cable.name == 'Cat6 UTP LSOH Solid Core Cable 305m (Box)' or cable.name == 'Premium CAT 5 100m Ethernet Cable Roll' %}
+            <div class="discount-block">
+                <div class="price-wrapper">
+                    <span class="current-price">€{{ cable.price }}</span>
+                    <span class="old-price">€{{ cable.price|mul:"1.1"|floatformat:"2" }}</span>
+                    <span class="discount-badge">-10%</span>
+                </div>
             </div>
+            {% else %}
+                <span class="current-price">€{{ cable.price }}</span>
+                <br>
             {% endif %}
-            <h3>€{{ cable.price }}</h3>
             {% if avg_review > 0 %}
                 {% if avg_review == 1%}
                 <img class="stars-large" src="{% static 'images/1-star.png'%}">

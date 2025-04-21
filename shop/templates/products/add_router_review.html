@@ -151,12 +151,17 @@ Router Product
         <div class="product-details">
             <h2>{{ router.name }}</h2>
             {% if router.name == 'Check Point CPAP-SG4400-NGFW Router' or router.name == 'TP-Link Archer NX200 5G AX1800 Wireless Dual-Band Gigabit Router' %}
-            <div class="discount_div rounded">
-                <h3 style="color: hotpink;">10% Discount!</h3>
-                <h3 class="no_discount">€{{ router.price|mul:"1.1"|floatformat:"2" }}</h3>
+            <div class="discount-block">
+                <div class="price-wrapper">
+                    <span class="current-price">€{{ router.price }}</span>
+                    <span class="old-price">€{{ router.price|mul:"1.1"|floatformat:"2" }}</span>
+                    <span class="discount-badge">-10%</span>
+                </div>
             </div>
+            {% else %}
+                <span class="current-price">€{{ router.price }}</span>
+                <br>
             {% endif %}
-            <h3>€{{ router.price }}</h3>
             {% if avg_review > 0 %}
                 {% if avg_review == 1%}
                 <img class="stars-large-review" src="{% static 'images/1-star.png'%}">
