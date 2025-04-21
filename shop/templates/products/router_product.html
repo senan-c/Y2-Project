@@ -115,10 +115,50 @@
         height: 7%;
         width: 32%;
     }
+    .breadcrumb-nav {
+        background-color: #f0f5f0;
+        padding: 0.75rem 1.25rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .breadcrumb {
+        margin-bottom: 0;
+        background: none;
+        padding: 0;
+    }
+
+    .breadcrumb-item {
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .breadcrumb-item a {
+        color: #041902;
+        text-decoration: none;
+    }
+
+    .breadcrumb-item a:hover {
+        text-decoration: underline;
+        color: #0d1b6f;
+    }
+
+    .breadcrumb-item.active {
+        color: #6c757d;
+    }
 
 </style>
 
 <section class="main-wrap">
+    <div style="width: 100%;">
+        <nav aria-label="breadcrumb" class="breadcrumb-nav">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'shop:all_products' %}">Back To Products</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ router.name }}</li>
+            </ol>
+        </nav>
+    </div>
     <div class="product">
         <div class="images">
             <img src="{{ router.img.url }}" alt="Router Image">

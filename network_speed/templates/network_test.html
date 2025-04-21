@@ -8,8 +8,95 @@
 {% block title %}Internet Speed Test{% endblock %}
 
 {% block content %}
+<style>
+    body {
+        background-color: #f4f7fc;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .container {
+        background-color: #ffffff;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .title-container {
+        background-color: #041902;
+        color: #ffffff;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .title-container h1 {
+        font-size: 2.5rem;
+        font-weight: bold;
+    }
+
+    .title-container h6 {
+        font-size: 1.1rem;
+        color: #cfcfcf;
+        margin-top: 1rem;
+    }
+
+    label, h6 {
+        color: #333;
+        font-weight: 500;
+    }
+
+    .form-control, select {
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        padding: 0.5rem;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .btn-primary {
+        background-color: #041902;
+        border-color: #041902;
+        padding: 0.7rem 1.5rem;
+        font-weight: bold;
+        font-size: 1rem;
+        border-radius: 8px;
+    }
+
+    .btn-primary:hover {
+        background-color: #063207;
+        border-color: #063207;
+    }
+
+    #gaugeChart {
+        width: 350px !important;
+        height: 300px !important;
+    }
+
+    #speedInfo {
+        font-size: 1.2rem;
+        font-weight: 500;
+        color: #333;
+    }
+
+    #cableSuggestion {
+        background-color: #e8f5e9;
+        border-left: 5px solid #041902;
+        padding: 1rem;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    #cableSuggestion h5 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #041902;
+    }
+
+</style>
 <div class="container text-center mt-5 rounded">
-    <div class="title-container" style="background-color: lightgrey;">
+    <div class="title-container">
         <h1>Internet Speed Test</h1>
         <h6>Here you can test your internets speed capability and we can then determine the best cable we can offer you for your connection!</h6> 
         {% if error %}
@@ -17,7 +104,7 @@
         {% endif %}
     </div>
     
-    <div class="container text-center mt-5 rounded" style="background-color: lightgrey;">
+    <div class="container text-center mt-5 rounded">
         <h6>1. To get started, first choose a server you would like to test your speed with or leave at Default Server to test against our server</h6>
         <label for="serverSelect">Select a server:</label>
         <div class="custom-select-wrapper mt-3">
@@ -27,11 +114,6 @@
                     <option value="{{ server.id }}">{{ server.name }} ({{ server.country }})</option>
                 {% endfor %}
             </select>
-        </div>
-
-        <div id="authError" class="alert alert-danger mt-3" style="display: none;">
-            You need to sign in to conduct the speed test.
-            <a href="/accounts/login/" class="btn btn-primary btn-sm mt-2">Sign In</a>
         </div>
 
         <h6>2. Next, click the "Start Test" button and sit back and wait while we conduct our test</h6>

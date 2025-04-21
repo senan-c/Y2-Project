@@ -135,7 +135,7 @@ position: absolute;
 bottom: 0;
 width: 10px;
 height: 50%;
-background: #1a237e;
+background: #064b2d;
 transform-origin: center bottom;
 box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
 }
@@ -181,7 +181,7 @@ bottom: 10px;
 left: 0;
 width: 10px;
 height: 10px;
-background: rgb(255, 255, 255);
+background: #064b2d;
 border-radius: 50%;
 -webkit-animation: ball624 4s infinite;
 animation: ball624 4s infinite;
@@ -541,7 +541,6 @@ animation: ball624 4s infinite;
   color: #888;
   text-decoration: line-through;
   margin-top: 0.2rem;
-  margin-left: 0.5rem;
 }
 
 .discount-badge {
@@ -552,6 +551,7 @@ animation: ball624 4s infinite;
   border-radius: 5px;
   font-size: 0.9rem;
 }
+
 
 .review-div {
   border: solid 1px black;
@@ -567,11 +567,33 @@ animation: ball624 4s infinite;
 }
 
 .stars-large {
-  height: 8%;
-  width: 30%;
+  height: 7%;
+  width: 28%;
 }
 
 .stars-large-review {
   height: 5%;
   width: 30%;
+}
+ul.breadcrumb {
+  padding: 10px 16px;
+  list-style: none;
+  background-color: #eee;
+}
+ul.breadcrumb li {
+  display: inline;
+  font-size: 18px;
+}
+ul.breadcrumb li+li:before {
+  padding: 8px;
+  color: black;
+  content: "/\00a0";
+}
+ul.breadcrumb li a {
+  color: #000;
+  text-decoration: none;
+}
+ul.breadcrumb li a:hover {
+  color: green;
+  text-decoration: underline;
 }
