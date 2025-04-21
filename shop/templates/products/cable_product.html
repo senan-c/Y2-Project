@@ -138,10 +138,10 @@
                 {% else %}
                 <img class="stars-large" src="{% static 'images/5-stars.png'%}">
                 {% endif %}
+                <br>
             {% else %}
-            <h3>No Reviews Yet</h3>
+            <h4 style="color: gray;"><em>No Reviews Yet</em></h4>
             {% endif %}
-            <br>
             <br>
             <p><strong>Category:</strong> {{ cable.category }}</p>
             <p><strong>Maximum Speed:</strong> {{ cable.max_speed }} Mbps</p>

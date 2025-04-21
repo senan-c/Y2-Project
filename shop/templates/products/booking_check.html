@@ -20,6 +20,7 @@
         padding: 30px;
         border-radius: 10px;
         box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: center;
     }
 
     h1 {
@@ -71,6 +72,20 @@
         transition: background 0.3s;
     }
 
+    .booking-button {
+        background-color: #041902;
+        color: white;
+        border-radius: 20px;
+        padding: 8px 15px;
+        text-decoration: none;
+        font-size: 20px;
+        display: inline-block;
+        margin-top: 0;
+        text-align: center;
+        transition: background 0.3s;
+        width: 30%;
+    }
+
     .btn-dark:hover {
         background-color: #041902;
     }
@@ -115,8 +130,14 @@
             </tbody>
         </table>
     {% else %}
+        <p>At Network Solutions we strive to ensure our clients have the best experience with our products possible</p>
+        <p>This is why we are now offering in-person Bookings for all our clients</p>
+        <p>Starting at just €100 we can fully facilitate the planning and installation of your newest network.</p>
+        <img class="rounded" src="{% static 'images/booking_ad.jpg'%}" style="width: 60%;">
+        <br>
+        <br>
         <p>You have not placed a booking yet</p>
-        <p><a href="{% url 'shop:new_booking' %}" class="btn btn-dark">Make a Booking</a></p>
+        <p><a href="{% url 'shop:new_booking' %}" class="btn btn-dark booking-button">Make a Booking</a></p>
     {% endif %}
 </div>
 
