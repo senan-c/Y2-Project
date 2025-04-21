@@ -130,21 +130,20 @@ Cable Product
             </div>
             {% endif %}
             {% if avg_review > 0 %}
-            {% if avg_review == 1%}
-            <img class="stars-large" src="{% static 'images/1-star.png'%}">
-            {% elif avg_review == 2 %}
-            <img class="stars-large" src="{% static 'images/2-stars.png'%}">
-            {% elif avg_review == 3 %}
-            <img class="stars-large" src="{% static 'images/3-stars.png'%}">
-            {% elif avg_review == 4 %}
-            <img class="stars-large" src="{% static 'images/4-stars.png'%}">
+                {% if avg_review == 1%}
+                <img class="stars-large" src="{% static 'images/1-star.png'%}">
+                {% elif avg_review == 2 %}
+                <img class="stars-large" src="{% static 'images/2-stars.png'%}">
+                {% elif avg_review == 3 %}
+                <img class="stars-large" src="{% static 'images/3-stars.png'%}">
+                {% elif avg_review == 4 %}
+                <img class="stars-large" src="{% static 'images/4-stars.png'%}">
+                {% else %}
+                <img class="stars-large" src="{% static 'images/5-stars.png'%}">
+                {% endif %}
             {% else %}
-            <img class="stars-large" src="{% static 'images/5-stars.png'%}">
+            <h4 style="color: gray;"><em>No Reviews Yet</em></h4>
             {% endif %}
-            {% else %}
-            <h3>No Reviews Yet</h3>
-            {% endif %}
-            <br>
             <br>
             <p><strong>Category:</strong> {{ cable.category }}</p>
             <p><strong>Maximum Speed:</strong> {{ cable.max_speed }} Mbps</p>

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load mathfilters %}
 {% load crispy_forms_tags %}
 {% block title %}
 Router Product
@@ -19,10 +20,6 @@ Router Product
         background-color: #f4f7fc;
     }
 
-    .checked {
-        color: orange;
-    }
-
     .main-wrap {
         width: 90%;
         max-width: 1200px;
@@ -39,7 +36,7 @@ Router Product
         background: white;
         padding: 2rem;
         border-radius: 12px;
-        border: none;
+        border: none; 
     }
 
     .images img {
@@ -96,7 +93,7 @@ Router Product
         background: white;
         border-radius: 12px;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-        margin-left: 30%;
+        margin-left: 30%;        
         margin-right: 30%;
     }
 
@@ -112,6 +109,38 @@ Router Product
         color: #333;
     }
 
+    .rating {
+        display: inline-block;
+    }
+
+    .rating input {
+        display: none;
+    }
+
+    .rating label {
+        float: right;
+        cursor: pointer;
+        color: #ccc;
+        transition: color 0.3s;
+    }
+
+    .rating label:before {
+        content: '\2605';
+        font-size: 30px;
+    }
+
+    .rating input:checked~label,
+    .rating label:hover,
+    .rating label:hover~label {
+        color: green;
+        transition: color 0.3s;
+    }
+
+    .stars-large-review {
+        height: 5%;
+        width: 33%;
+    }
+
 </style>
 
 <section class="main-wrap">
@@ -120,53 +149,100 @@ Router Product
             <img src="{{ router.img.url }}" alt="Router Image">
         </div>
         <div class="product-details">
-            <h1>{{router.name}}</h1>
-            <p>Price: €{{router.price}}</p>
-            <p>Connectivity Type: {{router.connectivity_type}}</p>
-            <p>Number of Ports: {{router.num_of_ports}}</p>
-            <p>Transfer Rate: {{router.transfer_rate}}</p>
-            <p>Frequency Band: {{router.frequency_band}}</p>
-            <p>LAN Port Bandwidth: {{router.lan_port_bandwidth}}</p>
-            <p>Max Upstream Rate: {{router.max_upstream_rate}}</p>
-            <p>Security Protocol: {{router.security_protocol}}</p>
-            <p>Frequency: {{router.frequency}}</p>
-            <p>Operating System: {{router.operate_system}}</p>
-            <p>Antenna Type: {{router.antenna_type}}</p>
+            <h2>{{ router.name }}</h2>
+            {% if router.name == 'Check Point CPAP-SG4400-NGFW Router' or router.name == 'TP-Link Archer NX200 5G AX1800 Wireless Dual-Band Gigabit Router' %}
+            <div class="discount_div rounded">
+                <h3 style="color: hotpink;">10% Discount!</h3>
+                <h3 class="no_discount">€{{ router.price|mul:"1.1"|floatformat:"2" }}</h3>
+            </div>
+            {% endif %}
+            <h3>€{{ router.price }}</h3>
+            {% if avg_review > 0 %}
+                {% if avg_review == 1%}
+                <img class="stars-large-review" src="{% static 'images/1-star.png'%}">
+                {% elif avg_review == 2 %}
+                <img class="stars-large-review" src="{% static 'images/2-stars.png'%}">
+                {% elif avg_review == 3 %}
+                <img class="stars-large-review" src="{% static 'images/3-stars.png'%}">
+                {% elif avg_review == 4 %}
+                <img class="stars-large-review" src="{% static 'images/4-stars.png'%}">
+                {% else %}
+                <img class="stars-large-review" src="{% static 'images/5-stars.png'%}">
+                {% endif %}
+                <br>
+            {% else %}
+            <h4 style="color: gray;"><em>No Reviews Yet</em></h4>
+            {% endif %}
+            <br>
+            <p><strong>Connectivity Type:</strong> {{ router.connectivity_type }}</p>
+            <p><strong>Number of Ports:</strong> {{ router.num_of_ports }} port(s)</p>
+            <p><strong>Speed:</strong> {{ router.transfer_rate }} Mbps</p>
+            <p><strong>Security:</strong> {{ router.security_protocol }}</p>
+            <p><strong>Frequency Band:</strong> {{router.frequency_band}}</p>
+            <p><strong>LAN Port Bandwidth:</strong> {{router.lan_port_bandwidth}} Mbps</p>
+            <p><strong>Max Upstream Rate:</strong> {{router.max_upstream_rate}}</p>
+            <p><strong>Frequency:</strong> {{router.frequency}} Ghz</p>
+            <p><strong>Operating System:</strong> {{router.operate_system}}</p>
+            <p><strong>Antenna Type:</strong> {{router.antenna_type}}</p>
             {% if is_manager %}
             <a class="btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
             {% endif %}
-            <a class="btn-dark" href="{% url 'cart:add_cart_router' router.id %}">Add to Cart</a>
-
-            <div class="review">
-                <h3>Reviews:</h3>
-                {% for review in router.routerreview_set.all %}
-                <p> {{ review }} - <em>{{ review.user }}</em></p>
-                {% if review.user == user %}
-                <a href="{% url 'shop:delete_router_review' review.pk %}" class="btn-dark btn-dark-danger">Delete my
-                    Review</a>
+            {% if user.is_authenticated %}
+                <a class="btn-dark" href="{% url 'cart:add_cart_router' router.id %}">Add to Cart</a>
+                {% if router in user.profile.router_wishlist.all %}
+                    <a class="btn-dark" href="{% url 'accounts:remove_wishlist_router' router.id %}">Delete from Wishlist</a>
                 {% else %}
-                {% if user.is_authenticated %}
-                <a class="btn-dark" href="{% url 'shop:add_router_review' router.id %}">Add Review</a>
+                    <a class="btn-dark" href="{% url 'accounts:add_wishlist_router' router.id %}">Add to Wishlist</a>
                 {% endif %}
-                {% endif %}
-                {% endfor %}
+            {% endif %}
 
-                {% if not router.routerreview_set.all %}
+            {% if not router.routerreview_set.all %}
                 <p>No Reviews Yet</p>
-                {% endif %}
+            {% endif %}
                 <br>
-                <p><b>Add Review:</b></p>
-                <form action="" method="post">
-                    <h2>Star Rating</h2>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star checked"></span>
-                    <span class="fa fa-star"></span>
-                    <span class="fa fa-star"></span>
-                    {% csrf_token %}
-                    {{ form|crispy }}
-                    <button class="btn btn-dark" type="submit">Add</button>
-                </form>
+                <div class="review">
+                    <h3>Reviews:</h3>
+                    {% for review in router.routerreview_set.all %}
+                        {% if review.rating == 1%}
+                        <img class="stars" src="{% static 'images/1-star.png'%}">
+                        {% elif review.rating == 2 %}
+                        <img class="stars" src="{% static 'images/2-stars.png'%}">
+                        {% elif review.rating == 3 %}
+                        <img class="stars" src="{% static 'images/3-stars.png'%}">
+                        {% elif review.rating == 4 %}
+                        <img class="stars" src="{% static 'images/4-stars.png'%}">
+                        {% else %}
+                        <img class="stars" src="{% static 'images/5-stars.png'%}">
+                        {% endif %}
+                        <p>{{ review.review }} - <em>{{ review.user }}</em></p>
+                    {% endfor %}
+    
+                    {% if not router.routerreview_set.all %}
+                    <p>No Reviews Yet</p>
+                    {% endif %}
+                <div class="review-div rounded">
+                    <p><b>Add Review:</b></p>
+                    <form action="" method="post">
+                        <div class="rating">
+                            <input value="5" name="rating" id="star5" type="radio">
+                            <label for="star5"></label>
+                            <input value="4" name="rating" id="star4" type="radio">
+                            <label for="star4"></label>
+                            <input value="3" name="rating" id="star3" type="radio">
+                            <label for="star3"></label>
+                            <input value="2" name="rating" id="star2" type="radio">
+                            <label for="star2"></label>
+                            <input value="1" name="rating" id="star1" type="radio">
+                            <label for="star1"></label>
+                        </div>
+                        {% csrf_token %}
+                        <br>
+                        <input type="textbox" name="review" id="review" placeholder="Your review..." style="width: 80%; height: 50%;">
+                        <br>
+                        <br>
+                        <button class="btn btn-dark" type="submit">Add</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
