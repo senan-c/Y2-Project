@@ -509,12 +509,12 @@ animation: ball624 4s infinite;
   padding-top: 12px;
   padding-bottom: 12px;
   text-align: left;
-  background-color: cadetblue;
+  background-color: #3a635c;
   color: white;
 }
 
 .btn-primary, .btn-dark {
-  background-color: cadetblue !important;
+  background-color: #3a635c !important;
   border: 1px solid black !important;
 }
 
