@@ -130,7 +130,7 @@
         <p><strong>Last Name:</strong> {{ profile.user.last_name }}</p>
         <p><strong>D.O.B:</strong> {{ profile.user.date_of_birth }}</p>
         <a href="{% url 'accounts:edit_profile' profile.id %}" class="btn btn-primary btn-sm">Edit Profile Picture</a>
-        <a href="{% url 'password_change' %}" class="btn btn-primary btn-sm">Change Password</a>
+        <a href="{% url 'accounts:edit_password' %}" class="btn btn-primary btn-sm">Change Password</a>
     
         <div class="social-links">
             <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin" style="color: #3a635c;"></i></a>

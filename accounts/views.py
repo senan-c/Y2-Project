@@ -237,3 +237,6 @@ class ChangePasswordView(PasswordChangeView):
     form_class = PasswordChangeForm
     success_url = reverse_lazy('accounts:edit_password_success')
     template_name = 'registration/edit_password.html'
+
+class EditPasswordSuccessView(TemplateView):
+    template_name = 'registration/edit_password_succes.html'
