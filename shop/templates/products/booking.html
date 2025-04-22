@@ -10,9 +10,14 @@
     }
 
     .booking-header {
+        background: #ffffff;
+        width: 60%;
+        max-width: 700px;
+        margin: 20px auto 50px auto;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
         text-align: center;
-        margin-top: 40px;
-        margin-bottom: 10px;
     }
 
     .booking-header h1 {
@@ -60,11 +65,14 @@
         }
     }
 </style>
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4/build/css/tempusdominus-bootstrap-4.min.css">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4/build/js/tempusdominus-bootstrap-4.min.js"></script>
+
 {{ form.media }}
+
 <div class="booking-header">
     <h1>Booking Form</h1>
     <h3><b>Please note your full name must be used</b></h3>

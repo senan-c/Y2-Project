@@ -3,6 +3,7 @@ from django.views.generic import TemplateView, CreateView
 from .models import Profile
 from django.contrib.auth import login, update_session_auth_hash
 from django.contrib.auth.models import Group
+from django.contrib.auth.views import PasswordChangeView
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.decorators import login_required
 from .forms import CustomUserCreationForm
@@ -232,18 +233,7 @@ def edit_profile(request, pk):
 
     return render(request, 'registration/edit_profile.html', {'form':form})
 
-def change_password(request):
-    if request.method == 'POST':
-        form = PasswordChangeForm(request.user, request.POST)
-        if form.is_valid():
-            user = form.save()
-            update_session_auth_hash(request, user) 
-            messages.success(request, 'Your password was successfully updated!')
-            return redirect('change_password')
-        else:
-            messages.error(request, 'Please correct the error below.')
-    else:
-        form = PasswordChangeForm(request.user)
-    return render(request, 'accounts/edit_password.html', {
-        'form': form
-    })
+class ChangePasswordView(PasswordChangeView):
+    form_class = PasswordChangeForm
+    success_url = reverse_lazy('accounts:edit_password_success')
+    template_name = 'registration/edit_password.html'
