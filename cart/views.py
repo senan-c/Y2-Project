@@ -312,7 +312,7 @@ def create_order(request):
 
                 else:
                     oi = OrderItem.objects.create(
-                        product='Booking - ' + item.product.name + 'item',
+                        product='Booking - ' + item.product.name,
                         quantity=item.quantity,
                         price=item.product.price,
                         order=order_details,

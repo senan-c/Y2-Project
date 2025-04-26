@@ -204,19 +204,31 @@
             <p><strong>Frequency:</strong> {{router.frequency}} Ghz</p>
             <p><strong>Operating System:</strong> {{router.operate_system}}</p>
             <p><strong>Antenna Type:</strong> {{router.antenna_type}}</p>
-            {% if is_manager %}
-            <a class="btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
-            {% endif %}
             {% if user.is_authenticated %}
-                <a class="btn-dark" href="{% url 'cart:add_cart_router' router.id %}">Add to Cart</a>
-                {% if router in user.profile.router_wishlist.all %}
+                {% if router.stock > 0 %}
+                    {% if is_manager %}
+                        <a class="btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
+                    {% endif %}
+                    <a class="btn-dark" href="{% url 'cart:add_cart_router' router.id %}">Add to Cart</a>
+                    {% if router in user.profile.router_wishlist.all %}
                     <a class="btn-dark" href="{% url 'accounts:remove_wishlist_router' router.id %}">Delete from Wishlist</a>
-                {% else %}
+                    {% else %}
                     <a class="btn-dark" href="{% url 'accounts:add_wishlist_router' router.id %}">Add to Wishlist</a>
+                    {% endif %}
+                {% else %}
+                    <p><em>Out of Stock</em></p>
+                    {% if is_manager %}
+                        <a class="btn-dark" href="{% url 'shop:edit_router' router.id %}">Edit</a>
+                    {% endif %}
+                    {% if router in user.profile.router_wishlist.all %}
+                        <a class="btn-dark" href="{% url 'accounts:remove_wishlist_router' router.id %}">Delete from Wishlist</a>
+                    {% else %}
+                        <a class="btn-dark" href="{% url 'accounts:add_wishlist_router' router.id %}">Add to Wishlist</a>
+                    {% endif %}
                 {% endif %}
             {% else %}
-                <h5><b>You're not logged in.</b> Click <a href="{% url 'login' %}">here</a> to login</h5>
-                <h5><b>Don't have an account?</b> Click <a href="{% url 'accounts:signup' %}">here</a> to signup</h5>
+            <h5><b>You're not logged in.</b> Click <a href="{% url 'login' %}">here</a> to login</h5>
+            <h5><b>Don't have an account?</b> Click <a href="{% url 'accounts:signup' %}">here</a> to signup</h5>
             {% endif %}
 
             <div class="review">
