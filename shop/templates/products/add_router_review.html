@@ -209,7 +209,7 @@ Router Product
                     <h3>Reviews:</h3>
                     {% for review in router.routerreview_set.all %}
                         {% if review.rating == 1%}
-                        <img class="stars" src="{% static 'images/1-star.png'%}">
+                        <img class="stars" src="{% static 'images/1-star.png'%}"> <!-- https://uiverse.io/andrew-demchenk0/clever-elephant-35 , https://www.w3schools.com/howto/howto_css_star_rating.asp , https://www.youtube.com/watch?v=iz1GB_q5txM To help me learn how to add the stars    -->
                         {% elif review.rating == 2 %}
                         <img class="stars" src="{% static 'images/2-stars.png'%}">
                         {% elif review.rating == 3 %}

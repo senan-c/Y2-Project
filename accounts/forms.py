@@ -26,4 +26,4 @@ class ProfileEditForm(forms.ModelForm):
 class ChangePasswordForm(forms.Form):
     old_password = forms.CharField(widget=forms.PasswordInput())
     new_password = forms.CharField(widget=forms.PasswordInput())
-    confirm_password = forms.CharField(widget=forms.PasswordInput())
+    confirm_password = forms.CharField(widget=forms.PasswordInput()) # https://medium.com/@iamalisaleh/how-to-create-a-change-password-view-in-django-176fe4a08839 for the password change
