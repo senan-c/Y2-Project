@@ -236,7 +236,7 @@ def edit_profile(request, pk):
 class ChangePasswordView(PasswordChangeView):
     form_class = PasswordChangeForm
     success_url = reverse_lazy('accounts:edit_password_success')
-    template_name = 'registration/edit_password.html'
+    template_name = 'registration/edit_password.html' # https://medium.com/@iamalisaleh/how-to-create-a-change-password-view-in-django-176fe4a08839 for the password change
 
 class EditPasswordSuccessView(TemplateView):
     template_name = 'registration/edit_password_succes.html'
